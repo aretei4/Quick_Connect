@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:id="@+id/rowLytAccButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:weightSum="2"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/btnYougave"
+            android:layout_height="wrap_content"
+            android:text="@string/you_gave"
+            android:textSize="@dimen/field_label_size"
+            android:textAlignment="center"
+            android:backgroundTint="@color/color_acc_gave"
+            android:layout_weight="1"
+            android:typeface="normal"
+            android:layout_width="0dp"/>
+        <Button
+            android:id="@+id/btnYouGot"
+            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:text="@string/you_got"
+            android:textSize="@dimen/field_label_size"
+            android:textAlignment="center"
+            android:backgroundTint="@color/color_acc_got"
+            android:layout_weight="1"
+            android:layout_margin="@dimen/_8sdp"
+            android:typeface="normal" />
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/rlvRecyclerBtnLyt"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/_30sdp"
+        android:layout_marginBottom="@dimen/_35sdp">
+        <TextView
+            android:id="@+id/tvTotalAccount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="center"
+            android:text="Subash Chandra Rout(-2000.00)"
+            android:textColor="@color/color_acc_gave"
+            android:textSize="@dimen/field_label_size"
+            android:textStyle="normal"
+            android:typeface="normal" />
+
+        <LinearLayout
+            android:id="@+id/rowLytTransTotalParent"
+            android:layout_below="@id/tvTotalAccount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
+            android:gravity="left"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <TextView
+                android:id="@+id/tvTotalGave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/you_gave"
+                android:textColor="@color/color_acc_gave"
+                android:textSize="@dimen/field_label_size"
+                android:textStyle="normal"
+                android:typeface="normal" />
+
+            <TextView
+                android:id="@+id/tvTotalTransAmtGave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight=".5"
+                android:text="0.00"
+                android:textAlignment="textStart"
+                android:textColor="@color/color_acc_gave"
+                android:textSize="@dimen/field_label_size"
+                android:textStyle="normal"
+                android:typeface="normal" />
+
+            <TextView
+                android:id="@+id/tvTotalTransGot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/you_got"
+                android:textAlignment="textEnd"
+                android:textColor="@color/color_acc_got"
+                android:textSize="@dimen/field_label_size"
+                android:textStyle="normal"
+                android:typeface="normal" />
+
+            <TextView
+                android:id="@+id/tvAmtTransTaken"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight=".5"
+                android:text="200"
+                android:textAlignment="textEnd"
+                android:textColor="@color/color_acc_got"
+                android:textSize="@dimen/field_label_size"
+                android:textStyle="normal"
+                android:typeface="normal" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/rowLytAccHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rowLytTransTotalParent"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:layout_weight="3"
+
+            android:gravity="left"
+
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <TextView
+                android:id="@+id/tvHeaderGave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/enteries"
+                android:textSize="@dimen/field_label_size"
+                android:textStyle="normal"
+                android:typeface="normal" />
+
+            <TextView
+                android:id="@+id/tvTotalAmtGave"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/you_gave"
+                android:textSize="@dimen/field_label_size"
+                android:textStyle="normal"
+                android:typeface="normal" />
+
+            <TextView
+                android:id="@+id/tvTotalGot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/you_got"
+                android:textAlignment="textEnd"
+                android:textSize="@dimen/field_label_size"
+                android:textStyle="normal"
+                android:typeface="normal" />
+
+        </LinearLayout>
+
+        <View
+            android:id="@+id/headerTotalLine"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_below="@+id/rowLytAccHeader"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:background="@color/color_header_line" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcvAccTransLyt"
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:layout_below="@id/headerTotalLine"
+            android:scrollbars="none" />
+
+
+    </RelativeLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:indeterminateDrawable="@drawable/progress"
+        android:visibility="gone"></ProgressBar>
+</RelativeLayout>

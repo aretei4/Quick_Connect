@@ -1,3 +1,26 @@
 <resources>
-    <dimen name="fab_margin">16dp</dimen>
-</resources>
+
+    <dimen name="_100sdp">100.00dp</dimen>
+    <dimen name="_101sdp">101.00dp</dimen>
+    <dimen name="_102sdp">102.00dp</dimen>
+    <dimen name="_103sdp">103.00dp</dimen>
+    <dimen name="_110sdp">110.00dp</dimen>
+    <dimen name="_15sdp">15.00dp</dimen>
+    <dimen name="_5sdp">5.00dp</dimen>
+    <dimen name="_8sdp">8.00dp</dimen>
+    <dimen name="_35sdp">35.00dp</dimen>
+    <dimen name="_50sdp">50.00dp</dimen>
+    <dimen name="_28sdp">28.00dp</dimen>
+    <dimen name="_20sdp">20.00dp</dimen>
+    <dimen name="_10sdp">10.00dp</dimen>
+    <dimen name="_2sdp">2.00dp</dimen>
+    <dimen name="_30sdp">30.00dp</dimen>
+    <dimen name="_14sdp">14.00dp</dimen>
+    <dimen name="text_height">40.00dp</dimen>
+    <dimen name="toolbar_height">@dimen/_50sdp</dimen>
+    <dimen name="textview_textsize_regular">14sp</dimen>
+    <dimen name="textview_textsize_small">13sp</dimen>
+    <dimen name="textview_textsize_extrasmall">12sp</dimen>
+    <dimen name="textview_textsize_verymall">11sp</dimen>
+    <dimen name="field_label_size">15sp</dimen>
+  </resources>

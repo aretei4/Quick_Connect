@@ -3,26 +3,32 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/FirstFragment">
+    app:startDestination="@id/accountFragment">
 
     <fragment
-        android:id="@+id/FirstFragment"
-        android:name="com.khaga.mobile.mokhata.FirstFragment"
-        android:label="@string/first_fragment_label"
-        tools:layout="@layout/fragment_first">
+        android:id="@+id/accountFragment"
+        android:name="com.khaga.mobile.mokhata.account.AccountFragment"
+        android:label="@string/account_fragment"
+         tools:layout="@layout/fragment_account">
 
-        <action
-            android:id="@+id/action_FirstFragment_to_SecondFragment"
-            app:destination="@id/SecondFragment" />
     </fragment>
     <fragment
-        android:id="@+id/SecondFragment"
-        android:name="com.khaga.mobile.mokhata.SecondFragment"
-        android:label="@string/second_fragment_label"
-        tools:layout="@layout/fragment_second">
+        android:id="@+id/transactionFragment"
+        android:name="com.khaga.mobile.mokhata.trans.TransactionFragment"
+        android:label="@string/transaction_fragment"
+        tools:layout="@layout/fragment_transaction">
 
-        <action
-            android:id="@+id/action_SecondFragment_to_FirstFragment"
-            app:destination="@id/FirstFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/transEnteryFragment"
+        android:name="com.khaga.mobile.mokhata.transentry.TransactionEntryFragment"
+        android:label="@string/transaction_entry"
+       tools:layout="@layout/fragment_transaction_entry">
+        <action
+            android:id="@+id/action_transEnteryFragment_to_accountFragment"
+            app:destination="@id/transactionFragment"
+            app:popUpTo="@id/accountFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
 </navigation>

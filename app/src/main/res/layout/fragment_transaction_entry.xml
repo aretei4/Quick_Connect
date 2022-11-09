@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:id="@+id/rowLytAccButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/save"
+            android:textSize="@dimen/field_label_size"
+            android:textAlignment="center"
+            android:textStyle="normal"
+            android:background="@color/button"
+            android:layout_weight="1"
+            android:typeface="normal" />
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/rlvRecyclerBtnLyt"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_35sdp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="3"
+            android:gravity="left"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:id="@+id/rowLytAccHeader"
+            android:weightSum="3"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/edtAccAmt"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/text_height"
+                android:layout_margin="@dimen/_5sdp"
+                android:gravity="fill_horizontal"
+                android:hint="@string/amt"
+                android:textColorHint="@color/hint_color"
+                android:textSize="@dimen/_14sdp"
+                android:inputType="numberDecimal"
+                android:textStyle="normal"
+                android:typeface="normal" />
+
+            <EditText
+                android:id="@+id/edtAccComment"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/text_height"
+                android:layout_margin="@dimen/_5sdp"
+                android:gravity="fill_horizontal"
+                android:hint="@string/comment"
+                android:textColorHint="@color/hint_color"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal"
+                android:inputType="text"
+                android:typeface="normal" />
+             <TextView
+                android:id="@+id/edtAccDate"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/text_height"
+                android:layout_margin="@dimen/_5sdp"
+                android:gravity="fill_horizontal"
+                android:hint="@string/date"
+                android:textColorHint="@color/hint_color"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal"
+                android:inputType="date"
+                android:typeface="normal" />
+
+
+        </LinearLayout>
+
+        <CheckBox
+            android:id="@+id/interstCheckbox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/rowLytAccHeader"
+            android:buttonTint="@color/colorPrimary" />
+        <TextView
+            android:id="@+id/tvCheckboxText"
+            android:layout_below="@+id/rowLytAccHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@+id/interstCheckbox"
+            android:text="@string/interset"
+            android:textColor="@color/color_black"
+            android:textSize="@dimen/textview_textsize_regular" />
+        <EditText
+            android:id="@+id/edtAccInterest"
+            android:layout_below="@+id/tvCheckboxText"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/text_height"
+            android:layout_margin="@dimen/_5sdp"
+            android:gravity="fill_horizontal"
+            android:hint="@string/ROI"
+            android:textColorHint="@color/hint_color"
+            android:textSize="@dimen/_14sdp"
+            android:textStyle="normal"
+            android:visibility="gone"
+            android:inputType="numberDecimal"
+            android:typeface="normal" />
+       </RelativeLayout>
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="?android:attr/progressBarStyleLarge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:indeterminateDrawable="@drawable/progress"
+        android:visibility="gone"></ProgressBar>
+</RelativeLayout>

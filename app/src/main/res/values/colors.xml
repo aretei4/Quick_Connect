@@ -7,4 +7,17 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="header_color">#0073B6</color>
+
+    <color name="color_acc_gave">#22C829</color>
+    <color name="color_acc_got">#F44336</color>
+    <color name="color_header_line">#151315</color>
+    <color name="color_card_balance">#C110A0</color>
+    <color name="color_preloader_start">#FFFFFF</color>
+    <color name="color_preloader_center">#FFFFFF</color>
+    <color name="color_preloader_end">#007FA7</color>
+    <color name="hint_color">#151315</color>
+    <color name="button">#0173B6</color>
+    <color name="color_black">#151315</color>
+    <color name="colorPrimary">#6200EE</color>
 </resources>
