@@ -14,11 +14,15 @@ interface AccountDetailsDao {
     @Query("DELETE  FROM AccountDetails where id = :accId ")
     suspend fun delete(accId:Int)
 
-
-
     @Query("SELECT * FROM AccountDetails where accMobile =:mobileno")
     suspend fun getAccountExits(mobileno:String): List<AccountDetailsDb>
 
+    @Query("UPDATE AccountDetails SET accGiven=:accG,accTaken= :accT,prevBalance=:accP where id =:accId")
+    suspend fun updateAccbalance(accId:Int,
+    accG:Double,
+    accT:Double,
+    accP:Double
+    )
 /*
     @Query("UPDATE AccountDetails SET orgname=:orgName,orgmobile=:orgMobile,empid=:empId,empname=:empName,empmobile=:empMobile,seckey=:secKey")
     suspend fun update(orgName:String?,

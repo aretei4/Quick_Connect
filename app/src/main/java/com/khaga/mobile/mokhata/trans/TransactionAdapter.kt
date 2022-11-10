@@ -95,10 +95,14 @@ class TransactionAdapter(
         extraView.get(Constants.TAKEN)!!.text = ""+taken
         extraView.get(Constants.GIVEN)!!.text = ""+given
         var total = given-taken
+        UserDetails.ACC_GIVEN_AMT = given
+        UserDetails.ACC_TAKEN_AMT = taken
+        UserDetails.ACC_TOTAL_AMT= total
+
         if(total > 0.0){
-            extraView.get(Constants.TOTAL)!!.setTextColor(Color.CYAN)
+            extraView.get(Constants.TOTAL)!!.setTextColor(Color.parseColor("#22C829"))
         }else{
-            extraView.get(Constants.TOTAL)!!.setTextColor(Color.RED)
+            extraView.get(Constants.TOTAL)!!.setTextColor(Color.parseColor("#F44336"))
             total = -1*total
         }
         extraView.get(Constants.TOTAL)!!.text = UserDetails.ACC_NAME+" :  "+(total)

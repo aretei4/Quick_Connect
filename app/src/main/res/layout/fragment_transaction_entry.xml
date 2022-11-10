@@ -2,7 +2,9 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/_14sdp"
+    >
     <LinearLayout
         android:id="@+id/rowLytAccButton"
         android:layout_width="match_parent"
@@ -51,6 +53,7 @@
                 android:textSize="@dimen/_14sdp"
                 android:inputType="numberDecimal"
                 android:textStyle="normal"
+                android:background="@drawable/normal_nocorner_edt"
                 android:typeface="normal" />
 
             <EditText
@@ -64,6 +67,7 @@
                 android:textSize="@dimen/_14sdp"
                 android:textStyle="normal"
                 android:inputType="text"
+                android:background="@drawable/normal_nocorner_edt"
                 android:typeface="normal" />
              <TextView
                 android:id="@+id/edtAccDate"
@@ -76,6 +80,7 @@
                 android:textSize="@dimen/_14sdp"
                 android:textStyle="normal"
                 android:inputType="date"
+                 android:background="@drawable/normal_nocorner_edt"
                 android:typeface="normal" />
 
 
@@ -87,11 +92,13 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/rowLytAccHeader"
             android:buttonTint="@color/colorPrimary" />
+
         <TextView
             android:id="@+id/tvCheckboxText"
-            android:layout_below="@+id/rowLytAccHeader"
             android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
             android:layout_height="wrap_content"
+            android:layout_below="@+id/rowLytAccHeader"
             android:layout_centerVertical="true"
             android:layout_toEndOf="@+id/interstCheckbox"
             android:text="@string/interset"

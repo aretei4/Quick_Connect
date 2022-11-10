@@ -26,11 +26,19 @@ class TransactionDetailsRepo(val activity: Activity) {
         moKhataDb = (activity as BaseActivity).getAppDb()
         try{
             val transDao = moKhataDb.transactionDetailsDao()
+            val accDao = moKhataDb.accountDetailsDao()
             var list: ArrayList<TransactionDetailsDb> = ArrayList<TransactionDetailsDb>()
             list.add(transDetails!!)
             transDao.insertAll(list)
+            Log.d(TAG,"   account slect "+UserDetails.ACC_ID)
+            accDao.updateAccbalance(UserDetails.ACC_ID,
+            UserDetails.ACC_GIVEN_AMT!!+transDetails!!.accGiven!!,
+            UserDetails.ACC_TAKEN_AMT!!+transDetails!!.accTaken!!
+                ,UserDetails.ACC_TOTAL_AMT!!)
             onResult(true)
     }catch (e:Exception){
+        Log.e(TAG," PROBLEM "+e.printStackTrace())
+        e.printStackTrace()
         onResult(false)
         }
     }
@@ -39,7 +47,7 @@ class TransactionDetailsRepo(val activity: Activity) {
         try{
             val transDao = moKhataDb.transactionDetailsDao()
             transDao.delete(transDetails.id!!.toInt())
-            transDao.deleteAccTrans(UserDetails.ACC_ID!!.toInt())
+
             onResult(true)
         }catch (e:Exception){
             onResult(false)

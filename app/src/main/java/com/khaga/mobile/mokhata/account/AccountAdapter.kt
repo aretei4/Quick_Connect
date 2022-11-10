@@ -41,8 +41,8 @@ class AccountAdapter(
         var accDetails:AccountModel = accountList[position]
         holder.tvAccName.text = accDetails.accName
         holder.tvAccMobileNo.text =accDetails.accMobileNo
-        holder.tvAccGave.text = Constants.GIVEN
-        holder.tvAccGot.text = Constants.TAKEN
+        holder.tvAccGave.text = ""+accDetails.accGiven
+        holder.tvAccGot.text = accDetails.accTaken.toString()
 
         //olors =
         holder.ibRightDelete.setOnClickListener {

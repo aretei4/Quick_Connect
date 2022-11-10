@@ -79,11 +79,10 @@ class TransactionFragment : Fragment() {
         tvAccTotal = binding.tvTotalAccount
 
         extraView = HashMap<String, TextView>()
-        adapter.setExtraView(extraView)
         extraView.put(Constants.TAKEN,tvGot)
         extraView.put(Constants.GIVEN,tvGiven)
         extraView.put(Constants.TOTAL,tvAccTotal)
-
+        adapter.setExtraView(extraView)
 
         transViewModel.getTransactionList("")
         transViewModel.transList.observe(requireActivity(), Observer { body ->

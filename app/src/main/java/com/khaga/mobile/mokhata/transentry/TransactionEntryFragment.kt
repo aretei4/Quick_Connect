@@ -51,6 +51,7 @@ class TransactionEntryFragment : Fragment() {
             ViewModelProvider(this).get(TransactionEntryViewModel::class.java)
         _binding = FragmentTransactionEntryBinding.inflate(inflater, container, false)
         viewModel.setView(binding.root,requireActivity())
+
         return binding.root
 
     }
@@ -77,9 +78,11 @@ class TransactionEntryFragment : Fragment() {
             requireActivity()!!.openDatePicker(accDate)
         }
        if(UserDetails.transName!!.equals(Constants.GIVEN)){
-            saveButton.setBackgroundColor(requireActivity().getColor(R.color.color_acc_gave))
+           saveButton.setBackgroundResource(R.color.color_acc_gave)
+         //   saveButton.setBackgroundColor(requireActivity().getColor(R.color.color_acc_gave))
         }else{
-            saveButton.setBackgroundColor(requireActivity().getColor(R.color.color_acc_got))
+           saveButton.setBackgroundResource(R.color.color_acc_got)
+            //saveButton.setBackgroundColor(requireActivity().getColor(R.color.color_acc_got))
         }
 
         chkInterest.setOnCheckedChangeListener{view,isCheked->
@@ -117,7 +120,7 @@ class TransactionEntryFragment : Fragment() {
                 prepareAccount()
 
                 viewModel.saveTransDetails(trans)
-                this.findNavController().popBackStack(R.id.transactionFragment,true)
+              //  this.findNavController().popBackStack(R.id.transactionFragment,true)
             }
 
         }

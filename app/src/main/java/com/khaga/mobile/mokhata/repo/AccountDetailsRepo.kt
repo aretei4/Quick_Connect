@@ -7,6 +7,7 @@ import com.khaga.mobile.mokhata.BaseActivity
 import com.khaga.mobile.mokhata.db.AccountDetailsDb
 import com.khaga.mobile.mokhata.db.MoKhataDatabase
 import com.khaga.mobile.mokhata.model.AccountModel
+import com.khaga.mobile.mokhata.util.UserDetails
 import java.util.ArrayList
 
 class AccountDetailsRepo(val activity: Activity) {
@@ -36,7 +37,9 @@ class AccountDetailsRepo(val activity: Activity) {
         moKhataDb = (activity as BaseActivity).getAppDb()
         try{
             val accDao = moKhataDb.accountDetailsDao()
+            val transDao = moKhataDb.transactionDetailsDao()
             accDao.delete(accDetails.accId!!)
+            transDao.deleteAccTrans(UserDetails.ACC_ID!!.toInt())
             onResult(true)
         }catch (e:Exception){
             onResult(false)

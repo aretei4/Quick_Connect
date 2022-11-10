@@ -73,13 +73,16 @@ class TransactionEntryViewModel: BaseViewModel() {
             val transDb = TransactionDetailsDb(UserDetails.ACC_ID!!,
                 UserDetails.ACC_NAME,trans.transGave,trans.transGot,
                 0.00,UserDetails.ACC_MOBILENO,trans.interestDate,trans.transInterest,
-            trans.transComment,"02")
+            trans.transComment,UserDetails.LEDGER_ID)
 
             TransactionDetailsRepo.getInstance(context as MainActivity).saveTransDetials(transDb, {
 
                 if(it){
+                    (context as MainActivity).navigateBack(R.id.transactionFragment)
                   Log.d(TAG," Successfuly recorded")
                 }else{
+                    (context as MainActivity).showErrorMessage(view as View,(context as Activity).getString(
+                        R.string.error_msg))
                     Log.d(TAG," Failure recorded")
                 }
 

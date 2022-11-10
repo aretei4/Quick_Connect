@@ -2,6 +2,7 @@ package com.khaga.mobile.mokhata.account
 
 
 import android.app.Activity
+import android.util.Log
 import android.view.View
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
@@ -22,7 +23,7 @@ import kotlinx.coroutines.launch
 class AccountViewModel: BaseViewModel() {
     var adapter:AccountAdapter? = null
     val accountList = MutableLiveData<List<AccountModel>>()
-
+    val TAG = "AccountViewModel"
     fun deleteAccount(accDetails:AccountModel,addapter: AccountAdapter){
 
         viewModelScope.launch {
@@ -63,6 +64,7 @@ class AccountViewModel: BaseViewModel() {
     var accList = ArrayList<AccountModel>()
     var accModel:AccountModel ? = null
     for(acc in acList){
+        Log.d(TAG,""+acc.id+ " accccc ****************8 "+ acc.toString())
         accModel = AccountModel(acc.id,acc.accName,acc.accMobile,acc.accGiven,acc.accTaken,0.00)
        // accModel = AccountModel(acc.id!!,)
         accList.add(accModel)

@@ -70,6 +70,11 @@ class MainActivity : BaseActivity() {
     fun navigateFragment(navId:Int){
         navController.navigate(navId)
     }
+    fun navigateBack(navId:Int){
+        navController.popBackStack(navId,true)
+     //   navController.navigate(navId)
+    }
+
     override fun onBackPressed(){
         if(navController.currentDestination!!.id == R.id.transactionFragment){
             navigateFragment(R.id.accountFragment)
