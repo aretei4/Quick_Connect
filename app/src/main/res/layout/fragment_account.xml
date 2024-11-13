@@ -2,22 +2,17 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+   >
 
-    <RelativeLayout
-        android:id="@+id/rlvRecyclerBtnLyt"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:layout_marginBottom="@dimen/_35sdp">
+
 
         <LinearLayout
             android:id="@+id/rowLytAccTotalParent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_20sdp"
-            android:layout_weight="3"
-            android:gravity="left"
+            android:layout_marginEnd="@dimen/_5sdp"
             android:orientation="horizontal"
             android:weightSum="3">
 
@@ -37,7 +32,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight=".5"
-                android:text="200"
+
                 android:textAlignment="textStart"
                 android:textColor="@color/color_acc_gave"
                 android:textSize="@dimen/field_label_size"
@@ -61,7 +56,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_weight=".5"
-                android:text="200"
+
                 android:textAlignment="textEnd"
                 android:textColor="@color/color_acc_got"
                 android:textSize="@dimen/field_label_size"
@@ -77,6 +72,14 @@
             android:layout_marginTop="@dimen/_10sdp"
             android:layout_marginBottom="@dimen/_10sdp"
             android:background="@color/color_header_line" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/addNewCustomer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/rcvAccsLyt"
+        android:layout_alignEnd="@id/rowLytAccTotalParent"
+        android:layout_marginRight="59dp"
+        android:src="@drawable/ic_icons_add" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rcvAccsLyt"
@@ -84,25 +87,4 @@
             android:layout_height="400dp"
             android:layout_below="@id/headerTotalLine"
             android:scrollbars="none" />
-
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/addNewCustomer"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/rcvAccsLyt"
-            android:layout_alignEnd="@id/rowLytAccTotalParent"
-            android:layout_marginRight="59dp"
-            android:src="@drawable/ic_icons_add" />
-
-    </RelativeLayout>
-
-    <ProgressBar
-        android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyleLarge"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_centerVertical="true"
-        android:indeterminateDrawable="@drawable/progress"
-        android:visibility="gone"></ProgressBar>
 </RelativeLayout>

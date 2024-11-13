@@ -15,6 +15,10 @@
     <string name="you_got">You Got</string>
     <color name="privacy_footer_background">#00A0D2</color>
 
+    <string name="submit">Submit</string>
+    <string name="lmobile">9535205051</string>
+    <string name="delete_desc">Delete Button</string>
+
     <string name="amt">Amt</string>
     <string name="ROI">Enter Rate of interest default is 2%</string>
     <string name="date">Date</string>

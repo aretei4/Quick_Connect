@@ -8,7 +8,6 @@
         android:id="@+id/rowLytAccParent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="left"
         android:weightSum="2.5"
         android:orientation="horizontal">
 
@@ -16,7 +15,7 @@
             android:id="@+id/tvAccName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Sambit"
+            android:text="@string/submit"
             android:textColor="@color/privacy_footer_background"
             android:textSize="@dimen/field_label_size"
             android:textStyle="normal"
@@ -26,7 +25,7 @@
             android:id="@+id/tvAccMobileNo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="9535205051"
+            android:text="@string/lmobile"
             android:textAlignment="textEnd"
             android:textColor="@color/privacy_footer_background"
             android:textSize="@dimen/field_label_size"
@@ -39,14 +38,13 @@
             android:layout_height="25dp"
             android:layout_weight=".5"
             android:background="@drawable/ic_icons_delete"
-            android:contentDescription="right"/>
+            android:contentDescription="@string/delete_desc"/>
     </LinearLayout>
 
         <LinearLayout
             android:id="@+id/rowLytAccAmt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="10"
             android:gravity="center"
             android:layout_below="@+id/rowLytAccParent"
             android:weightSum="3"
@@ -67,8 +65,7 @@
                 android:id="@+id/tvAccAmtGave"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="200"
-                android:textColor="@color/color_acc_gave"
+               android:textColor="@color/color_acc_gave"
                 android:textSize="@dimen/field_label_size"
                 android:textStyle="normal"
                 android:layout_weight=".5"
@@ -89,8 +86,7 @@
                 android:id="@+id/tvAccAmtTaken"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="200"
-                android:textColor="@color/color_acc_got"
+                 android:textColor="@color/color_acc_got"
                 android:textSize="@dimen/field_label_size"
                 android:textStyle="normal"
                 android:layout_weight=".5"

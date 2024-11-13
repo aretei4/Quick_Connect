@@ -11,7 +11,9 @@ import androidx.navigation.ui.setupActionBarWithNavController
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.findNavController
 import com.khaga.mobile.mokhata.account.AccountFragment
 import com.khaga.mobile.mokhata.contact.ContactInfo
@@ -34,8 +36,10 @@ class MainActivity : BaseActivity() {
         setContentView(binding.root)
 
         setSupportActionBar(binding.toolbar)
-
-        navController = findNavController(R.id.nav_host_fragment_content_main)
+       val  navhost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment_content_main)
+        //
+        // Fragment navhost = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main)
+        navController = NavHostFragment.findNavController(navhost!!);
         appBarConfiguration = AppBarConfiguration(navController.graph)
         setupActionBarWithNavController(navController, appBarConfiguration)
 
