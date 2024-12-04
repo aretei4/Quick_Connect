@@ -6,27 +6,27 @@
     app:startDestination="@id/businessEntryFragment">
     <fragment
         android:id="@+id/businessEntryFragment"
-        android:name="com.khaga.mobile.mokhata.transentry.BusinessEntryFragment"
+        android:name="bakikhata.transentry.BusinessEntryFragment"
         android:label="@string/transaction_business"
         tools:layout="@layout/fragment_business_entry">
     </fragment>
     <fragment
         android:id="@+id/accountFragment"
-        android:name="com.khaga.mobile.mokhata.account.AccountFragment"
+        android:name="bakikhata.account.AccountFragment"
         android:label="@string/account_fragment"
          tools:layout="@layout/fragment_account">
 
     </fragment>
     <fragment
         android:id="@+id/transactionFragment"
-        android:name="com.khaga.mobile.mokhata.trans.TransactionFragment"
+        android:name="bakikhata.trans.TransactionFragment"
         android:label="@string/transaction_fragment"
         tools:layout="@layout/fragment_transaction">
     </fragment>
 
     <fragment
         android:id="@+id/transEnteryFragment"
-        android:name="com.khaga.mobile.mokhata.transentry.TransactionEntryFragment"
+        android:name="bakikhata.transentry.TransactionEntryFragment"
         android:label="@string/transaction_entry"
        tools:layout="@layout/fragment_transaction_entry">
         <action
