@@ -1,7 +1,9 @@
 package com.khaga.mobile.mokhata.transentry
 
 import android.os.Bundle
+import android.text.Editable
 import android.text.TextUtils
+import android.text.TextWatcher
 import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -40,8 +42,8 @@ class TransactionEntryFragment : Fragment() {
     private lateinit var accIn: EditText
     private lateinit var edtAccAmt: EditText
     private lateinit var edtAccComment: EditText
-
-    private  var accDetails: AccountModel? = null
+    val TAG = "TransactionEntryFragment"
+  //  private  var accDetails: AccountModel? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -52,13 +54,47 @@ class TransactionEntryFragment : Fragment() {
         _binding = FragmentTransactionEntryBinding.inflate(inflater, container, false)
         viewModel.setView(binding.root,requireActivity())
 
+        binding.edtAccInterest.addTextChangedListener(
+            object : TextWatcher {
+            override fun afterTextChanged(s: Editable?) {
+                try {
+                    var roi = binding.edtAccInterest.text
+                    val pamt = binding.edtAccAmt.text.toString().toDouble()
+                    val rtm = Math.round((roi.toString().toDouble()/100)*pamt)
+                    binding.edtInterestPm.text = "Per Month Interest  "+rtm
+                }catch (e:Exception){
+                    Log.e(TAG," Problem occurs  "+e.message)
+                }
+
+            }
+
+            override fun beforeTextChanged(
+                s: CharSequence?,
+                start: Int,
+                count: Int,
+                after: Int
+            ) {
+                // beforeTextChanged method
+            }
+
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                // onTextChanged method
+            }
+        }
+        )
         return binding.root
 
     }
 
     override fun onStart() {
         super.onStart()
-        this.findNavController().currentDestination!!.label = UserDetails.ACC_NAME
+
+        if(UserDetails.ACC_ID < 0){
+            viewModel.updateAccID(UserDetails.SLECTED_CONTACT!!)
+            this.findNavController().currentDestination!!.label = UserDetails.SLECTED_CONTACT!!.contactName
+        }else{
+            this.findNavController().currentDestination!!.label = UserDetails.ACC_NAME
+        }
     }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -71,7 +107,7 @@ class TransactionEntryFragment : Fragment() {
         edtAccAmt = binding.edtAccAmt
         edtAccComment = binding.edtAccComment
 
-        accDetails = UserDetails.SLECTED_ACC
+   //     accDetails = UserDetails.SLECTED_ACC
 
 
         accDate.setOnClickListener{
@@ -79,17 +115,18 @@ class TransactionEntryFragment : Fragment() {
         }
        if(UserDetails.transName!!.equals(Constants.GIVEN)){
            saveButton.setBackgroundResource(R.color.color_acc_gave)
-         //   saveButton.setBackgroundColor(requireActivity().getColor(R.color.color_acc_gave))
+
         }else{
            saveButton.setBackgroundResource(R.color.color_acc_got)
-            //saveButton.setBackgroundColor(requireActivity().getColor(R.color.color_acc_got))
         }
 
         chkInterest.setOnCheckedChangeListener{view,isCheked->
             if(isCheked){
                 accIn.visibility = View.VISIBLE
+                binding.edtInterestPm.visibility = View.VISIBLE
             }else{
                 accIn.visibility = View.GONE
+                binding.edtInterestPm.visibility = View.GONE
             }
         }
 
@@ -117,7 +154,7 @@ class TransactionEntryFragment : Fragment() {
                     trans.transInterest = accIn.text.toString().toDouble()
                 }
                 trans.interestDate = accDate.text.toString()
-                prepareAccount()
+             //   prepareAccount()
 
                 viewModel.saveTransDetails(trans)
               //  this.findNavController().popBackStack(R.id.transactionFragment,true)
@@ -149,13 +186,5 @@ class TransactionEntryFragment : Fragment() {
         return true
     }
 
-    fun prepareAccount(){
-        val contactInfo = UserDetails.SLECTED_CONTACT
-        if(null !=contactInfo) {
-            viewModel.isAccExitsOrCreate(contactInfo)
-         //   UserDetails!!.transMobileNo = contactInfo.contactName!!
-           // UserDetails.SLECTED_CONTACT = null
-        }
-    }
 
 }

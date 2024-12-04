@@ -19,7 +19,7 @@
             android:textColor="@color/privacy_footer_background"
             android:textSize="@dimen/field_label_size"
             android:textStyle="normal"
-            android:layout_weight="1"
+            android:layout_weight="1.2"
             android:typeface="normal" />
         <TextView
             android:id="@+id/tvAccMobileNo"
@@ -32,13 +32,15 @@
             android:textStyle="normal"
             android:layout_weight="1"
             android:typeface="normal" />
+
         <ImageButton
             android:id="@+id/ibAccDelete"
-            android:layout_width="@dimen/_10sdp"
-            android:layout_height="25dp"
-            android:layout_weight=".5"
+            android:layout_width="2dp"
+            android:layout_height="20dp"
+            android:layout_weight=".3"
+            android:layout_marginStart="@dimen/_8sdp"
             android:background="@drawable/ic_icons_delete"
-            android:contentDescription="@string/delete_desc"/>
+            android:contentDescription="@string/delete_desc" />
     </LinearLayout>
 
         <LinearLayout

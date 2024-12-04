@@ -2,24 +2,29 @@ package com.khaga.mobile.mokhata
 
 import android.content.Intent
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
-import androidx.appcompat.app.AppCompatActivity
+import android.util.Log
 import androidx.navigation.findNavController
 import androidx.navigation.ui.AppBarConfiguration
 import androidx.navigation.ui.navigateUp
 import androidx.navigation.ui.setupActionBarWithNavController
 import android.view.Menu
 import android.view.MenuItem
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Spinner
+import android.widget.TextView
 import android.widget.Toast
-import androidx.fragment.app.Fragment
+import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
-import androidx.navigation.fragment.findNavController
-import com.khaga.mobile.mokhata.account.AccountFragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.khaga.mobile.mokhata.account.AccountViewModel
 import com.khaga.mobile.mokhata.contact.ContactInfo
 import com.khaga.mobile.mokhata.contact.parseContactDetails
 import com.khaga.mobile.mokhata.databinding.ActivityMainBinding
-import com.khaga.mobile.mokhata.util.Constants.Companion.CONTACT_INFO
+import com.khaga.mobile.mokhata.db.AccountHeadDb
+import com.khaga.mobile.mokhata.model.AccountHead
 import com.khaga.mobile.mokhata.util.Constants.Companion.CONTACT_PICK_CODE
 import com.khaga.mobile.mokhata.util.UserDetails
 
@@ -28,12 +33,18 @@ class MainActivity : BaseActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
     private lateinit var navController: NavController
+    private  lateinit var accViewModel: AccountViewModel
+   var businessId:Int = 0
+    val TAG = "MainActivity"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        accViewModel =
+            ViewModelProvider(this).get(AccountViewModel::class.java)
+        accViewModel.setView(binding.root,this)
 
         setSupportActionBar(binding.toolbar)
        val  navhost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment_content_main)
@@ -44,7 +55,41 @@ class MainActivity : BaseActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
 
 
+
     }
+fun setBusinessAccount(accHeadList:List<AccountHeadDb>){
+
+    var accList = ArrayList<String>()
+
+    for (accHead in accHeadList){
+        accList.add(accHead.accName!!)
+    }
+    accList.add("add New Business")
+    val adapter = ArrayAdapter(this,R.layout.toolbar_spinner,accList)
+    adapter.setDropDownViewResource(com.google.android.material.R.layout.support_simple_spinner_dropdown_item)
+    binding.dropdownSpinner.adapter = adapter
+    binding.dropdownSpinner.onItemSelectedListener = object:AdapterView.OnItemSelectedListener{
+        override fun onItemSelected(p0: AdapterView<*>?, p1: View?, p2: Int, p3: Long) {
+            Log.d(TAG,p2.toString()+"  selected "+accList.size)
+            if(p2 < (accList.size-1)){
+                 businessId = accHeadList.get(p2).achId
+                UserDetails.userLoginId = businessId
+                Log.d(TAG,p2.toString()+"  selected id "+businessId)
+
+                navigateFragment(R.id.accountFragment)
+            }else{
+                businessId = -1
+                navigateFragment(R.id.businessEntryFragment)
+            }
+
+        }
+
+        override fun onNothingSelected(p0: AdapterView<*>?) {
+            Log.d(TAG,"Nothing selected   slected item ")
+          //  navigateFragment(R.id.businessEntryFragment)
+        }
+    }
+}
 
     fun setNavLavel(label:String){
         navController.currentDestination!!.label = label
@@ -60,7 +105,7 @@ class MainActivity : BaseActivity() {
         // automatically handle clicks on the Home/Up button, so long
         // as you specify a parent activity in AndroidManifest.xml.
         return when (item.itemId) {
-            R.id.action_settings -> true
+        //    R.id.action_settings -> true
             else -> super.onOptionsItemSelected(item)
         }
     }
@@ -93,10 +138,17 @@ class MainActivity : BaseActivity() {
             if (reqCode == CONTACT_PICK_CODE){
                 var contactInfo: ContactInfo = parseContactDetails(data)
                 UserDetails.SLECTED_CONTACT = contactInfo
-                navController.navigate(R.id.transactionFragment,null)
-
+                accViewModel.isAccExitsOrCreate(contactInfo){ isSuccess, response ->
+                    if(isSuccess){
+                        UserDetails.SLECTED_ACC = response
+                        navController.navigate(R.id.transactionFragment,null)
+                        Toast.makeText(this, "selected is done", Toast.LENGTH_SHORT).show()
+                    }else{
+                        Toast.makeText(this, "Some problem occurs", Toast.LENGTH_SHORT).show()
+                    }
+                }
             }
-            Toast.makeText(this, "selected is done", Toast.LENGTH_SHORT).show()
+
         }
         else{
             //cancelled picking contact

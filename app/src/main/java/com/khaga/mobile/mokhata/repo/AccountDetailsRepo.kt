@@ -1,11 +1,14 @@
 package com.khaga.mobile.mokhata.repo
 
 import android.app.Activity
+import android.content.ContentValues
 import android.util.Log
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.khaga.mobile.mokhata.BaseActivity
 import com.khaga.mobile.mokhata.db.AccountDetailsDb
+import com.khaga.mobile.mokhata.db.AccountHeadDb
 import com.khaga.mobile.mokhata.db.MoKhataDatabase
+import com.khaga.mobile.mokhata.db.TransactionDetailsDb
 import com.khaga.mobile.mokhata.model.AccountModel
 import com.khaga.mobile.mokhata.util.UserDetails
 import java.util.ArrayList
@@ -21,7 +24,33 @@ class AccountDetailsRepo(val activity: Activity) {
         }
     }
 
-    suspend fun saveAccountDetials(accDetails: AccountDetailsDb?,onResult:(isSucess: Boolean)-> Unit){
+    suspend fun getAccountHeadist(
+        onResult:(isSucess: Boolean,transDetails: List<AccountHeadDb>?)-> Unit){
+        moKhataDb = (activity as BaseActivity).getAppDb()
+        try{
+            val transDao = moKhataDb.accountHeadDao()
+            val transList:List<AccountHeadDb> = transDao.getAll()
+            onResult(true,transList)
+        }catch (e:Exception){
+            Log.e(ContentValues.TAG," exce[tion "+e.printStackTrace())
+            onResult(false,null)
+        }
+    }
+
+    suspend fun saveAccountHead(accHead: AccountHeadDb?, onResult:(isSucess: Boolean)-> Unit){
+        moKhataDb = (activity as BaseActivity).getAppDb()
+        try{
+            val accDao = moKhataDb.accountHeadDao()
+            var list: ArrayList<AccountHeadDb> = ArrayList<AccountHeadDb>()
+            list.add(accHead!!)
+            accDao.insertAll(list)
+            onResult(true)
+        }catch (e:Exception){
+            onResult(false)
+        }
+    }
+
+    suspend fun saveAccountDetials(accDetails: AccountDetailsDb,onResult:(isSucess: Boolean)-> Unit){
         moKhataDb = (activity as BaseActivity).getAppDb()
         try{
             val accDao = moKhataDb.accountDetailsDao()
@@ -30,6 +59,7 @@ class AccountDetailsRepo(val activity: Activity) {
             accDao.insertAll(list)
             onResult(true)
     }catch (e:Exception){
+        Log.e(TAG,"  error occurs "+e.message)
         onResult(false)
         }
     }
@@ -46,12 +76,12 @@ class AccountDetailsRepo(val activity: Activity) {
         }
     }
 
-    suspend fun getAccountList(mobileNo:String,
+    suspend fun getAccountList(mobileNo:Int,
                                onResult:(isSucess: Boolean,accDetails: List<AccountDetailsDb>?)-> Unit){
         moKhataDb = (activity as BaseActivity).getAppDb()
         try{
             val accDao = moKhataDb.accountDetailsDao()
-            val acList:List<AccountDetailsDb> = accDao.getAll()
+            val acList:List<AccountDetailsDb> = accDao.getAll(mobileNo)
             onResult(true,acList)
         }catch (e:Exception){
             Log.e(TAG," exce[tion "+e.printStackTrace())
@@ -59,12 +89,12 @@ class AccountDetailsRepo(val activity: Activity) {
         }
     }
 
-    suspend fun getAccExits(mobileNo:String,
+    suspend fun getAccExits(mobileNo:String,businessId:Int,
                                onResult:(isSucess: Boolean,accDetails: List<AccountDetailsDb>?)-> Unit){
         moKhataDb = (activity as BaseActivity).getAppDb()
         try{
             val accDao = moKhataDb.accountDetailsDao()
-            val acList:List<AccountDetailsDb> = accDao.getAccountExits(mobileNo)
+            val acList:List<AccountDetailsDb> = accDao.getAccountExits(mobileNo,businessId)
             onResult(true,acList)
         }catch (e:Exception){
             Log.e(TAG," exce[tion "+e.printStackTrace())

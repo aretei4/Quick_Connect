@@ -2,6 +2,7 @@ package com.khaga.mobile.mokhata.account
 
 
 import android.app.Activity
+import android.content.ContentValues
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.MutableLiveData
@@ -41,12 +42,18 @@ class AccountViewModel: BaseViewModel() {
         }
     }
     fun accountetails(accDetails:AccountModel){
-        UserDetails.ACC_ID = accDetails.accId!!
+       // if(accDetails.accId!! < 0){
+        //    updateAccID(accDetails)
+       // }else{
+            UserDetails.ACC_ID = accDetails.accId!!
+       // }
+
         UserDetails.ACC_NAME = accDetails.accName!!
         UserDetails.ACC_MOBILENO = accDetails.accMobileNo!!
         (context as MainActivity).navigateFragment(R.id.transactionFragment)
     }
-    fun getAccountList(mobileNo:String){
+
+    fun getAccountList(mobileNo:Int){
         val acList:List<AccountDetailsDb> = emptyList()
         viewModelScope.launch {
             AccountDetailsRepo.getInstance(context as MainActivity).getAccountList(mobileNo)
@@ -71,6 +78,80 @@ class AccountViewModel: BaseViewModel() {
     }
     accountList.value = accList
 }
+fun updateAccount(contactInfo: ContactInfo){
 
+    var accModel = AccountModel(-1,contactInfo.contactName,contactInfo.contactNumber,0.00,0.00,0.00)
+    var accList:List<AccountModel> = accountList.value!!
+    var arrList:ArrayList<AccountModel> = ArrayList<AccountModel>(accList)
+    arrList.add(accModel)
+    accountList.value = arrList
+    // accountList.value.
+}
+    fun updateAccID(contactInf: ContactInfo,onResult:(isSucess: Boolean,accDetails: AccountModel?)-> Unit){
+        viewModelScope.launch {
+            AccountDetailsRepo.getInstance(context as MainActivity).getAccExits(contactInf.contactNumber!!, UserDetails.userLoginId)
+            { isSucess, accList ->
+                if (isSucess) {
+                    if(!(accList!!.isEmpty())){
+                        val accDtls = accList.get(0)
+                        UserDetails.ACC_ID = accDtls.id
+                        UserDetails.ACC_NAME = accDtls.accName!!
+                        UserDetails.ACC_MOBILENO = accDtls.accMobile!!
+                        var accModel = AccountModel(accDtls.id,accDtls.accName!!,accDtls.accMobile!!,0.00,0.00,0.00)
+                        onResult(true,accModel)
+                    }
+                    //  prepareTransList(transList!!)
+                } else {
+                    (context as MainActivity).showErrorMessage(view as View, "record failed")
+                }
+            }
+        }
+    }
+    fun isAccExitsOrCreate(contactInf: ContactInfo,
+                           onResult:(isSucess: Boolean,accDetails: AccountModel?)-> Unit){
+        val mobileNo = contactInf.contactNumber!!
+        viewModelScope.launch {
+            AccountDetailsRepo.getInstance(context as MainActivity).getAccExits(mobileNo, UserDetails.userLoginId)
+            { isSucess, accList ->
+                if (isSucess) {
+                    if(!(accList!!.isEmpty())){
+                        val accDtls = accList.get(0)
+                        UserDetails.ACC_ID = accDtls.id
+                        UserDetails.ACC_NAME = accDtls.accName!!
+                        UserDetails.ACC_MOBILENO = accDtls.accMobile!!
+                        var accModel = AccountModel(accDtls.id,accDtls.accName!!,accDtls.accMobile!!,0.00,0.00,0.00)
+                        onResult(true,accModel)
+                    }else{
+                        createAccount(contactInf,onResult)
+                    }
+                    //  prepareTransList(transList!!)
+                } else {
+                    (context as MainActivity).showErrorMessage(view as View, "record failed")
+                }
+            }
+        }
+       // return false
+    }
 
+    fun createAccount(contactInf: ContactInfo,
+                      onResult:(isSucess: Boolean,accDetails: AccountModel?)-> Unit){
+        val accDetails = AccountDetailsDb(contactInf.contactName,
+            0.00,0.00,0.00
+            ,contactInf.contactNumber, UserDetails.userLoginId,Util.formatDate())
+        viewModelScope.launch {
+            AccountDetailsRepo.getInstance(context as MainActivity).saveAccountDetials(accDetails,{isSucess ->
+
+                if(isSucess){
+                    updateAccID(contactInf,onResult)
+                  /*  (context as MainActivity).showErrorMessage(view,(context as Activity).getString(
+                        R.string.success_msg))*/
+
+                }else{
+                    Log.e(ContentValues.TAG," some problem occurs")
+                }
+
+            }
+            )
+        }
+    }
 }

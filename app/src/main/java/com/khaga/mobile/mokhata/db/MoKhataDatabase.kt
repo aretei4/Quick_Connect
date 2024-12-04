@@ -6,10 +6,12 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 
-@Database(entities = [AccountDetailsDb::class,TransactionDetailsDb::class], version = 3)
+@Database(entities = [AccountDetailsDb::class,TransactionDetailsDb::class,AccountHeadDb::class], version = 5)
 abstract class MoKhataDatabase : RoomDatabase() {
     abstract fun accountDetailsDao(): AccountDetailsDao
     abstract fun transactionDetailsDao(): TransactionDetailsDao
+    abstract fun accountHeadDao(): AccountHeadDao
+
 
     companion object{
         @Volatile

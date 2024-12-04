@@ -20,4 +20,10 @@
     <color name="button">#0173B6</color>
     <color name="color_black">#151315</color>
     <color name="colorPrimary">#6200EE</color>
+    <color name="color_white">#FFFFFF</color>
+
+    <color name="activity_processed">#458B00</color>
+    <color name="trasparent">#00FFFFFF</color>
+    <color name="notification_red_color">#ffcc0000</color>
+    <color name="psd_red_color">#E60700</color>
 </resources>

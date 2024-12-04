@@ -59,10 +59,7 @@ class TransactionDetailsRepo(val activity: Activity) {
         moKhataDb = (activity as BaseActivity).getAppDb()
         try{
             val transDao = moKhataDb.transactionDetailsDao()
-        //   val totalGiven = transDao.totalTrans(UserDetails.ACC_ID)
-          //  val totalTaken = transDao.totalTaken(UserDetails.ACC_ID)
-            //Log.d(TAG,""+totalGiven+" Total Given amount "+totalTaken+ " for account id "+UserDetails.ACC_ID)
-            val transList:List<TransactionDetailsDb> = transDao.getAll(UserDetails.ACC_ID)
+           val transList:List<TransactionDetailsDb> = transDao.getAll(UserDetails.ACC_ID)
             onResult(true,transList)
         }catch (e:Exception){
             Log.e(TAG," exce[tion "+e.printStackTrace())

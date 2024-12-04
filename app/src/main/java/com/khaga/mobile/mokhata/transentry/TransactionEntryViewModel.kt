@@ -6,12 +6,15 @@ import android.content.ContentValues.TAG
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.viewModelScope
+import com.khaga.mobile.mokhata.BaseActivity
 import com.khaga.mobile.mokhata.BaseViewModel
 import com.khaga.mobile.mokhata.MainActivity
 import com.khaga.mobile.mokhata.R
 import com.khaga.mobile.mokhata.contact.ContactInfo
 import com.khaga.mobile.mokhata.db.AccountDetailsDb
+import com.khaga.mobile.mokhata.db.AccountHeadDb
 import com.khaga.mobile.mokhata.db.TransactionDetailsDb
+import com.khaga.mobile.mokhata.model.AccountModel
 import com.khaga.mobile.mokhata.model.TransModel
 import com.khaga.mobile.mokhata.repo.AccountDetailsRepo
 import com.khaga.mobile.mokhata.repo.TransactionDetailsRepo
@@ -23,21 +26,25 @@ import kotlinx.coroutines.launch
 
 class TransactionEntryViewModel: BaseViewModel() {
 
-    fun createAccount(contactInf: ContactInfo){
-        val accDetails = AccountDetailsDb(contactInf.contactName,
-            0.00,0.00,0.00
-            ,contactInf.contactNumber, UserDetails.userLoginId,Util.formatDate())
+
+
+
+    fun getAccountHeadList(){
+
         viewModelScope.launch {
-            AccountDetailsRepo.getInstance(context as MainActivity).saveAccountDetials(accDetails,{isSucess ->
+            AccountDetailsRepo.getInstance(context as MainActivity).getAccountHeadist({isSucess,accHeadList: List<AccountHeadDb>? ->
 
                 if(isSucess){
-                    UserDetails.ACC_ID = -1
-                    UserDetails.ACC_NAME = contactInf.contactName!!
-                    UserDetails.ACC_MOBILENO = contactInf.contactNumber!!
+
+                    if(accHeadList!!.isNotEmpty()){
+                        (context as MainActivity).setBusinessAccount(accHeadList!!)
+                        (context as MainActivity).navigateFragment(R.id.accountFragment)
+
+                    }
+                }else{
                     (context as MainActivity).showErrorMessage(view,(context as Activity).getString(
                         R.string.success_msg))
-                }else{
-                   Log.e(TAG," some problem occurs")
+                    Log.e(TAG," some problem occurs")
                 }
 
             }
@@ -45,35 +52,34 @@ class TransactionEntryViewModel: BaseViewModel() {
         }
     }
 
-    fun isAccExitsOrCreate(contactInf: ContactInfo):Boolean{
-        val mobileNo = contactInf.contactNumber!!
+    fun createNewAccountHead(accontHead: String,accontHeadDt: String,){
+        val accDetails = AccountHeadDb(accontHead,accontHeadDt,
+          Util.formatDate())
         viewModelScope.launch {
-            AccountDetailsRepo.getInstance(context as MainActivity).getAccExits(mobileNo)
-            { isSucess, accList ->
-                if (isSucess) {
-                    if(!(accList!!.isEmpty())){
-                        val accDtls = accList.get(0)
-                        UserDetails.ACC_ID = accDtls.id
-                        UserDetails.ACC_NAME = accDtls.accName!!
-                        UserDetails.ACC_MOBILENO = accDtls.accMobile!!
-                    }else{
-                        createAccount(contactInf)
-                    }
-                  //  prepareTransList(transList!!)
-                } else {
-                    (context as MainActivity).showErrorMessage(view as View, "record failed")
+            AccountDetailsRepo.getInstance(context as MainActivity).saveAccountHead(accDetails,{isSucess ->
+
+                if(isSucess){
+                    UserDetails.ACC_ID = -1
+                  (context as MainActivity).showErrorMessage(view,(context as Activity).getString(
+                        R.string.success_msg))
+                    getAccountHeadList()
+                }else{
+                    Log.e(TAG," some problem occurs")
                 }
+
             }
+            )
         }
-        return false
     }
+
+
     fun saveTransDetails(trans: TransModel) {
         viewModelScope.launch {
 
             val transDb = TransactionDetailsDb(UserDetails.ACC_ID!!,
                 UserDetails.ACC_NAME,trans.transGave,trans.transGot,
                 0.00,UserDetails.ACC_MOBILENO,trans.interestDate,trans.transInterest,
-            trans.transComment,UserDetails.LEDGER_ID)
+            trans.transComment,""+UserDetails.userLoginId)
 
             TransactionDetailsRepo.getInstance(context as MainActivity).saveTransDetials(transDb, {
 
@@ -90,5 +96,24 @@ class TransactionEntryViewModel: BaseViewModel() {
             )
         }
 
+    }
+
+    fun updateAccID(accModel: ContactInfo){
+        viewModelScope.launch {
+            AccountDetailsRepo.getInstance(context as MainActivity).getAccExits(accModel.contactName!!, UserDetails.userLoginId)
+            { isSucess, accList ->
+                if (isSucess) {
+                    if(!(accList!!.isEmpty())){
+                        val accDtls = accList.get(0)
+                        UserDetails.ACC_ID = accDtls.id
+                        UserDetails.ACC_NAME = accDtls.accName!!
+                        UserDetails.ACC_MOBILENO = accDtls.accMobile!!
+                    }
+                    //  prepareTransList(transList!!)
+                } else {
+                    (context as MainActivity).showErrorMessage(view as View, "record failed")
+                }
+            }
+        }
     }
 }

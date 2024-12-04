@@ -5,17 +5,17 @@ import androidx.room.*
 @Dao
 interface AccountDetailsDao {
 
-    @Query("SELECT * FROM AccountDetails")
-    suspend fun getAll(): List<AccountDetailsDb>
+    @Query("SELECT * FROM AccountDetails where loginId=:loginId")
+    suspend fun getAll(loginId:Int): List<AccountDetailsDb>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(appDb: List<AccountDetailsDb>)
 
     @Query("DELETE  FROM AccountDetails where id = :accId ")
     suspend fun delete(accId:Int)
-
-    @Query("SELECT * FROM AccountDetails where accMobile =:mobileno")
-    suspend fun getAccountExits(mobileno:String): List<AccountDetailsDb>
+;
+    @Query("SELECT * FROM AccountDetails where accMobile =:mobileno AND loginId = :businessId")
+    suspend fun getAccountExits(mobileno:String,businessId:Int): List<AccountDetailsDb>
 
     @Query("UPDATE AccountDetails SET accGiven=:accG,accTaken= :accT,prevBalance=:accP where id =:accId")
     suspend fun updateAccbalance(accId:Int,

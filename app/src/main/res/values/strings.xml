@@ -8,8 +8,9 @@
     <string name="previous">Previous</string>
 
     <string name="account_fragment">Account List</string>
-    <string name="transaction_fragment">Transaction List </string>
-    <string name="transaction_entry">Transaction Entry </string>
+    <string name="transaction_fragment">Trans List </string>
+    <string name="transaction_entry">Trans Entry </string>
+    <string name="transaction_business">Business Entry</string>
 
     <string name="you_gave">You Gave</string>
     <string name="you_got">You Got</string>
@@ -20,12 +21,22 @@
     <string name="delete_desc">Delete Button</string>
 
     <string name="amt">Amt</string>
-    <string name="ROI">Enter Rate of interest default is 2%</string>
+    <string name="ROI">Enter Rate of interest per month</string>
+    <string name="ROM">interest per month</string>
     <string name="date">Date</string>
+    <string name="trans_date">Enter Transaction Date</string>
+    <string name="business_date">Enter Business Date</string>
     <string name="save">SAVE</string>
     <string name="enteries">ENTERIES</string>
     <string name="interset">pay Interest Monthly</string>
     <string name="comment">Enter Details(Loan,Interest,Penality..)</string>
     <string name="success_msg">Record Successfully Saved</string>
     <string name="error_msg">Some Problem Occurs Please try Later..</string>
+
+    <string name="acc_delete">Account Delete</string>
+    <string name="error">Error!</string>
+    <string name="ada_redlaerticon">Alert Icon</string>
+
+    <string name="business">Enter Business Name</string>
+
 </resources>

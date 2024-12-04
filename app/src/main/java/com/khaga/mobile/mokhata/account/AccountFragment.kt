@@ -55,7 +55,7 @@ class AccountFragment : Fragment() {
         adapter = AccountAdapter(context as MainActivity,accViewModel,accList)
         recyclerAccsView.adapter = adapter
 
-        accViewModel.getAccountList("")
+        accViewModel.getAccountList((context as MainActivity).businessId)
 
         totalG = binding.tvTotalAmtGave
         totalT = binding.tvAmtTotalTaken
@@ -95,6 +95,10 @@ class AccountFragment : Fragment() {
         }*/
     }
 
+    override fun onStart() {
+        super.onStart()
+        accViewModel.getAccountList((context as MainActivity).businessId)
+    }
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

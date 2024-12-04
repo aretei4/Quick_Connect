@@ -10,6 +10,7 @@ import android.widget.Button
 import android.widget.TextView
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -21,6 +22,9 @@ import com.khaga.mobile.mokhata.contact.ContactInfo
 import com.khaga.mobile.mokhata.databinding.FragmentTransactionBinding
 import com.khaga.mobile.mokhata.model.AccountModel
 import com.khaga.mobile.mokhata.model.TransModel
+import com.khaga.mobile.mokhata.transentry.CounterApp
+import com.khaga.mobile.mokhata.transentry.FloatingButtonExample
+
 import com.khaga.mobile.mokhata.util.Constants
 import com.khaga.mobile.mokhata.util.UserDetails
 
@@ -45,7 +49,16 @@ class TransactionFragment : Fragment() {
     private  lateinit var transViewModel: TransactionViewModel
 
     private lateinit var extraView: HashMap<String, TextView>
+ //   var tag:String = "TransactionFragment"
 
+    override fun onStart() {
+        super.onStart()
+        transViewModel.getTransactionList("")
+        if(UserDetails.ACC_ID < 0){
+          //  viewModel.updateAccID(UserDetails.SLECTED_CONTACT!!)
+            this.findNavController().currentDestination!!.label = UserDetails.SLECTED_CONTACT!!.contactName
+        }
+    }
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -56,6 +69,7 @@ class TransactionFragment : Fragment() {
         _binding = FragmentTransactionBinding.inflate(inflater, container, false)
         btnGave = _binding!!.btnYougave
         btnGot = _binding!!.btnYouGot
+
 
         btnGave.setOnClickListener {
             (requireActivity() as MainActivity).navigateFragment(R.id.transEnteryFragment)
@@ -84,7 +98,7 @@ class TransactionFragment : Fragment() {
         extraView.put(Constants.TOTAL,tvAccTotal)
         adapter.setExtraView(extraView)
 
-        transViewModel.getTransactionList("")
+
         transViewModel.transList.observe(requireActivity(), Observer { body ->
             adapter.refreshAdapter(body)
             adapter.sumAcc()

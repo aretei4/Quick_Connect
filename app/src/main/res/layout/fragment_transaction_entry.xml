@@ -14,7 +14,7 @@
         android:orientation="horizontal">
         <Button
             android:id="@+id/btnSave"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/save"
             android:textSize="@dimen/field_label_size"
@@ -50,7 +50,7 @@
                 android:gravity="fill_horizontal"
                 android:hint="@string/amt"
                 android:textColorHint="@color/hint_color"
-                android:textSize="@dimen/_14sdp"
+                android:textSize="@dimen/textview_textsize_large"
                 android:inputType="numberDecimal"
                 android:textStyle="normal"
                 android:background="@drawable/normal_nocorner_edt"
@@ -64,9 +64,10 @@
                 android:gravity="fill_horizontal"
                 android:hint="@string/comment"
                 android:textColorHint="@color/hint_color"
-                android:textSize="@dimen/_14sdp"
+                android:textSize="@dimen/textview_textsize_large"
                 android:textStyle="normal"
                 android:inputType="text"
+                android:maxLength="12"
                 android:background="@drawable/normal_nocorner_edt"
                 android:typeface="normal" />
              <TextView
@@ -75,12 +76,11 @@
                 android:layout_height="@dimen/text_height"
                 android:layout_margin="@dimen/_5sdp"
                 android:gravity="fill_horizontal"
-                android:hint="@string/date"
+                android:hint="@string/trans_date"
                 android:textColorHint="@color/hint_color"
-                android:textSize="@dimen/_14sdp"
+                android:textSize="@dimen/textview_textsize_large"
                 android:textStyle="normal"
-                android:inputType="date"
-                 android:background="@drawable/normal_nocorner_edt"
+               android:background="@drawable/normal_nocorner_edt"
                 android:typeface="normal" />
 
 
@@ -103,7 +103,7 @@
             android:layout_toEndOf="@+id/interstCheckbox"
             android:text="@string/interset"
             android:textColor="@color/color_black"
-            android:textSize="@dimen/textview_textsize_regular" />
+            android:textSize="@dimen/textview_textsize_large" />
         <EditText
             android:id="@+id/edtAccInterest"
             android:layout_below="@+id/tvCheckboxText"
@@ -113,20 +113,27 @@
             android:gravity="fill_horizontal"
             android:hint="@string/ROI"
             android:textColorHint="@color/hint_color"
-            android:textSize="@dimen/_14sdp"
+            android:textSize="@dimen/textview_textsize_large"
             android:textStyle="normal"
             android:visibility="gone"
+            android:background="@drawable/normal_nocorner_edt"
             android:inputType="numberDecimal"
             android:typeface="normal" />
+        <TextView
+            android:id="@+id/edtInterestPm"
+            android:layout_below="@+id/edtAccInterest"
+            android:layout_width="match_parent"
+           android:layout_height="@dimen/text_height"
+            android:layout_margin="@dimen/_5sdp"
+            android:gravity="fill_horizontal"
+            android:hint="@string/ROM"
+            android:textColorHint="@color/hint_color"
+            android:textSize="@dimen/textview_textsize_large"
+            android:background="@drawable/normal_nocorner_edt"
+            android:textStyle="normal"
+            android:visibility="gone"
+              android:typeface="normal" />
        </RelativeLayout>
 
-    <ProgressBar
-        android:id="@+id/progressBar"
-        style="?android:attr/progressBarStyleLarge"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_centerVertical="true"
-        android:indeterminateDrawable="@drawable/progress"
-        android:visibility="gone"></ProgressBar>
+
 </RelativeLayout>

@@ -11,7 +11,7 @@ class UserDetails {
         var transName: String = ""
         var deviceId: String = ""
         var ACC_ID: Int = 0
-        var LEDGER_ID: String = "02"
+        var BUSINESS_ID: String = "02"
         var ACC_NAME: String = ""
         var ACC_MOBILENO: String = ""
         var SLECTED_ACC:AccountModel ? = null

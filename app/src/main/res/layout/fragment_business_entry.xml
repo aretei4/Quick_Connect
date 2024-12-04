@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_margin="@dimen/_14sdp"
+    >
+    <LinearLayout
+        android:id="@+id/rowLytAccButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:text="@string/save"
+            android:textSize="@dimen/field_label_size"
+            android:textAlignment="center"
+            android:textStyle="normal"
+            android:background="@color/button"
+            android:layout_weight="1"
+            android:typeface="normal" />
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/rlvRecyclerBtnLyt"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_35sdp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="left"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:id="@+id/rowLytAccHeader"
+            android:weightSum="3"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/edtAccHead"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/text_height"
+                android:layout_margin="@dimen/_5sdp"
+                android:gravity="fill_horizontal"
+                android:hint="@string/business"
+                android:textColorHint="@color/hint_color"
+                android:textSize="@dimen/textview_textsize_large"
+                android:textStyle="normal"
+                android:maxLength="12"
+                android:background="@drawable/normal_nocorner_edt"
+                android:typeface="normal" />
+            <TextView
+                android:id="@+id/edtBusDate"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="@dimen/_5sdp"
+                android:gravity="fill_horizontal"
+                android:hint="@string/business_date"
+                android:textColorHint="@color/hint_color"
+                android:textSize="@dimen/_14sdp"
+                android:textStyle="normal"
+                android:inputType="date"
+                android:background="@drawable/normal_nocorner_edt"
+                android:typeface="normal" />
+
+        </LinearLayout>
+
+       </RelativeLayout>
+
+</RelativeLayout>

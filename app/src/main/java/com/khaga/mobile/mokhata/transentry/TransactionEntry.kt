@@ -3,9 +3,6 @@ package com.khaga.mobile.mokhata.transentry
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -36,7 +33,7 @@ import com.khaga.mobile.mokhata.util.UserDetails
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
  */
-class TransactionEntry {
+
 
 
     @Composable
@@ -102,9 +99,3 @@ class TransactionEntry {
         })
       //  CounterApp()
     }
-
-
-
-
-
-}

@@ -7,4 +7,26 @@
         <item name="android:textColor">#4CAF50</item>
         <item name="android:windowBackground">#4CAF50</item>
     </style>
+    <style name="FootNoteTextLabels">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="fontFamily">@font/regular</item>
+        <item name="android:textColor">@color/color_black</item>
+        <item name="android:textSize">@dimen/textview_textsize_regular</item>
+    </style>
+
+    <style name="RegularBoldTextLabels">
+        <item name="fontFamily">@font/pro_bold</item>
+        <item name="android:textColor">@color/color_white</item>
+        <item name="android:textSize">@dimen/textview_textsize_large</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">wrap_content</item>
+    </style>
+    <style name="ErrorTextLabel">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:textColor">@color/psd_red_color</item>
+        <item name="fontFamily">@font/regular</item>
+        <item name="android:textSize">@dimen/textview_textsize_extrasmall</item>
+    </style>
 </resources>
