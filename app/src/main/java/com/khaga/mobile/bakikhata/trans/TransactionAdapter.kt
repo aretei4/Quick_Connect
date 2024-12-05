@@ -55,13 +55,9 @@ class TransactionAdapter(
             holder.tvTransInterest.text = transDetails.transInterest.toString()+"%/Month"
         }
 
-
-       // if(!(transDetails.interestDate.isNullOrEmpty())
-         //   && Util.checkInterst(transDetails.interestDate!!))
-        //transViewModel.interestTrans(transDetails)
-        //olors =
         holder.ibRightDelete.setOnClickListener {
-            transViewModel.deleteTrans(transList[position],this)
+         //   transViewModel.deleteTrans(transList[position],this)
+            removeAcc(transList[position])
 
         }
     }
@@ -111,13 +107,17 @@ class TransactionAdapter(
         var tranList:ArrayList<TransModel> =  (ArrayList<TransModel>(this.transList))
         tranList.add(trans)
         this.transList = tranList
+        sumAcc()
         notifyDataSetChanged()
     }
 
     fun removeAcc(trans: TransModel) {
+
         var empId = trans.id
         var tranList:ArrayList<TransModel> =  (ArrayList<TransModel>(this.transList))
         this.transList =  tranList.filter {! (it.id.equals(empId)) }
+        sumAcc()
+        transViewModel.deleteTrans(trans,this)
         notifyDataSetChanged()
     }
 }

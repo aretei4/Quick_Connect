@@ -60,7 +60,7 @@ fun setBusinessAccount(accHeadList:List<AccountHeadDb>){
     for (accHead in accHeadList){
         accList.add(accHead.accName!!)
     }
-    accList.add("add New Business")
+    accList.add("add New")
     val adapter = ArrayAdapter(this,R.layout.toolbar_spinner,accList)
     adapter.setDropDownViewResource(com.google.android.material.R.layout.support_simple_spinner_dropdown_item)
     binding.dropdownSpinner.adapter = adapter
@@ -117,7 +117,7 @@ fun setBusinessAccount(accHeadList:List<AccountHeadDb>){
     }
     fun navigateBack(navId:Int){
         navController.popBackStack(navId,true)
-     //   navController.navigate(navId)
+
     }
 
     override fun onBackPressed(){

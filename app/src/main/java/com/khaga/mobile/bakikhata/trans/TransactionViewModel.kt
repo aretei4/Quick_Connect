@@ -51,7 +51,8 @@ class TransactionViewModel: BaseViewModel() {
         viewModelScope.launch {
         TransactionDetailsRepo.getInstance(context as MainActivity).deleteTransDetials(transDetails, {isSucess ->
             if(isSucess){
-                addapter.removeAcc(transDetails)
+
+              //  addapter.removeAcc(transDetails)
                 (context as MainActivity).showErrorMessage(view as View,(context as Activity).getString(
                     R.string.success_msg))
             }else{

@@ -44,7 +44,12 @@ class TransactionDetailsRepo(val activity: Activity) {
         moKhataDb = (activity as BaseActivity).getAppDb()
         try{
             val transDao = moKhataDb.transactionDetailsDao()
+            val accDao = moKhataDb.accountDetailsDao()
             transDao.delete(transDetails.id!!.toInt())
+            accDao.updateAccbalance(UserDetails.ACC_ID,
+                UserDetails.ACC_GIVEN_AMT!!,
+                UserDetails.ACC_TAKEN_AMT!!
+                ,UserDetails.ACC_TOTAL_AMT!!)
 
             onResult(true)
         }catch (e:Exception){
