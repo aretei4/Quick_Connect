@@ -38,5 +38,11 @@
     <string name="ada_redlaerticon">Alert Icon</string>
 
     <string name="business">Enter Business Name</string>
+    <array name="modeOfPayment">
+        <item>Cash</item>
+        <item>Card</item>
+        <item>UPI</item>
+        <item>Account Transfer</item>
+    </array>
 
 </resources>

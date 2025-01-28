@@ -41,7 +41,7 @@ class TransactionViewModel: BaseViewModel() {
         Log.d(TAG,"   "+trans.toString())
             transModel = TransModel(""+trans.id,trans.accMobile,
                trans.lastUpdate ,trans.accGiven,trans.accTaken,trans.transComm,trans.roi
-                ,trans.lastUpdate)
+                ,trans.lastUpdate,trans.modeTrans)
             transLs.add(transModel)
         }
         transList.value = transLs

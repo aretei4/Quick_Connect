@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.khaga.mobile.bakikhata.MainActivity
+import com.khaga.mobile.bakikhata.R
 import com.khaga.mobile.bakikhata.databinding.FragmentBusinessEntryBinding
 import com.khaga.mobile.bakikhata.util.UserDetails
 import com.khaga.mobile.bakikhata.util.openDatePicker
@@ -31,9 +32,7 @@ class BusinessEntryFragment : Fragment() {
             ViewModelProvider(this).get(TransactionEntryViewModel::class.java)
         _binding = FragmentBusinessEntryBinding.inflate(inflater, container, false)
         viewModel.setView(binding.root,requireActivity())
-        if((requireActivity() as MainActivity).businessId >= 0){
-            viewModel.getAccountHeadList()
-        }
+
         busDate = binding.edtBusDate
         busDate.setOnClickListener{
             requireActivity()!!.openDatePicker(busDate)
@@ -43,6 +42,9 @@ class BusinessEntryFragment : Fragment() {
         binding.btnSave.setOnClickListener{
             viewModel.createNewAccountHead(binding.edtAccHead.text.toString(),binding.edtBusDate.text.toString())
 
+        }
+        if((requireActivity() as MainActivity).businessId >= 0){
+           viewModel.getAccountHeadList()
         }
         return binding.root
 

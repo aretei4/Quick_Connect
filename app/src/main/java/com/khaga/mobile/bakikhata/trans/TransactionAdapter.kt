@@ -33,6 +33,7 @@ class TransactionAdapter(
         val tvTransComments: TextView = itemView.findViewById(R.id.tvTransComments)
         val tvTransInterest: TextView = itemView.findViewById(R.id.tvTransInterest)
         val ibRightDelete: ImageButton = itemView.findViewById(R.id.ibTransDelete)
+        val tvTransMode: TextView = itemView.findViewById(R.id.tvTransMode)
     }
 
     fun setExtraView(loExtraView: HashMap<String,TextView>){
@@ -50,6 +51,7 @@ class TransactionAdapter(
         holder.tvTransGave.text =""+transDetails.transGave
         holder.tvTransGot.text = ""+transDetails.transGot
         holder.tvTransComments.text = transDetails.transComment
+        holder.tvTransMode.text = transDetails.transMode
 
         if((transDetails.transInterest!! > 0.00)){
             holder.tvTransInterest.text = transDetails.transInterest.toString()+"%/Month"

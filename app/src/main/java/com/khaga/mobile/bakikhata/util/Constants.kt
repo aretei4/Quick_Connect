@@ -11,6 +11,6 @@ class Constants {
         const val CONTACT_PERMISSION_CODE = 1
         const val CONTACT_PICK_CODE = 2
         const val CONTACT_INFO = "Contactinfo"
-
+        val paymentList = listOf<String>("Cash","Card","UPI","Account Transfer")
     }
 }
