@@ -11,8 +11,8 @@ android {
         applicationId "com.khaga.mobile.bakikhata"
         minSdk 28
         targetSdkVersion 34
-        versionCode 15
-        versionName "1.15"
+        versionCode 16
+        versionName "1.16"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
