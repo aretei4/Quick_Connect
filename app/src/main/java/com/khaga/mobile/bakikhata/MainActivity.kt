@@ -47,12 +47,19 @@ class MainActivity : BaseActivity() {
         //
         // Fragment navhost = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main)
         navController = NavHostFragment.findNavController(navhost!!);
+
         appBarConfiguration = AppBarConfiguration(navController.graph)
         setupActionBarWithNavController(navController, appBarConfiguration)
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            if (destination.id == R.id.accountFragment) {
+                binding.toolbar.navigationIcon = null
+            }
+            }
 
 
 
-    }
+        }
+
 fun setBusinessAccount(accHeadList:List<AccountHeadDb>){
 
     var accList = ArrayList<String>()
@@ -61,16 +68,17 @@ fun setBusinessAccount(accHeadList:List<AccountHeadDb>){
         accList.add(accHead.accName!!)
     }
     accList.add("add New")
-    val adapter = ArrayAdapter(this,R.layout.toolbar_spinner,accList)
-    adapter.setDropDownViewResource(com.google.android.material.R.layout.support_simple_spinner_dropdown_item)
+    val adapter = ArrayAdapter(this,android.R.layout.simple_spinner_item,accList)
+    adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+
     binding.dropdownSpinner.adapter = adapter
     binding.dropdownSpinner.onItemSelectedListener = object:AdapterView.OnItemSelectedListener{
         override fun onItemSelected(p0: AdapterView<*>?, p1: View?, p2: Int, p3: Long) {
-            Log.d(TAG,p2.toString()+"  selected "+accList.size)
+           // Log.d(TAG,p2.toString()+"  selected "+accList.size)
             if(p2 < (accList.size-1)){
                  businessId = accHeadList.get(p2).achId
                 UserDetails.userLoginId = businessId
-                Log.d(TAG,p2.toString()+"  selected id "+businessId)
+               // Log.d(TAG,p2.toString()+"  selected id "+businessId)
 
                 navigateFragment(R.id.accountFragment)
             }else{
@@ -89,6 +97,7 @@ fun setBusinessAccount(accHeadList:List<AccountHeadDb>){
 
     fun setNavLavel(label:String){
         navController.currentDestination!!.label = label
+       // navController.
     }
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
@@ -113,6 +122,10 @@ fun setBusinessAccount(accHeadList:List<AccountHeadDb>){
     }
 
     fun navigateFragment(navId:Int){
+         if(navId == R.id.accountFragment){
+            binding.toolbar.navigationIcon = null
+        }
+
         navController.navigate(navId)
     }
     fun navigateBack(navId:Int){

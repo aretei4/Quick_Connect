@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 
-@Database(entities = [AccountDetailsDb::class,TransactionDetailsDb::class,AccountHeadDb::class], version = 5)
+@Database(entities = [AccountDetailsDb::class,TransactionDetailsDb::class,AccountHeadDb::class], version = 6)
 abstract class MoKhataDatabase : RoomDatabase() {
     abstract fun accountDetailsDao(): AccountDetailsDao
     abstract fun transactionDetailsDao(): TransactionDetailsDao
@@ -26,11 +26,13 @@ abstract class MoKhataDatabase : RoomDatabase() {
                     context.applicationContext,
                     MoKhataDatabase::class.java,
                     "mokhata_database.db"
-                ) .fallbackToDestructiveMigration()
+                ) .addMigrations()
                     .build()
                 instance = INSTANCETEMP
             }
             return instance!!
         }
     }
+
+
 }

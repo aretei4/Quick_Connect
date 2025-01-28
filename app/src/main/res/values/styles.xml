@@ -29,4 +29,11 @@
         <item name="fontFamily">@font/regular</item>
         <item name="android:textSize">@dimen/textview_textsize_extrasmall</item>
     </style>
+    <style name="RegularTextLabels">
+        <item name="fontFamily">@font/regular</item>
+        <item name="android:textColor">@color/color_black</item>
+        <item name="android:textSize">@dimen/textview_textsize_regular</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+    </style>
 </resources>

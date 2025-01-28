@@ -24,4 +24,5 @@
     <dimen name="textview_textsize_extrasmall">12sp</dimen>
     <dimen name="textview_textsize_verymall">11sp</dimen>
     <dimen name="field_label_size">15sp</dimen>
+    <dimen name="screen_standard_margin">@dimen/_10sdp</dimen>
   </resources>

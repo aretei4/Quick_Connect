@@ -59,7 +59,7 @@
             android:layout_weight="10"
             android:gravity="center"
             android:layout_below="@+id/rowLytAccParent"
-            android:weightSum="2"
+            android:weightSum="3"
             android:orientation="horizontal">
 
             <TextView
@@ -68,6 +68,17 @@
                 android:layout_height="wrap_content"
                 android:text="Loan Paid"
                 android:textSize="@dimen/field_label_size"
+                android:textAlignment="textStart"
+                android:textStyle="normal"
+                android:layout_weight="1"
+                android:typeface="normal" />
+            <TextView
+                android:id="@+id/tvTransMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="cash"
+                android:textSize="@dimen/field_label_size"
+                android:paddingEnd="@dimen/_8sdp"
                 android:textAlignment="textStart"
                 android:textStyle="normal"
                 android:layout_weight="1"

@@ -35,7 +35,8 @@ class TransactionEntryViewModel: BaseViewModel() {
 
                     if(accHeadList!!.isNotEmpty()){
                         (context as MainActivity).setBusinessAccount(accHeadList!!)
-                        (context as MainActivity).navigateFragment(R.id.accountFragment)
+
+                       (context as MainActivity).navigateFragment(R.id.accountFragment)
 
                     }
                 }else{
@@ -76,7 +77,7 @@ class TransactionEntryViewModel: BaseViewModel() {
             val transDb = TransactionDetailsDb(UserDetails.ACC_ID!!,
                 UserDetails.ACC_NAME,trans.transGave,trans.transGot,
                 0.00,UserDetails.ACC_MOBILENO,trans.interestDate,trans.transInterest,
-            trans.transComment,""+UserDetails.userLoginId)
+            trans.transComment,""+UserDetails.userLoginId,trans.transMode)
 
             TransactionDetailsRepo.getInstance(context as MainActivity).saveTransDetials(transDb, {
 

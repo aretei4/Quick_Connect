@@ -1,24 +1,28 @@
 package com.khaga.mobile.bakikhata.transentry
 
+
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextUtils
 import android.text.TextWatcher
 import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.TextView
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import com.khaga.mobile.bakikhata.R
 import com.khaga.mobile.bakikhata.databinding.FragmentTransactionEntryBinding
 import com.khaga.mobile.bakikhata.model.TransModel
 import com.khaga.mobile.bakikhata.util.Constants
+import com.khaga.mobile.bakikhata.util.Constants.Companion.paymentList
 import com.khaga.mobile.bakikhata.util.UserDetails
 import com.khaga.mobile.bakikhata.util.openDatePicker
 import com.khaga.mobile.bakikhata.util.showErrorMessage
@@ -40,6 +44,7 @@ class TransactionEntryFragment : Fragment() {
     private lateinit var edtAccAmt: EditText
     private lateinit var edtAccComment: EditText
     val TAG = "TransactionEntryFragment"
+    private var modeTrans = paymentList.get(0)
   //  private  var accDetails: AccountModel? = null
 
     override fun onCreateView(
@@ -50,6 +55,24 @@ class TransactionEntryFragment : Fragment() {
             ViewModelProvider(this).get(TransactionEntryViewModel::class.java)
         _binding = FragmentTransactionEntryBinding.inflate(inflater, container, false)
         viewModel.setView(binding.root,requireActivity())
+
+        val adapter = ArrayAdapter(requireContext(),
+          android.R.layout.simple_spinner_item,paymentList)
+
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.idPaymentMode.adapter = adapter
+        binding.idPaymentMode.onItemSelectedListener = object: AdapterView.OnItemSelectedListener{
+            override fun onItemSelected(p0: AdapterView<*>?, p1: View?, p2: Int, p3: Long) {
+                Log.d(TAG,p2.toString()+"  selected "+paymentList.get(p2))
+                modeTrans = paymentList.get(p2)
+            }
+
+            override fun onNothingSelected(p0: AdapterView<*>?) {
+                Log.d(TAG,"Nothing selected   slected item ")
+                //  navigateFragment(R.id.businessEntryFragment)
+                modeTrans = paymentList.get(0)
+            }
+        }
 
         binding.edtAccInterest.addTextChangedListener(
             object : TextWatcher {
@@ -137,7 +160,8 @@ class TransactionEntryFragment : Fragment() {
                     0.00,
                     edtAccComment.text.toString(),
                     0.00,
-                    ""
+                    "",
+                    modeTrans
 
                 )
                 if(UserDetails.transName.equals(Constants.GIVEN)){

@@ -15,7 +15,8 @@ data class TransactionDetailsDb(
     @ColumnInfo(name = "lastUpdate") val lastUpdate: String?,
     @ColumnInfo(name = "roi") val roi: Double?,
     @ColumnInfo(name = "transComm") val transComm: String?,
-    @ColumnInfo(name = "ledgerId") val ledgerId: String?
+    @ColumnInfo(name = "ledgerId") val ledgerId: String?,
+    @ColumnInfo(name = "modeTrans") val modeTrans: String?
 ){
     @PrimaryKey(autoGenerate = true)
     var id: Int = 0
