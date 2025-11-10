@@ -68,32 +68,6 @@ object Util {
 
 
     /*********************** Generate RedirectURI for MFA *************************/
-    fun generateBase64(activity: Activity?) {
-        val packageName = activity!!.packageName
-        try {
-            val info = activity.packageManager
-                .getPackageInfo(packageName, PackageManager.GET_SIGNATURES)
-            for (signature in info.signatures) {
-                val messageDigest =
-                    MessageDigest.getInstance("SHA")
-                messageDigest.update(signature.toByteArray())
-                val signatureHash = Base64.encodeToString(
-                    messageDigest.digest(),
-                    Base64.NO_WRAP
-                )
-                val builder = Uri.Builder()
-                val uri = builder.scheme("msauth")
-                    .authority(packageName)
-                    .appendPath(signatureHash)
-                    .build()
-
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-
 
 
 

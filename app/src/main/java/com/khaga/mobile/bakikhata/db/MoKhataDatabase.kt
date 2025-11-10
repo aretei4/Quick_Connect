@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 
 
-@Database(entities = [AccountDetailsDb::class,TransactionDetailsDb::class,AccountHeadDb::class], version = 6)
+@Database(entities = [AccountDetailsDb::class,TransactionDetailsDb::class,AccountHeadDb::class], version = 6, exportSchema = false)
 abstract class MoKhataDatabase : RoomDatabase() {
     abstract fun accountDetailsDao(): AccountDetailsDao
     abstract fun transactionDetailsDao(): TransactionDetailsDao

@@ -13,6 +13,11 @@ import com.khaga.mobile.bakikhata.R
 import com.khaga.mobile.bakikhata.model.TransModel
 import com.khaga.mobile.bakikhata.util.Constants
 import com.khaga.mobile.bakikhata.util.UserDetails
+import java.text.SimpleDateFormat
+import java.time.LocalDateTime
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 
 class TransactionAdapter(
@@ -21,6 +26,9 @@ class TransactionAdapter(
     private var transList: List<TransModel> = emptyList()
 ) :
     RecyclerView.Adapter<TransactionAdapter.MyViewHolder>() {
+
+    private val inFmt = DateTimeFormatter.ofPattern("dd-mm-yy")
+    private val outFmt = DateTimeFormatter.ofPattern("dd-mm-yy")
 
     private val inflater: LayoutInflater = LayoutInflater.from(context)
     private lateinit var extraView: HashMap<String,TextView>
@@ -47,7 +55,13 @@ class TransactionAdapter(
 
     override fun onBindViewHolder(holder: MyViewHolder, position: Int) {
         var transDetails:TransModel = transList[position]
-        holder.tvTransDate.text = transDetails.transDate
+
+        holder.tvTransDate.text = try {
+            val dateTime = LocalDateTime.parse(transDetails.transDate, inFmt)
+            dateTime.atOffset(ZoneOffset.UTC).format(outFmt)
+        } catch (_: Exception) {
+            transDetails.transDate // fallback if parsing fails
+        }
         holder.tvTransGave.text =""+transDetails.transGave
         holder.tvTransGot.text = ""+transDetails.transGot
         holder.tvTransComments.text = transDetails.transComment
@@ -68,11 +82,22 @@ class TransactionAdapter(
         return transList!!.size
     }
 
+
     fun refreshAdapter(dataList: List<TransModel>) {
+        val dateFormat = SimpleDateFormat("dd/mm/yyyy", Locale.getDefault())
+        val sortedList = dataList.sortedByDescending {
+            SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).parse(it.transDate)
+        //    dateFormat.parse(it.transDate)?.time ?: 0L
+        }
+        this.transList = sortedList
+        notifyDataSetChanged()
+    }
+
+    /*fun refreshAdapter(dataList: List<TransModel>) {
         this.transList = dataList
         notifyDataSetChanged()
 
-    }
+    }*/
 
     fun sumAcc() {
 
