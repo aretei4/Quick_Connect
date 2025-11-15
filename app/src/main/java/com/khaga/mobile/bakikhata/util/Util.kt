@@ -134,12 +134,8 @@ object Util {
 
     fun getDeviceName(): String {
         val manufacturer = Build.MANUFACTURER
-        val model = Build.MODEL
-        return if (model.toLowerCase().startsWith(manufacturer.toLowerCase())) {
-            capitalize(model)
-        } else {
-            capitalize(manufacturer) + " " + model
-        }
+        return Build.MODEL
+
     }
 
     private fun capitalize(str: String): String {

@@ -4,6 +4,7 @@
     package="com.khaga.mobile.bakikhata">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <application
         android:allowBackup="true"
@@ -16,14 +17,18 @@
         android:theme="@style/Theme.MoKhata"
         tools:targetApi="35">
         <activity
-            android:name="com.khaga.mobile.bakikhata.MainActivity"
+            android:name="com.khaga.mobile.bakikhata.distr.LaunchActivity"
             android:exported="true"
-            android:theme="@style/Theme.MoKhata.NoActionBar">
+            android:theme="@style/Theme.MoKhata">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".distr.PicklistActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MoKhata" />
     </application>
 
 </manifest>
