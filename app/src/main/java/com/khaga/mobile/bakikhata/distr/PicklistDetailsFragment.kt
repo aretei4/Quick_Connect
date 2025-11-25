@@ -139,7 +139,7 @@ class PicklistDetailsFragment : Fragment() {
 
     private fun setupObservers() {
         viewModel.otpResponse.observe(viewLifecycleOwner) { response ->
-            if (response?.status == "success") {
+            if (response?.success!!) {
                 generatedOtp = response.otp
                 Toast.makeText(requireContext(), "OTP Sent: ${response.otp}", Toast.LENGTH_LONG).show()
             } else {
@@ -149,10 +149,11 @@ class PicklistDetailsFragment : Fragment() {
         }
 
         viewModel.deliveryResponse.observe(viewLifecycleOwner) { response ->
-            if (response?.status == "saved") {
+            if (response?.success!!) {
                 Toast.makeText(requireContext(), "Details Saved ✅", Toast.LENGTH_LONG).show()
+                parentFragmentManager.popBackStack()
             } else {
-                Toast.makeText(requireContext(), "Failed to save", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Failed to save"+response.message, Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -42,13 +42,31 @@ class PicklistActivity : AppCompatActivity() {
     // ✅ Handle toolbar menu clicks
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
+
+            R.id.menu_picklist -> {
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, ListFragment())
+                    .commit()
+                true
+            }
+
+            R.id.menu_update_customer -> {
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, DirectionFragment())
+                    .addToBackStack(null)
+                    .commit()
+                true
+            }
+
             R.id.action_logout -> {
                 PreferenceHelper.logout(this)
                 startActivity(Intent(this, LaunchActivity::class.java))
                 finish()
                 true
             }
+
             else -> super.onOptionsItemSelected(item)
         }
     }
+
 }

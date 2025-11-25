@@ -3,6 +3,7 @@ plugins {
     id 'org.jetbrains.kotlin.android'
     id 'org.jetbrains.kotlin.plugin.compose'
     id 'kotlin-kapt'
+    id 'kotlin-parcelize'
 }
 
 apply from: "$project.rootDir/buildscripts/dependencies.gradle"
@@ -89,7 +90,9 @@ dependencies {
     // Lifecycle (ViewModel + LiveData)
     implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4'
     implementation 'androidx.lifecycle:lifecycle-livedata-ktx:2.9.4'
-
+    implementation 'com.google.android.gms:play-services-location:21.0.1'
+    // Coroutine support for Task.await()
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3"
     // UI
     implementation 'androidx.recyclerview:recyclerview:1.4.0'
     //Room

@@ -1,11 +1,13 @@
 package com.khaga.mobile.bakikhata.api
 
 import com.khaga.mobile.bakikhata.api.model.ApiResponse
+import com.khaga.mobile.bakikhata.api.model.CustomerResponse
 import com.khaga.mobile.bakikhata.api.model.DeliveryStatusRequest
 import com.khaga.mobile.bakikhata.api.model.LoginRequest
 import com.khaga.mobile.bakikhata.api.model.LoginResponse
 import com.khaga.mobile.bakikhata.api.model.SendOtpRequest
 import com.khaga.mobile.bakikhata.api.model.SendOtpResponse
+import com.khaga.mobile.bakikhata.api.model.UpdateCustomerRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -33,4 +35,9 @@ interface ApiService {
 
     @POST("delivery/delivery-status")
     suspend fun updateDelivery(@Body request: DeliveryStatusRequest): Response<ApiResponse>
+
+    @GET("excel/customerList")   // <-- Only ONE call
+    suspend fun getAllCustomers(): Response<List<CustomerResponse>>
+    @POST("excel/saveCustomer")
+    suspend fun updateCustomer(@Body req: UpdateCustomerRequest): Response<ApiResponse>
 }
