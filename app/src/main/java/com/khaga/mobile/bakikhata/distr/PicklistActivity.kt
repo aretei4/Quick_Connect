@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
 import com.khaga.mobile.bakikhata.distr.Constants_Distr.DELIVEREY_ID
 
 
@@ -27,12 +28,39 @@ class PicklistActivity : AppCompatActivity() {
 
         // Set dynamic title using login ID
         val loginId = PreferenceHelper.getLoginId(this)
-        supportActionBar?.title = "Welcome, $loginId"
+        val loginName = PreferenceHelper.getLoginName(this)
+        supportActionBar?.title = "Welcome, $loginName"
         DELIVEREY_ID = ""+loginId
         // Default fragment
+        buttomMenu()
         supportFragmentManager.beginTransaction()
-            .replace(R.id.fragmentContainer, ListFragment())
+           // .replace(R.id.fragmentContainer, ListFragment())
+            .replace(R.id.fragmentContainer, DeliverySummaryFragment())
             .commit()
+    }
+    private fun loadFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .commit()
+    }
+    fun buttomMenu(){
+        binding.bottomNavigation.setOnItemSelectedListener {
+            when (it.itemId) {
+                R.id.nav_home -> {
+                    loadFragment(DeliverySummaryFragment())
+                    true
+                }
+                R.id.nav_dashboard -> {
+                    loadFragment(ListFragment())
+                    true
+                }
+                R.id.nav_profile -> {
+                    loadFragment(ListFragment())
+                    true
+                }
+                else -> false
+            }
+        }
     }
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)

@@ -3,6 +3,7 @@ package com.khaga.mobile.bakikhata.api
 import com.khaga.mobile.bakikhata.api.model.ApiResponse
 import com.khaga.mobile.bakikhata.api.model.CustomerResponse
 import com.khaga.mobile.bakikhata.api.model.DeliveryStatusRequest
+import com.khaga.mobile.bakikhata.api.model.DeliverySummary
 import com.khaga.mobile.bakikhata.api.model.LoginRequest
 import com.khaga.mobile.bakikhata.api.model.LoginResponse
 import com.khaga.mobile.bakikhata.api.model.SendOtpRequest
@@ -18,7 +19,7 @@ import retrofit2.http.Query
 interface ApiService {
     @GET("api/picklists")
     suspend fun getPicklists(): Response<List<PicklistItem>>
-    @POST("login")
+    @POST("delivery/login")
     suspend fun login(@Body request: LoginRequest): Response<LoginResponse>
     @GET("sales")
     suspend fun getSalesByPicklistNo(
@@ -40,4 +41,8 @@ interface ApiService {
     suspend fun getAllCustomers(): Response<List<CustomerResponse>>
     @POST("excel/saveCustomer")
     suspend fun updateCustomer(@Body req: UpdateCustomerRequest): Response<ApiResponse>
+        @GET("dashboard/delivery-summary")
+        suspend fun getDeliverySummary(
+            @Query("boyId") boyId: Int
+        ): Response<DeliverySummary>
 }

@@ -107,41 +107,4 @@ class UpdateCustomerViewModel : ViewModel() {
         }
     }
 
-    fun fetchLocation2(context: Context) {
-
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
-
-        try {
-            val priority = Priority.PRIORITY_HIGH_ACCURACY
-
-            fusedLocationClient!!.getCurrentLocation(priority, null)
-                .addOnSuccessListener @androidx.annotation.RequiresPermission(android.Manifest.permission.ACCESS_FINE_LOCATION) { loc ->
-                    if (loc != null) {
-                        locationData.value = Pair(loc.latitude, loc.longitude)
-                    } else {
-                        // fallback to last known
-                        getLastKnownLocation()
-                    }
-                }
-                .addOnFailureListener {
-                    locationData.value = Pair(0.00001, 0.00)
-                }
-
-        } catch (e: SecurityException) {
-            locationData.value = Pair(0.00001, 0.00)
-        }
-    }
-
-    @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
-    private fun getLastKnownLocation() {
-        fusedLocationClient!!.lastLocation
-            .addOnSuccessListener { loc ->
-                if (loc != null) {
-                    locationData.value = Pair(loc.latitude, loc.longitude)
-                } else {
-                    locationData.value = Pair(0.00001, 0.00)
-                }
-            }
-    }
-
 }

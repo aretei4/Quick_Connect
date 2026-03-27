@@ -2,6 +2,8 @@ package com.khaga.mobile.bakikhata.distr
 
 
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,6 +11,8 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import android.widget.RadioGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import com.khaga.mobile.bakikhata.api.model.DeliveryStatusRequest
@@ -29,6 +33,21 @@ class PicklistDetailsFragment : Fragment() {
     private var selectedPaymentMode: String = ""
     private var generatedOtp: String? = "1234"
     private var selectedReason: String = ""
+    private var custLat = 0.0
+    private var custLon = 0.0
+
+    private val permissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+
+            val granted = result[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+                    result[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+
+            if (granted) {
+                viewModel.fetchLocation(requireContext())
+            } else {
+                Toast.makeText(requireContext(), "Location permission denied", Toast.LENGTH_SHORT).show()
+            }
+        }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentPicklistDetailsBinding.inflate(inflater, container, false)
@@ -45,7 +64,13 @@ class PicklistDetailsFragment : Fragment() {
         setupReasonSpinner()
         setupObservers()
         setupListeners()
-
+        checkLocationPermission()
+        viewModel.locationData.observe(viewLifecycleOwner) { loc ->
+            loc?.let {
+                custLat = it.first
+                custLon = it.second
+            }
+        }
         return binding.root
     }
 
@@ -116,7 +141,9 @@ class PicklistDetailsFragment : Fragment() {
                 selectedPaymentMode,
                 false,
                 true,
-                null)
+                null,
+                custLat,
+                custLon)
             viewModel.updateDeliveryStatus(deReq)
         }
 
@@ -132,7 +159,9 @@ class PicklistDetailsFragment : Fragment() {
                 "",
                 false,
                 false,
-                selectedReason)
+                selectedReason,
+                custLat,
+                custLon)
             viewModel.updateDeliveryStatus(deReq)
         }
     }
@@ -157,7 +186,21 @@ class PicklistDetailsFragment : Fragment() {
             }
         }
     }
+    private fun checkLocationPermission() {
+        val fine = Manifest.permission.ACCESS_FINE_LOCATION
+        val coarse = Manifest.permission.ACCESS_COARSE_LOCATION
 
+        val hasFine = ContextCompat.checkSelfPermission(requireContext(), fine) ==
+                PackageManager.PERMISSION_GRANTED
+        val hasCoarse = ContextCompat.checkSelfPermission(requireContext(), coarse) ==
+                PackageManager.PERMISSION_GRANTED
+
+        if (hasFine && hasCoarse) {
+            viewModel.fetchLocation(requireContext())
+        } else {
+            permissionLauncher.launch(arrayOf(fine, coarse))
+        }
+    }
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

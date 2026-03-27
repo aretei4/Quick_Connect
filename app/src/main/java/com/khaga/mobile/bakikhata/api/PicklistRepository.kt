@@ -3,6 +3,7 @@ package com.khaga.mobile.bakikhata.api
 import android.util.Log
 import com.khaga.mobile.bakikhata.api.model.ApiResponse
 import com.khaga.mobile.bakikhata.api.model.DeliveryStatusRequest
+import com.khaga.mobile.bakikhata.api.model.DeliverySummary
 import com.khaga.mobile.bakikhata.api.model.LoginRequest
 import com.khaga.mobile.bakikhata.api.model.LoginResponse
 import com.khaga.mobile.bakikhata.api.model.SendOtpRequest
@@ -42,5 +43,8 @@ class PicklistRepository {
         val req =poReq
         val response = api.updateDelivery(req)
         return if (response.isSuccessful) response.body() else null
+    }
+    suspend fun getDeliverySummary(boyId: Int): Response<DeliverySummary> {
+        return api.getDeliverySummary(boyId)
     }
 }

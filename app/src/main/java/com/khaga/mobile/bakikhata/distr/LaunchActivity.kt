@@ -3,12 +3,27 @@ package com.khaga.mobile.bakikhata.distr
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.viewModels
+import com.khaga.mobile.bakikhata.api.PicklistRepository
 import com.khaga.mobile.bakikhata.databinding.ActivityLaunchBinding
+import kotlin.getValue
 
 class LaunchActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLaunchBinding
+
+
+    private val loginViewModel: LoginViewModel by viewModels {
+        LoginViewModelFactory(
+            PicklistRepository()
+        )
+    }
+
+
+
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,6 +39,37 @@ class LaunchActivity : AppCompatActivity() {
         setupLoginTypeSwitch()
         setupOtpLogin()
         setupUserPassLogin()
+
+        loginViewModel.loginResponse.observe(this) { response ->
+
+            if (response != null) {
+
+                val userId = response.deliveryId!!
+                val user_Name = response.deliveryName!!
+
+                PreferenceHelper.setLoggedIn(this, true)
+                PreferenceHelper.setLoginId(this, userId)
+
+                PreferenceHelper.setLoggedIn(this, true)
+                PreferenceHelper.setLoginName(this, user_Name)
+
+                Toast.makeText(
+                    this,
+                    "Welcome ${user_Name}",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                startPicklistScreen()
+
+            } else {
+                Toast.makeText(
+                    this,
+                    "Invalid username or password",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+
     }
 
     // -------------------------------
@@ -61,8 +107,10 @@ class LaunchActivity : AppCompatActivity() {
             val otp = binding.etOtp.text.toString()
 
             if (otp == "1234") {  // dummy OTP success
-                PreferenceHelper.setLoggedIn(this, true)
-                PreferenceHelper.setLoginId(this, binding.etMobile.text.toString())
+               // PreferenceHelper.setLoggedIn(this, true)
+                //PreferenceHelper.setLoginId(this, binding.etMobile.text.toString())
+                val mobile = binding.etMobile.text.toString()
+                loginViewModel.login(mobile,mobile)
                 show("OTP Login Successful")
                 startPicklistScreen()
             } else {

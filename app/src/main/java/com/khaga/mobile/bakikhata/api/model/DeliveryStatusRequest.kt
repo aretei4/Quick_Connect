@@ -7,5 +7,7 @@ data class DeliveryStatusRequest(
     val paymentMode: String,
     val otp: Boolean,
     val delivered: Boolean,
-    val reason: String?
+    val reason: String?,
+    val lat: Double,
+    val lon: Double
 )
