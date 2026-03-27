@@ -14,19 +14,36 @@ class LoginViewModel(private val repository: PicklistRepository) : ViewModel() {
     private val _loginResponse = MutableLiveData<LoginResponse?>()
     val loginResponse: LiveData<LoginResponse?> get() = _loginResponse
 
+    private val _loading = MutableLiveData<Boolean>()
+    val loading: LiveData<Boolean> = _loading
+
+    private val _error = MutableLiveData<String?>()
+    val error: LiveData<String?> = _error
+
     fun login(username: String, password: String) {
+
+        _loading.value = true
+        _error.value = null
+
         viewModelScope.launch {
             try {
                 val response = repository.login(username, password)
-                if (response.isSuccessful) {
+
+                if (response.isSuccessful && response.body() != null) {
                     _loginResponse.value = response.body()
                 } else {
+                    _error.value = "Invalid username or password"
                     _loginResponse.value = null
                 }
+
             } catch (e: Exception) {
-                Log.e("LoginViewModel", "Error: ${e.message}")
+                Log.e("LoginViewModel", "Error", e)
+                _error.value = e.localizedMessage ?: "Server error"
                 _loginResponse.value = null
+            } finally {
+                _loading.value = false
             }
         }
     }
 }
+

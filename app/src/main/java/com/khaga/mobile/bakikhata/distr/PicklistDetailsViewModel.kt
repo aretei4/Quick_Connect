@@ -12,6 +12,9 @@ import kotlinx.coroutines.launch
 
 class PicklistDetailsViewModel : ViewModel() {
 
+    private var fusedLocationClient: FusedLocationProviderClient? = null
+    val locationData = MutableLiveData<Pair<Double, Double>>()
+
     private val repo = PicklistRepository()
 
     private val _otpResponse = MutableLiveData<SendOtpResponse?>()
@@ -26,7 +29,23 @@ class PicklistDetailsViewModel : ViewModel() {
             _otpResponse.postValue(result)
         }
     }
-
+    fun fetchLocation(context: Context) {
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
+        val priority = Priority.PRIORITY_HIGH_ACCURACY
+        try {
+            fusedLocationClient!!.getCurrentLocation(priority,null)
+                .addOnSuccessListener { loc ->
+                    if (loc != null) {
+                        locationData.value = Pair(loc.latitude, loc.longitude)
+                    }
+                }
+                .addOnFailureListener {
+                    locationData.value = Pair(0.00001,.00)
+                }
+        } catch (e: SecurityException) {
+            locationData.value = Pair(0.00001,.00)
+        }
+    }
     fun updateDeliveryStatus(
         poReq:DeliveryStatusRequest
     ) {

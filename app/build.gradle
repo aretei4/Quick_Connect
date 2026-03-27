@@ -19,8 +19,8 @@ android {
         minSdk 30
         //noinspection EditedTargetSdkVersion
         targetSdkVersion 36
-        versionCode 22
-        versionName "1.20"
+        versionCode 23
+        versionName "1.22"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 

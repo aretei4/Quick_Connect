@@ -43,4 +43,7 @@ class PicklistRepository {
         val response = api.updateDelivery(req)
         return if (response.isSuccessful) response.body() else null
     }
+    suspend fun getDeliverySummary(boyId: Int): Response<DeliverySummary> {
+        return api.getDeliverySummary(boyId)
+    }
 }

@@ -9,6 +9,8 @@ object PreferenceHelper {
     private const val KEY_LOGGED_IN = "is_logged_in"
     private const val KEY_LOGIN_ID = "login_id"
 
+    private const val KEY_LOGIN_NAME = "login_NAME"
+
     private fun getPrefs(context: Context): SharedPreferences {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
     }
@@ -32,4 +34,12 @@ object PreferenceHelper {
     fun logout(context: Context) {
         getPrefs(context).edit().clear().apply()
     }
+    fun setLoginName(context: Context, loginId: String) {
+        getPrefs(context).edit().putString(KEY_LOGIN_NAME, loginId).apply()
+    }
+
+    fun getLoginName(context: Context): String? {
+        return getPrefs(context).getString(KEY_LOGIN_NAME, "null")
+    }
+
 }
