@@ -3,6 +3,7 @@ package com.khaga.mobile.quick.api
 import com.khaga.mobile.quick.api.model.ApiResponse
 import com.khaga.mobile.quick.api.model.CustomerResponse
 import com.khaga.mobile.quick.api.model.DeliveryStatusRequest
+import com.khaga.mobile.quick.api.model.DeliverySummary
 import com.khaga.mobile.quick.api.model.LoginRequest
 import com.khaga.mobile.quick.api.model.LoginResponse
 import com.khaga.mobile.quick.api.model.SendOtpRequest

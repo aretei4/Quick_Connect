@@ -1,12 +1,13 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import android.os.Bundle
 import android.view.*
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.khaga.mobile.bakikhata.databinding.FragmentDeliverySummaryBinding
-import com.khaga.mobile.bakikhata.distr.Constants_Distr.DELIVEREY_ID
+import com.khaga.mobile.bakikhata.distr.DeliveryViewModel
+import com.khaga.mobile.quick.databinding.FragmentDeliverySummaryBinding
+import com.khaga.mobile.quick.distr.Constants_Distr.DELIVEREY_ID
 
 
 class DeliverySummaryFragment : Fragment() {

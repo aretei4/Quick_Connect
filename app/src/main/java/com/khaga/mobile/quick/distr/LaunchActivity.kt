@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import com.khaga.mobile.quick.api.PicklistRepository
 import com.khaga.mobile.quick.databinding.ActivityLaunchBinding
 
 class LaunchActivity : AppCompatActivity() {

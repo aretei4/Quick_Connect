@@ -1,8 +1,9 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.khaga.mobile.bakikhata.api.PicklistRepository
+import com.khaga.mobile.quick.api.PicklistRepository
+
 
 class LoginViewModelFactory(
     private val repository: PicklistRepository

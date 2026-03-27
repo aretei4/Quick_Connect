@@ -1,8 +1,9 @@
 package com.khaga.mobile.bakikhata.distr
 
 import androidx.lifecycle.*
-import com.khaga.mobile.bakikhata.api.PicklistRepository
-import com.khaga.mobile.bakikhata.api.model.DeliverySummary
+import com.khaga.mobile.quick.api.PicklistRepository
+
+import com.khaga.mobile.quick.api.model.DeliverySummary
 import kotlinx.coroutines.launch
 
 class DeliveryViewModel : ViewModel() {
