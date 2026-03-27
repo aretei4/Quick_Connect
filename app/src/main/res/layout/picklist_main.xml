@@ -13,8 +13,7 @@
         android:background="@color/teal_700"
         android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
         app:title="Dashboard"
-        app:titleTextColor="@android:color/white"
-        app:menu="@menu/menu_main" />
+        app:titleTextColor="@android:color/white" />
 
     <!-- ✅ FIXED: takes remaining space only -->
     <FrameLayout
