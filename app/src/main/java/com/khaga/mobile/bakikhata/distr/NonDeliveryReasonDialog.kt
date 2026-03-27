@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 
 
@@ -10,7 +10,7 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.EditText
 import android.widget.Spinner
-import com.khaga.mobile.bakikhata.R
+import com.khaga.mobile.quick.R
 
 
 /**

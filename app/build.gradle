@@ -13,9 +13,9 @@ android {
         abortOnError false
     }
     compileSdk 36
-    namespace = "com.khaga.mobile.bakikhata"
+    namespace = "com.khaga.mobile.quick"
     defaultConfig {
-        applicationId "com.khaga.mobile.bakikhata"
+        applicationId "com.khaga.mobile.quick"
         minSdk 30
         //noinspection EditedTargetSdkVersion
         targetSdkVersion 36

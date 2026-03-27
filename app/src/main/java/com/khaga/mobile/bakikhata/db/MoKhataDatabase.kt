@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.db
+package com.khaga.mobile.quick.db
 
 import android.content.Context
 import androidx.room.Database

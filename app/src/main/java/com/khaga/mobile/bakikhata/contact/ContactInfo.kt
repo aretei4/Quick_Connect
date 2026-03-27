@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.contact
+package com.khaga.mobile.quick.contact
 
 import android.os.Parcel
 import android.os.Parcelable

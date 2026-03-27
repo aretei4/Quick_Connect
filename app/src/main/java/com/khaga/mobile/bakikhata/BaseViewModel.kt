@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata
+package com.khaga.mobile.quick
 
 
 import android.content.Context

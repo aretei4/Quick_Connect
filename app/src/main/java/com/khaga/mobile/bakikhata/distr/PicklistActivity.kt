@@ -1,7 +1,7 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.databinding.PicklistMainBinding
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.databinding.PicklistMainBinding
 
 
 
@@ -10,7 +10,7 @@ import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
-import com.khaga.mobile.bakikhata.distr.Constants_Distr.DELIVEREY_ID
+import com.khaga.mobile.quick.distr.Constants_Distr.DELIVEREY_ID
 
 
 class PicklistActivity : AppCompatActivity() {

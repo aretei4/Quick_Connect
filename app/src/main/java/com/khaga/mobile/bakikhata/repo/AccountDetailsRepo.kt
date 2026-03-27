@@ -1,14 +1,14 @@
-package com.khaga.mobile.bakikhata.repo
+package com.khaga.mobile.quick.repo
 
 import android.app.Activity
 import android.content.ContentValues
 import android.util.Log
-import com.khaga.mobile.bakikhata.BaseActivity
-import com.khaga.mobile.bakikhata.db.AccountDetailsDb
-import com.khaga.mobile.bakikhata.db.AccountHeadDb
-import com.khaga.mobile.bakikhata.db.MoKhataDatabase
-import com.khaga.mobile.bakikhata.model.AccountModel
-import com.khaga.mobile.bakikhata.util.UserDetails
+import com.khaga.mobile.quick.BaseActivity
+import com.khaga.mobile.quick.db.AccountDetailsDb
+import com.khaga.mobile.quick.db.AccountHeadDb
+import com.khaga.mobile.quick.db.MoKhataDatabase
+import com.khaga.mobile.quick.model.AccountModel
+import com.khaga.mobile.quick.util.UserDetails
 import java.util.ArrayList
 
 class AccountDetailsRepo(val activity: Activity) {

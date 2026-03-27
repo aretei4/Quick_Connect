@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.khaga.mobile.bakikhata">
+    package="com.khaga.mobile.quick">
 
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -26,7 +26,7 @@
         android:theme="@style/Theme.MoKhata"
         tools:targetApi="35">
         <activity
-            android:name="com.khaga.mobile.bakikhata.distr.LaunchActivity"
+            android:name="com.khaga.mobile.quick.distr.LaunchActivity"
             android:exported="true"
             android:theme="@style/Theme.MoKhata">
             <intent-filter>

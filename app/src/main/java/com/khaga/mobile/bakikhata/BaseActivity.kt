@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata
+package com.khaga.mobile.quick
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,7 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.khaga.mobile.bakikhata.db.MoKhataDatabase
+import com.khaga.mobile.quick.db.MoKhataDatabase
 
 
 open class BaseActivity : AppCompatActivity() {

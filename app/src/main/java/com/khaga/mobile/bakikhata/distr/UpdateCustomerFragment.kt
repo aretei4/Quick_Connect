@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -11,8 +11,8 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.khaga.mobile.bakikhata.api.model.UpdateCustomerRequest
-import com.khaga.mobile.bakikhata.databinding.FragmentUpdateCustomerBinding
+import com.khaga.mobile.quick.api.model.UpdateCustomerRequest
+import com.khaga.mobile.quick.databinding.FragmentUpdateCustomerBinding
 
 class UpdateCustomerFragment : Fragment() {
 

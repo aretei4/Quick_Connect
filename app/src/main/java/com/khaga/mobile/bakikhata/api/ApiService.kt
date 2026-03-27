@@ -1,13 +1,13 @@
-package com.khaga.mobile.bakikhata.api
+package com.khaga.mobile.quick.api
 
-import com.khaga.mobile.bakikhata.api.model.ApiResponse
-import com.khaga.mobile.bakikhata.api.model.CustomerResponse
-import com.khaga.mobile.bakikhata.api.model.DeliveryStatusRequest
-import com.khaga.mobile.bakikhata.api.model.LoginRequest
-import com.khaga.mobile.bakikhata.api.model.LoginResponse
-import com.khaga.mobile.bakikhata.api.model.SendOtpRequest
-import com.khaga.mobile.bakikhata.api.model.SendOtpResponse
-import com.khaga.mobile.bakikhata.api.model.UpdateCustomerRequest
+import com.khaga.mobile.quick.api.model.ApiResponse
+import com.khaga.mobile.quick.api.model.CustomerResponse
+import com.khaga.mobile.quick.api.model.DeliveryStatusRequest
+import com.khaga.mobile.quick.api.model.LoginRequest
+import com.khaga.mobile.quick.api.model.LoginResponse
+import com.khaga.mobile.quick.api.model.SendOtpRequest
+import com.khaga.mobile.quick.api.model.SendOtpResponse
+import com.khaga.mobile.quick.api.model.UpdateCustomerRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET

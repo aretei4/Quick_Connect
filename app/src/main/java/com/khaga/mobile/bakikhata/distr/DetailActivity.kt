@@ -1,10 +1,10 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.google.gson.Gson
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.api.PicklistItem
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.api.PicklistItem
 
 class DetailActivity : AppCompatActivity() {
 

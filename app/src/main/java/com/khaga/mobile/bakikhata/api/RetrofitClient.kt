@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.api
+package com.khaga.mobile.quick.api
 
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor

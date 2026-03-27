@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.util
+package com.khaga.mobile.quick.util
 
 import android.app.Activity
 import android.app.DatePickerDialog
@@ -6,7 +6,7 @@ import android.graphics.Color
 import android.view.View
 import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
-import com.khaga.mobile.bakikhata.R
+import com.khaga.mobile.quick.R
 import java.util.*
 
 

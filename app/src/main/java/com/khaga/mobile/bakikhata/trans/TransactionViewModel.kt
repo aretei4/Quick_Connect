@@ -1,17 +1,17 @@
-package com.khaga.mobile.bakikhata.trans
+package com.khaga.mobile.quick.trans
 
 import android.app.Activity
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.khaga.mobile.bakikhata.BaseViewModel
-import com.khaga.mobile.bakikhata.MainActivity
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.db.TransactionDetailsDb
-import com.khaga.mobile.bakikhata.model.TransModel
-import com.khaga.mobile.bakikhata.repo.TransactionDetailsRepo
-import com.khaga.mobile.bakikhata.util.showErrorMessage
+import com.khaga.mobile.quick.BaseViewModel
+import com.khaga.mobile.quick.MainActivity
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.db.TransactionDetailsDb
+import com.khaga.mobile.quick.model.TransModel
+import com.khaga.mobile.quick.repo.TransactionDetailsRepo
+import com.khaga.mobile.quick.util.showErrorMessage
 import kotlinx.coroutines.launch
 import java.util.*
 import kotlin.collections.ArrayList

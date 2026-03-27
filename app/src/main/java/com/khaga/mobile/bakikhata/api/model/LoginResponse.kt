@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.api.model
+package com.khaga.mobile.quick.api.model
 
 data class LoginResponse(
     val token: String,

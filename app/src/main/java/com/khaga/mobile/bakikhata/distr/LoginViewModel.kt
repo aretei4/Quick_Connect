@@ -1,12 +1,12 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.khaga.mobile.bakikhata.api.PicklistRepository
-import com.khaga.mobile.bakikhata.api.model.LoginResponse
+import com.khaga.mobile.quick.api.PicklistRepository
+import com.khaga.mobile.quick.api.model.LoginResponse
 import kotlinx.coroutines.launch
 
 class LoginViewModel(private val repository: PicklistRepository) : ViewModel() {

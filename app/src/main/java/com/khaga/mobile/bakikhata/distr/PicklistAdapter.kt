@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 // PicklistAdapter.kt
 
 // PicklistAdapter.kt
@@ -7,9 +7,9 @@ package com.khaga.mobile.bakikhata.distr
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.khaga.mobile.bakikhata.api.PicklistItem
-import com.khaga.mobile.bakikhata.databinding.ItemPicklistBinding
-import com.khaga.mobile.bakikhata.databinding.RowPicklistHeaderBinding
+import com.khaga.mobile.quick.api.PicklistItem
+import com.khaga.mobile.quick.databinding.ItemPicklistBinding
+import com.khaga.mobile.quick.databinding.RowPicklistHeaderBinding
 
 
 class PicklistAdapter(

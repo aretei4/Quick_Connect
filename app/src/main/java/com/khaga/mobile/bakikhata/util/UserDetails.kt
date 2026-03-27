@@ -1,7 +1,7 @@
-package com.khaga.mobile.bakikhata.util
+package com.khaga.mobile.quick.util
 
-import com.khaga.mobile.bakikhata.contact.ContactInfo
-import com.khaga.mobile.bakikhata.model.AccountModel
+import com.khaga.mobile.quick.contact.ContactInfo
+import com.khaga.mobile.quick.model.AccountModel
 
 class UserDetails {
     companion object{

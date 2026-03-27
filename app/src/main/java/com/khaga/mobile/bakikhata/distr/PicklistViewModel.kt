@@ -1,12 +1,12 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.khaga.mobile.bakikhata.api.PicklistItem
-import com.khaga.mobile.bakikhata.api.PicklistItemResponse
-import com.khaga.mobile.bakikhata.api.PicklistRepository
+import com.khaga.mobile.quick.api.PicklistItem
+import com.khaga.mobile.quick.api.PicklistItemResponse
+import com.khaga.mobile.quick.api.PicklistRepository
 import kotlinx.coroutines.launch
 
 class PicklistViewModel : ViewModel() {
