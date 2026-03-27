@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.api.model
+package com.khaga.mobile.quick.api.model
 
 import android.os.Parcelable
 import kotlinx.parcelize.Parcelize

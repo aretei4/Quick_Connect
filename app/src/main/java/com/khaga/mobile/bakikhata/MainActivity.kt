@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata
+package com.khaga.mobile.quick
 
 import android.content.Intent
 import android.os.Bundle
@@ -16,13 +16,13 @@ import android.widget.Toast
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
-import com.khaga.mobile.bakikhata.account.AccountViewModel
-import com.khaga.mobile.bakikhata.contact.ContactInfo
-import com.khaga.mobile.bakikhata.contact.parseContactDetails
-import com.khaga.mobile.bakikhata.databinding.ActivityMainBinding
-import com.khaga.mobile.bakikhata.db.AccountHeadDb
-import com.khaga.mobile.bakikhata.util.Constants.Companion.CONTACT_PICK_CODE
-import com.khaga.mobile.bakikhata.util.UserDetails
+import com.khaga.mobile.quick.account.AccountViewModel
+import com.khaga.mobile.quick.contact.ContactInfo
+import com.khaga.mobile.quick.contact.parseContactDetails
+import com.khaga.mobile.quick.databinding.ActivityMainBinding
+import com.khaga.mobile.quick.db.AccountHeadDb
+import com.khaga.mobile.quick.util.Constants.Companion.CONTACT_PICK_CODE
+import com.khaga.mobile.quick.util.UserDetails
 
 class MainActivity : BaseActivity() {
 

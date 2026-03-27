@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 
 
@@ -15,9 +15,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.khaga.mobile.bakikhata.api.model.DeliveryStatusRequest
-import com.khaga.mobile.bakikhata.databinding.FragmentPicklistDetailsBinding
-import com.khaga.mobile.bakikhata.distr.Constants_Distr.DELIVEREY_ID
+import com.khaga.mobile.quick.api.model.DeliveryStatusRequest
+import com.khaga.mobile.quick.databinding.FragmentPicklistDetailsBinding
+import com.khaga.mobile.quick.distr.Constants_Distr.DELIVEREY_ID
 
 
 class PicklistDetailsFragment : Fragment() {

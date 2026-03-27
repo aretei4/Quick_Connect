@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.transentry
+package com.khaga.mobile.quick.transentry
 
 
 import android.app.Activity
@@ -6,18 +6,18 @@ import android.content.ContentValues.TAG
 import android.util.Log
 import android.view.View
 import androidx.lifecycle.viewModelScope
-import com.khaga.mobile.bakikhata.BaseViewModel
-import com.khaga.mobile.bakikhata.MainActivity
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.contact.ContactInfo
-import com.khaga.mobile.bakikhata.db.AccountHeadDb
-import com.khaga.mobile.bakikhata.db.TransactionDetailsDb
-import com.khaga.mobile.bakikhata.model.TransModel
-import com.khaga.mobile.bakikhata.repo.AccountDetailsRepo
-import com.khaga.mobile.bakikhata.repo.TransactionDetailsRepo
-import com.khaga.mobile.bakikhata.util.UserDetails
-import com.khaga.mobile.bakikhata.util.Util
-import com.khaga.mobile.bakikhata.util.showErrorMessage
+import com.khaga.mobile.quick.BaseViewModel
+import com.khaga.mobile.quick.MainActivity
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.contact.ContactInfo
+import com.khaga.mobile.quick.db.AccountHeadDb
+import com.khaga.mobile.quick.db.TransactionDetailsDb
+import com.khaga.mobile.quick.model.TransModel
+import com.khaga.mobile.quick.repo.AccountDetailsRepo
+import com.khaga.mobile.quick.repo.TransactionDetailsRepo
+import com.khaga.mobile.quick.util.UserDetails
+import com.khaga.mobile.quick.util.Util
+import com.khaga.mobile.quick.util.showErrorMessage
 import kotlinx.coroutines.launch
 
 

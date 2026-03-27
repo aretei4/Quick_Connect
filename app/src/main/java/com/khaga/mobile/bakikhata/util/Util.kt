@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.util
+package com.khaga.mobile.quick.util
 
 
 import android.app.Activity

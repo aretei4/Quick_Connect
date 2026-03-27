@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.account
+package com.khaga.mobile.quick.account
 
 
 import android.app.Activity
@@ -7,16 +7,16 @@ import android.util.Log
 import android.view.View
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.khaga.mobile.bakikhata.BaseViewModel
-import com.khaga.mobile.bakikhata.MainActivity
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.contact.ContactInfo
-import com.khaga.mobile.bakikhata.db.AccountDetailsDb
-import com.khaga.mobile.bakikhata.model.AccountModel
-import com.khaga.mobile.bakikhata.repo.AccountDetailsRepo
-import com.khaga.mobile.bakikhata.util.UserDetails
-import com.khaga.mobile.bakikhata.util.Util
-import com.khaga.mobile.bakikhata.util.showErrorMessage
+import com.khaga.mobile.quick.BaseViewModel
+import com.khaga.mobile.quick.MainActivity
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.contact.ContactInfo
+import com.khaga.mobile.quick.db.AccountDetailsDb
+import com.khaga.mobile.quick.model.AccountModel
+import com.khaga.mobile.quick.repo.AccountDetailsRepo
+import com.khaga.mobile.quick.util.UserDetails
+import com.khaga.mobile.quick.util.Util
+import com.khaga.mobile.quick.util.showErrorMessage
 import kotlinx.coroutines.launch
 
 

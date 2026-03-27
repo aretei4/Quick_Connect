@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.trans
+package com.khaga.mobile.quick.trans
 
 import android.graphics.Color
 import android.util.Log
@@ -9,10 +9,10 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.fragment.app.FragmentActivity
 import androidx.recyclerview.widget.RecyclerView
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.model.TransModel
-import com.khaga.mobile.bakikhata.util.Constants
-import com.khaga.mobile.bakikhata.util.UserDetails
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.model.TransModel
+import com.khaga.mobile.quick.util.Constants
+import com.khaga.mobile.quick.util.UserDetails
 import java.text.SimpleDateFormat
 import java.time.LocalDateTime
 import java.time.ZoneOffset

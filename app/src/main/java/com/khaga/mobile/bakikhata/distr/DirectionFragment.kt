@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import android.app.AlertDialog
 import android.content.Intent
@@ -13,9 +13,9 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.api.model.CustomerResponse
-import com.khaga.mobile.bakikhata.databinding.DirectionFragmentBinding
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.api.model.CustomerResponse
+import com.khaga.mobile.quick.databinding.DirectionFragmentBinding
 
 class DirectionFragment : Fragment() {
 

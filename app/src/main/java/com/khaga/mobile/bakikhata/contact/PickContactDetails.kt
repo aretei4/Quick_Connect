@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.contact
+package com.khaga.mobile.quick.contact
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -10,8 +10,8 @@ import android.provider.ContactsContract
 import android.util.Log
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.khaga.mobile.bakikhata.util.Constants.Companion.CONTACT_PERMISSION_CODE
-import com.khaga.mobile.bakikhata.util.Constants.Companion.CONTACT_PICK_CODE
+import com.khaga.mobile.quick.util.Constants.Companion.CONTACT_PERMISSION_CODE
+import com.khaga.mobile.quick.util.Constants.Companion.CONTACT_PICK_CODE
 
 
 fun Activity.checkContactPermission(): Boolean{

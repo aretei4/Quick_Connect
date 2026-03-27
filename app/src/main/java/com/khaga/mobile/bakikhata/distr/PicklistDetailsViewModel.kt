@@ -1,16 +1,12 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
-import android.content.Context
-import com.khaga.mobile.bakikhata.api.PicklistRepository
-import com.khaga.mobile.bakikhata.api.model.ApiResponse
-import com.khaga.mobile.bakikhata.api.model.SendOtpResponse
+import com.khaga.mobile.quick.api.PicklistRepository
+import com.khaga.mobile.quick.api.model.ApiResponse
+import com.khaga.mobile.quick.api.model.SendOtpResponse
 
 
 import androidx.lifecycle.*
-import com.google.android.gms.location.FusedLocationProviderClient
-import com.google.android.gms.location.LocationServices
-import com.google.android.gms.location.Priority
-import com.khaga.mobile.bakikhata.api.model.DeliveryStatusRequest
+import com.khaga.mobile.quick.api.model.DeliveryStatusRequest
 
 import kotlinx.coroutines.launch
 

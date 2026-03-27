@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.account
+package com.khaga.mobile.quick.account
 
 import android.view.LayoutInflater
 import android.view.View
@@ -8,8 +8,8 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.FragmentActivity
 import androidx.recyclerview.widget.RecyclerView
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.model.AccountModel
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.model.AccountModel
 
 class AccountAdapter(
     private val context: FragmentActivity?,

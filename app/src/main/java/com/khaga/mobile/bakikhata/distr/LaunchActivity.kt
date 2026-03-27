@@ -1,14 +1,11 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.fragment.app.viewModels
-import com.khaga.mobile.bakikhata.api.PicklistRepository
-import com.khaga.mobile.bakikhata.databinding.ActivityLaunchBinding
-import kotlin.getValue
+import com.khaga.mobile.quick.databinding.ActivityLaunchBinding
 
 class LaunchActivity : AppCompatActivity() {
 

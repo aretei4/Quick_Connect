@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import android.Manifest
 import android.app.Activity
@@ -16,11 +16,11 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
-import com.khaga.mobile.bakikhata.api.UpdateCustomerRepository
-import com.khaga.mobile.bakikhata.api.model.ApiResponse
-import com.khaga.mobile.bakikhata.api.model.CustomerResponse
+import com.khaga.mobile.quick.api.UpdateCustomerRepository
+import com.khaga.mobile.quick.api.model.ApiResponse
+import com.khaga.mobile.quick.api.model.CustomerResponse
 
-import com.khaga.mobile.bakikhata.api.model.UpdateCustomerRequest
+import com.khaga.mobile.quick.api.model.UpdateCustomerRequest
 import kotlinx.coroutines.launch
 import okhttp3.internal.http2.Http2Reader
 import retrofit2.Response

@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.account
+package com.khaga.mobile.quick.account
 
 import android.os.Bundle
 import android.util.Log
@@ -13,13 +13,13 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import com.khaga.mobile.bakikhata.MainActivity
-import com.khaga.mobile.bakikhata.contact.ContactInfo
-import com.khaga.mobile.bakikhata.contact.checkContactPermission
-import com.khaga.mobile.bakikhata.contact.pickContact
-import com.khaga.mobile.bakikhata.contact.requestContactPermission
-import com.khaga.mobile.bakikhata.databinding.FragmentAccountBinding
-import com.khaga.mobile.bakikhata.model.AccountModel
+import com.khaga.mobile.quick.MainActivity
+import com.khaga.mobile.quick.contact.ContactInfo
+import com.khaga.mobile.quick.contact.checkContactPermission
+import com.khaga.mobile.quick.contact.pickContact
+import com.khaga.mobile.quick.contact.requestContactPermission
+import com.khaga.mobile.quick.databinding.FragmentAccountBinding
+import com.khaga.mobile.quick.model.AccountModel
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.

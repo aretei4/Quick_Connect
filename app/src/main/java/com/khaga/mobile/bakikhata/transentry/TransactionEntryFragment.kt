@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.transentry
+package com.khaga.mobile.quick.transentry
 
 
 import android.os.Bundle
@@ -18,14 +18,14 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.databinding.FragmentTransactionEntryBinding
-import com.khaga.mobile.bakikhata.model.TransModel
-import com.khaga.mobile.bakikhata.util.Constants
-import com.khaga.mobile.bakikhata.util.Constants.Companion.paymentList
-import com.khaga.mobile.bakikhata.util.UserDetails
-import com.khaga.mobile.bakikhata.util.openDatePicker
-import com.khaga.mobile.bakikhata.util.showErrorMessage
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.databinding.FragmentTransactionEntryBinding
+import com.khaga.mobile.quick.model.TransModel
+import com.khaga.mobile.quick.util.Constants
+import com.khaga.mobile.quick.util.Constants.Companion.paymentList
+import com.khaga.mobile.quick.util.UserDetails
+import com.khaga.mobile.quick.util.openDatePicker
+import com.khaga.mobile.quick.util.showErrorMessage
 import java.util.*
 
 

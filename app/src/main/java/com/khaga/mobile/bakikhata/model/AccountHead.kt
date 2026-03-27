@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.model
+package com.khaga.mobile.quick.model
 
 import android.os.Parcel
 import android.os.Parcelable

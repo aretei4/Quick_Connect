@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 
 
@@ -11,9 +11,9 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.api.PicklistItem
-import com.khaga.mobile.bakikhata.databinding.FragmentListBinding
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.api.PicklistItem
+import com.khaga.mobile.quick.databinding.FragmentListBinding
 
 
 class ListFragment : Fragment() {

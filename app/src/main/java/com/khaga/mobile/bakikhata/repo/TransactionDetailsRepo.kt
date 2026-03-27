@@ -1,12 +1,12 @@
-package com.khaga.mobile.bakikhata.repo
+package com.khaga.mobile.quick.repo
 
 import android.app.Activity
 import android.util.Log
-import com.khaga.mobile.bakikhata.BaseActivity
-import com.khaga.mobile.bakikhata.db.MoKhataDatabase
-import com.khaga.mobile.bakikhata.db.TransactionDetailsDb
-import com.khaga.mobile.bakikhata.model.TransModel
-import com.khaga.mobile.bakikhata.util.UserDetails
+import com.khaga.mobile.quick.BaseActivity
+import com.khaga.mobile.quick.db.MoKhataDatabase
+import com.khaga.mobile.quick.db.TransactionDetailsDb
+import com.khaga.mobile.quick.model.TransModel
+import com.khaga.mobile.quick.util.UserDetails
 import java.util.ArrayList
 
 class TransactionDetailsRepo(val activity: Activity) {

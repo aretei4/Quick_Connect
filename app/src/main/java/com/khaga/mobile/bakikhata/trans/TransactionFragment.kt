@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.trans
+package com.khaga.mobile.quick.trans
 
 import android.os.Bundle
 import android.util.Log
@@ -13,14 +13,14 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.khaga.mobile.bakikhata.MainActivity
-import com.khaga.mobile.bakikhata.R
-import com.khaga.mobile.bakikhata.contact.ContactInfo
-import com.khaga.mobile.bakikhata.databinding.FragmentTransactionBinding
-import com.khaga.mobile.bakikhata.model.TransModel
+import com.khaga.mobile.quick.MainActivity
+import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.contact.ContactInfo
+import com.khaga.mobile.quick.databinding.FragmentTransactionBinding
+import com.khaga.mobile.quick.model.TransModel
 
-import com.khaga.mobile.bakikhata.util.Constants
-import com.khaga.mobile.bakikhata.util.UserDetails
+import com.khaga.mobile.quick.util.Constants
+import com.khaga.mobile.quick.util.UserDetails
 
 /**
  * A simple [Fragment] subclass as the default destination in the navigation.
