@@ -10,55 +10,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="#2E4A6B"
-            android:padding="16dp"
-            android:orientation="horizontal">
 
-            <!-- Profile -->
-            <TextView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@drawable/bg_circle"
-                android:gravity="center"
-                android:text="RK"
-                android:textColor="@android:color/white"
-                android:textStyle="bold"/>
-
-            <LinearLayout
-                android:layout_marginStart="12dp"
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Ravi Kumar"
-                    android:textColor="@android:color/white"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Shift: 10:00 AM - 10:00 PM"
-                    android:textColor="#D0D7E2"
-                    android:textSize="12sp"/>
-            </LinearLayout>
-
-            <Button
-                android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:text="Day End"
-                android:textAllCaps="false"
-                android:backgroundTint="#FF7043"
-                android:textColor="@android:color/white"/>
-        </LinearLayout>
 
         <!-- TODAY ORDERS -->
         <TextView
@@ -167,11 +119,7 @@
             android:padding="16dp"
             android:orientation="horizontal">
 
-            <Button
-                android:layout_weight="1"
-                android:layout_width="0dp"
-                android:text="Save draft"
-                android:layout_height="wrap_content"/>
+
 
             <Button
                 android:layout_weight="1"

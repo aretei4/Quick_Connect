@@ -11,7 +11,7 @@
         android:title="@string/To_do"/>
     <item
         android:id="@+id/nav_day_rnd"
-        android:icon="@drawable/ic_profile"
+        android:icon="@drawable/ic_day_end"
         android:title="@string/Day_end" />
     <item
         android:id="@+id/nav_profile"
