@@ -42,7 +42,10 @@ class LaunchActivity : AppCompatActivity() {
 
             if (response != null) {
 
-                val userId = response.deliveryId!!
+                var userId = response.deliveryId!!
+                if(userId.isNullOrBlank()){
+                    userId = "0"
+                }
                 val user_Name = response.deliveryName!!
 
                 PreferenceHelper.setLoggedIn(this, true)
@@ -109,8 +112,8 @@ class LaunchActivity : AppCompatActivity() {
                 //PreferenceHelper.setLoginId(this, binding.etMobile.text.toString())
                 val mobile = binding.etMobile.text.toString()
                 loginViewModel.login(mobile,mobile)
-                show("OTP Login Successful")
-                startPicklistScreen()
+              //  show("OTP Login Successful")
+               // startPicklistScreen()
             } else {
                 show("Invalid OTP")
             }

@@ -40,6 +40,7 @@
     <string name="customer_update">Customer Update</string>
     <string name="Home">Home!</string>
     <string name="To_do">To Do</string>
+    <string name="Day_end">Day End</string>
 
     <string name="business">Enter Business Name</string>
     <array name="modeOfPayment">

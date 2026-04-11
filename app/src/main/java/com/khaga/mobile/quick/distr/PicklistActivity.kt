@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import com.khaga.mobile.quick.R
 import com.khaga.mobile.quick.databinding.PicklistMainBinding
 import com.khaga.mobile.quick.distr.Constants_Distr.DELIVEREY_ID
+import com.khaga.mobile.quick.distr.dayend.DayEndFragment
 
 class PicklistActivity : AppCompatActivity() {
 
@@ -53,6 +54,10 @@ class PicklistActivity : AppCompatActivity() {
 
                 R.id.nav_profile -> {
                     loadFragment(ListFragment())
+                    true
+                }
+                R.id.nav_day_rnd -> {
+                    loadFragment(DayEndFragment())
                     true
                 }
 

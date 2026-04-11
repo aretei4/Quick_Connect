@@ -1,4 +1,4 @@
-package com.khaga.mobile.bakikhata.distr
+package com.khaga.mobile.quick.distr
 
 import androidx.lifecycle.*
 import com.khaga.mobile.quick.api.PicklistRepository
