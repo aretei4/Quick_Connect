@@ -56,6 +56,11 @@ class PicklistActivity : AppCompatActivity() {
                     true
                 }
 
+                R.id.nav_day_end -> {
+                    loadFragment(DayEndFragment())
+                    true
+                }
+
                 else -> false
             }
         }
