@@ -49,4 +49,5 @@
         <item>Account Transfer</item>
     </array>
 
+    <string name="day_end">Day End</string>
 </resources>
