@@ -10,123 +10,222 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-
-
-        <!-- TODAY ORDERS -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="TODAY'S ORDERS"
-            android:padding="16dp"
-            android:textStyle="bold"
-            android:textColor="#7A869A"/>
-
+        <!-- ========== LOADING OVERLAY ========== -->
         <LinearLayout
+            android:id="@+id/progressLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:paddingHorizontal="12dp">
+            android:gravity="center"
+            android:padding="32dp"
+            android:visibility="gone"
+            android:orientation="vertical">
 
-            <!-- Card -->
-            <LinearLayout
-                style="@style/CardStyle"
-                android:layout_weight="1">
-
-                <TextView android:text="34" style="@style/CardNumber"/>
-                <TextView android:text="Total orders" style="@style/CardLabel"/>
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/CardStyle"
-                android:layout_weight="1">
-
-                <TextView android:text="31" style="@style/CardNumber"/>
-                <TextView android:text="Delivered" style="@style/CardLabel"/>
-            </LinearLayout>
-
-            <LinearLayout
-                style="@style/CardStyle"
-                android:layout_weight="1">
-
-                <TextView android:text="3" style="@style/CardNumber"/>
-                <TextView android:text="Failed" style="@style/CardLabel"/>
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- TOTAL PAY -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            android:background="#2E4A6B"
-            android:padding="20dp"
-            android:orientation="vertical"
-            android:backgroundTint="#2E4A6B"
-            android:elevation="4dp">
-
-            <TextView
+            <ProgressBar
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Total pay today"
-                android:textColor="#B0BEC5"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="₹968"
-                android:textSize="28sp"
-                android:textStyle="bold"
-                android:textColor="@android:color/white"/>
-        </LinearLayout>
-
-        <!-- PAYMENT -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="PAYMENT COLLECTED"
-            android:paddingStart="16dp"
-            android:textStyle="bold"
-            android:textColor="#7A869A"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="12dp">
-
-            <LinearLayout style="@style/CardStyle" android:layout_weight="1">
-                <TextView android:text="₹1,240" style="@style/CardNumber"/>
-                <TextView android:text="Cash" style="@style/CardLabel"/>
-            </LinearLayout>
-
-            <LinearLayout style="@style/CardStyle" android:layout_weight="1">
-                <TextView android:text="₹2,380" style="@style/CardNumber"/>
-                <TextView android:text="Credit" style="@style/CardLabel"/>
-            </LinearLayout>
-
-            <LinearLayout style="@style/CardStyle" android:layout_weight="1">
-                <TextView android:text="₹1,960" style="@style/CardNumber"/>
-                <TextView android:text="UPI" style="@style/CardLabel"/>
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- Buttons -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="16dp"
-            android:orientation="horizontal">
-
-
-
-            <Button
-                android:layout_weight="1"
-                android:layout_width="0dp"
-                android:text="End shift"
                 android:layout_height="wrap_content"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Loading summary…"
+                android:textColor="#7A869A"/>
         </LinearLayout>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <LinearLayout
+            android:id="@+id/contentLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- DATE PICKER ROW -->
+            <LinearLayout
+                android:id="@+id/layoutDatePicker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="16dp"
+                android:paddingBottom="8dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📅"
+                    android:textSize="18sp"/>
+
+                <TextView
+                    android:id="@+id/tvSelectedDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:textSize="15sp"
+                    android:textColor="#2E4A6B"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="▼"
+                    android:textSize="10sp"
+                    android:textColor="#7A869A"/>
+
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="16dp"
+                android:background="#E0E0E0"/>
+
+            <!-- TODAY ORDERS label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TODAY'S ORDERS"
+                android:padding="16dp"
+                android:textStyle="bold"
+                android:textColor="#7A869A"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp">
+
+                <!-- Total orders card -->
+                <LinearLayout
+                    style="@style/CardStyle"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tvTotalOrders"
+                        android:text="--"
+                        style="@style/CardNumber"/>
+                    <TextView
+                        android:text="Total orders"
+                        style="@style/CardLabel"/>
+                </LinearLayout>
+
+                <!-- Delivered card -->
+                <LinearLayout
+                    style="@style/CardStyle"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tvDelivered"
+                        android:text="--"
+                        style="@style/CardNumber"/>
+                    <TextView
+                        android:text="Delivered"
+                        style="@style/CardLabel"/>
+                </LinearLayout>
+
+                <!-- Failed card -->
+                <LinearLayout
+                    style="@style/CardStyle"
+                    android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tvFailed"
+                        android:text="--"
+                        style="@style/CardNumber"/>
+                    <TextView
+                        android:text="Failed"
+                        style="@style/CardLabel"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- TOTAL PAY card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="16dp"
+                android:background="#2E4A6B"
+                android:padding="20dp"
+                android:orientation="vertical"
+                android:elevation="4dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Total pay today"
+                    android:textColor="#B0BEC5"/>
+
+                <TextView
+                    android:id="@+id/tvTotalPay"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="₹--"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"/>
+            </LinearLayout>
+
+            <!-- PAYMENT COLLECTED label -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PAYMENT COLLECTED"
+                android:paddingStart="16dp"
+                android:textStyle="bold"
+                android:textColor="#7A869A"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <!-- Cash -->
+                <LinearLayout style="@style/CardStyle" android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tvCash"
+                        android:text="₹--"
+                        style="@style/CardNumber"/>
+                    <TextView android:text="Cash" style="@style/CardLabel"/>
+                </LinearLayout>
+
+                <!-- Credit -->
+                <LinearLayout style="@style/CardStyle" android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tvCredit"
+                        android:text="₹--"
+                        style="@style/CardNumber"/>
+                    <TextView android:text="Credit" style="@style/CardLabel"/>
+                </LinearLayout>
+
+                <!-- UPI -->
+                <LinearLayout style="@style/CardStyle" android:layout_weight="1">
+                    <TextView
+                        android:id="@+id/tvUpi"
+                        android:text="₹--"
+                        style="@style/CardNumber"/>
+                    <TextView android:text="UPI" style="@style/CardLabel"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- End shift button -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="16dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnEndShift"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="End shift"/>
+            </LinearLayout>
+
+        </LinearLayout><!-- end contentLayout -->
 
     </LinearLayout>
 </ScrollView>

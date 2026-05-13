@@ -9,6 +9,9 @@ import com.khaga.mobile.quick.api.model.LoginResponse
 import com.khaga.mobile.quick.api.model.SendOtpRequest
 import com.khaga.mobile.quick.api.model.SendOtpResponse
 import com.khaga.mobile.quick.api.model.UpdateCustomerRequest
+import com.khaga.mobile.quick.distr.dayend.DayEndCreateRequest
+import com.khaga.mobile.quick.distr.dayend.DayEndCreateResponse
+import com.khaga.mobile.quick.distr.dayend.DayEndSummary
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -45,4 +48,15 @@ interface ApiService {
         suspend fun getDeliverySummary(
             @Query("boyId") boyId: Int
         ): Response<DeliverySummary>
+    @GET("dayend/summary")
+    suspend fun getDayEndSummary(
+        @Query("date")       date: String,   // e.g. "14-04-2026"
+        @Query("deliveryId") deliveryId: Int
+    ): Response<DayEndSummary>
+
+
+    @POST("dayend/create")
+    suspend fun createDayEnd(
+        @Body request: DayEndCreateRequest
+    ): Response<DayEndCreateResponse>
 }

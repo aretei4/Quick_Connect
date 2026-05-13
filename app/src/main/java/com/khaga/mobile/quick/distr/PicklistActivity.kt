@@ -1,6 +1,7 @@
 package com.khaga.mobile.quick.distr
 
 import android.os.Bundle
+import android.view.Window
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.khaga.mobile.quick.R
@@ -16,7 +17,7 @@ class PicklistActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = PicklistMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+      //  requestWindowFeature(Window.FEATURE_SUPPORT_ACTION_BAR);
         // Set toolbar as ActionBar
         setSupportActionBar(binding.toolbar)
 
@@ -53,7 +54,7 @@ class PicklistActivity : AppCompatActivity() {
                 }
 
                 R.id.nav_profile -> {
-                    loadFragment(ListFragment())
+                    loadFragment(DirectionFragment())
                     true
                 }
                 R.id.nav_day_rnd -> {
