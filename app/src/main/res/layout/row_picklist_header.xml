@@ -1,32 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="horizontal"
-    android:padding="8dp"
-    android:background="#E0E0E0"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="36dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="22dp"
+    android:paddingEnd="12dp">
 
     <TextView
-        android:layout_weight="1"
-        android:text="Picklist No"
-        android:textStyle="bold"
-        android:textSize="16sp"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"/>
-
-    <TextView
-        android:layout_weight="2"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
         android:text="Customer"
+        android:textSize="11sp"
         android:textStyle="bold"
-        android:textSize="16sp"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"/>
+        android:textColor="@color/qc_text_secondary"
+        android:letterSpacing="0.05"/>
 
     <TextView
-        android:layout_weight="1"
+        android:layout_width="80dp"
+        android:layout_height="wrap_content"
         android:text="Net Value"
+        android:textSize="11sp"
         android:textStyle="bold"
-        android:textSize="16sp"
+        android:textColor="@color/qc_text_secondary"
         android:gravity="end"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"/>
+        android:letterSpacing="0.05"/>
+
+    <TextView
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:text="Dir"
+        android:textSize="11sp"
+        android:textStyle="bold"
+        android:textColor="@color/qc_text_secondary"
+        android:gravity="center"
+        android:letterSpacing="0.05"/>
+
 </LinearLayout>

@@ -26,4 +26,17 @@
     <color name="trasparent">#00FFFFFF</color>
     <color name="notification_red_color">#ffcc0000</color>
     <color name="psd_red_color">#E60700</color>
+
+    <!-- Quick Connect Design System -->
+    <color name="qc_primary">#1565C0</color>
+    <color name="qc_primary_dark">#0D47A1</color>
+    <color name="qc_primary_light">#42A5F5</color>
+    <color name="qc_background">#F0F4FF</color>
+    <color name="qc_surface">#FFFFFF</color>
+    <color name="qc_success">#15803D</color>
+    <color name="qc_warning">#C2410C</color>
+    <color name="qc_error_text">#B91C1C</color>
+    <color name="qc_text_primary">#1E293B</color>
+    <color name="qc_text_secondary">#64748B</color>
+    <color name="qc_divider">#E2E8F0</color>
 </resources>

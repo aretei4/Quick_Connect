@@ -1,7 +1,5 @@
 package com.khaga.mobile.quick.distr
 
-
-
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -14,7 +12,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.khaga.mobile.quick.R
 import com.khaga.mobile.quick.api.PicklistItem
 import com.khaga.mobile.quick.databinding.FragmentListBinding
-
 
 class ListFragment : Fragment() {
 
@@ -30,28 +27,19 @@ class ListFragment : Fragment() {
     ): View {
         _binding = FragmentListBinding.inflate(inflater, container, false)
 
-        adapter = PicklistAdapter(emptyList()) { item ->
-            val bundle = Bundle().apply {
-                putString("picklistNo", item.picklistNo)
-                putString("custDesc", item.custDesc)
-                putString("customerNo", item.customerNo)
-                putDouble("netValue", item.netValue)
-            }
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fragmentContainer, PicklistDetailsFragment().apply { arguments = bundle })
-                .addToBackStack(null)
-                .commit()
-        }
+        adapter = PicklistAdapter(
+            items = emptyList(),
+            onItemClick = { item -> openDeliveryDetails(item) },
+            onDirectionClick = { item -> openDirectionForCustomer(item) }
+        )
 
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
 
-        // Observe ViewModel
         viewModel.picklists.observe(viewLifecycleOwner) { list ->
             fullList = list
             adapter.updateList(list)
         }
-
 
         viewModel.loading.observe(viewLifecycleOwner) { isLoading ->
             binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
@@ -61,16 +49,43 @@ class ListFragment : Fragment() {
             override fun afterTextChanged(s: Editable?) {}
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                val filtered = fullList.filter {
-                    it.custDesc.contains(s.toString(), ignoreCase = true)
-                }
-                adapter.updateList(filtered)
+                adapter.updateList(
+                    fullList.filter { it.custDesc.contains(s.toString(), ignoreCase = true) }
+                )
             }
         })
 
         viewModel.loadPicklists()
-
         return binding.root
+    }
+
+    // Open delivery confirmation screen
+    private fun openDeliveryDetails(item: PicklistItem) {
+        val fragment = PicklistDetailsFragment().apply {
+            arguments = Bundle().apply {
+                putString("picklistNo",  item.picklistNo)
+                putString("custDesc",    item.custDesc)
+                putString("customerNo",  item.customerNo)
+                putDouble("netValue",    item.netValue)
+            }
+        }
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .addToBackStack(null)
+            .commit()
+    }
+
+    // Open Direction fragment and auto-select this customer
+    private fun openDirectionForCustomer(item: PicklistItem) {
+        val fragment = DirectionFragment().apply {
+            arguments = Bundle().apply {
+                putString("autoSelectCustNo", item.customerNo)
+            }
+        }
+        parentFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .addToBackStack(null)
+            .commit()
     }
 
     override fun onDestroyView() {

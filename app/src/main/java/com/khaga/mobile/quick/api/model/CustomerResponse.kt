@@ -5,13 +5,13 @@ import kotlinx.parcelize.Parcelize
 
 
 data class CustomerResponse(
-    val custNo: String,
-    val custDesc: String,
-    val custMobile: String,
-    val address: String,
-    val pin: String,
-    val lat: Double,
-    val lon: Double
+    val custNo: String?,
+    val custDesc: String?,
+    val custMobile: String?,
+    val address: String?,
+    val pin: String?,
+    val lat: Double?,
+    val lon: Double?
 )
 
 

@@ -1,7 +1,10 @@
 package com.khaga.mobile.quick.distr
 
+import android.content.Intent
 import android.os.Bundle
-import android.view.Window
+import android.view.Menu
+import android.view.MenuItem
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.khaga.mobile.quick.R
@@ -32,6 +35,32 @@ class PicklistActivity : AppCompatActivity() {
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, DeliverySummaryFragment())
             .commit()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.toolbar_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_logout -> {
+                AlertDialog.Builder(this)
+                    .setTitle("Logout")
+                    .setMessage("Are you sure you want to logout?")
+                    .setPositiveButton("Logout") { _, _ ->
+                        PreferenceHelper.setLoggedIn(this, false)
+                        PreferenceHelper.setLoginId(this, "")
+                        PreferenceHelper.setLoginName(this, "")
+                        startActivity(Intent(this, LaunchActivity::class.java))
+                        finish()
+                    }
+                    .setNegativeButton("Cancel", null)
+                    .show()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 
     private fun loadFragment(fragment: Fragment) {

@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F2F4F7">
+    android:background="@color/qc_background">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- ========== LOADING OVERLAY ========== -->
+        <!-- ===== LOADING OVERLAY ===== -->
         <LinearLayout
             android:id="@+id/progressLayout"
             android:layout_width="match_parent"
@@ -29,27 +30,27 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:text="Loading summary…"
-                android:textColor="#7A869A"/>
+                android:textColor="@color/qc_text_secondary"/>
         </LinearLayout>
 
-        <!-- ========== MAIN CONTENT ========== -->
+        <!-- ===== MAIN CONTENT ===== -->
         <LinearLayout
             android:id="@+id/contentLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <!-- DATE PICKER ROW -->
+            <!-- Date Picker Row -->
             <LinearLayout
                 android:id="@+id/layoutDatePicker"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:paddingHorizontal="16dp"
-                android:paddingTop="16dp"
-                android:paddingBottom="8dp"
-                android:background="?attr/selectableItemBackground"
+                android:background="@drawable/bg_stat_box"
+                android:paddingHorizontal="14dp"
+                android:layout_marginBottom="14dp"
                 android:clickable="true"
                 android:focusable="true">
 
@@ -57,175 +58,382 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="📅"
-                    android:textSize="18sp"/>
+                    android:textSize="16sp"
+                    android:layout_marginEnd="10dp"/>
 
                 <TextView
                     android:id="@+id/tvSelectedDate"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="8dp"
-                    android:textSize="15sp"
-                    android:textColor="#2E4A6B"
-                    android:textStyle="bold"/>
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_primary"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="▼"
                     android:textSize="10sp"
-                    android:textColor="#7A869A"/>
-
+                    android:textColor="@color/qc_text_secondary"/>
             </LinearLayout>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="16dp"
-                android:background="#E0E0E0"/>
-
-            <!-- TODAY ORDERS label -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="TODAY'S ORDERS"
-                android:padding="16dp"
-                android:textStyle="bold"
-                android:textColor="#7A869A"/>
-
+            <!-- ===== TOTAL COLLECTED HERO ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:paddingHorizontal="12dp">
-
-                <!-- Total orders card -->
-                <LinearLayout
-                    style="@style/CardStyle"
-                    android:layout_weight="1">
-                    <TextView
-                        android:id="@+id/tvTotalOrders"
-                        android:text="--"
-                        style="@style/CardNumber"/>
-                    <TextView
-                        android:text="Total orders"
-                        style="@style/CardLabel"/>
-                </LinearLayout>
-
-                <!-- Delivered card -->
-                <LinearLayout
-                    style="@style/CardStyle"
-                    android:layout_weight="1">
-                    <TextView
-                        android:id="@+id/tvDelivered"
-                        android:text="--"
-                        style="@style/CardNumber"/>
-                    <TextView
-                        android:text="Delivered"
-                        style="@style/CardLabel"/>
-                </LinearLayout>
-
-                <!-- Failed card -->
-                <LinearLayout
-                    style="@style/CardStyle"
-                    android:layout_weight="1">
-                    <TextView
-                        android:id="@+id/tvFailed"
-                        android:text="--"
-                        style="@style/CardNumber"/>
-                    <TextView
-                        android:text="Failed"
-                        style="@style/CardLabel"/>
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- TOTAL PAY card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                android:background="#2E4A6B"
-                android:padding="20dp"
                 android:orientation="vertical"
-                android:elevation="4dp">
+                android:background="@drawable/bg_green_hero"
+                android:padding="20dp"
+                android:gravity="center"
+                android:layout_marginBottom="14dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Total pay today"
-                    android:textColor="#B0BEC5"/>
+                    android:text="TOTAL AMOUNT COLLECTED"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="#BBF7D0"
+                    android:letterSpacing="0.07"
+                    android:layout_marginBottom="6dp"/>
 
                 <TextView
                     android:id="@+id/tvTotalPay"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="₹--"
-                    android:textSize="28sp"
+                    android:textSize="36sp"
                     android:textStyle="bold"
-                    android:textColor="@android:color/white"/>
+                    android:textColor="#FFFFFF"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="collected today"
+                    android:textSize="12sp"
+                    android:textColor="#BBF7D0"
+                    android:layout_marginTop="4dp"/>
             </LinearLayout>
 
-            <!-- PAYMENT COLLECTED label -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="PAYMENT COLLECTED"
-                android:paddingStart="16dp"
-                android:textStyle="bold"
-                android:textColor="#7A869A"/>
-
+            <!-- ===== DELIVERY SUMMARY CARD ===== -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:padding="12dp">
+                android:orientation="vertical"
+                android:background="@drawable/bg_stat_box"
+                android:padding="16dp"
+                android:layout_marginBottom="14dp">
 
-                <!-- Cash -->
-                <LinearLayout style="@style/CardStyle" android:layout_weight="1">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Delivery Summary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_primary"
+                    android:layout_marginBottom="4dp"/>
+
+                <!-- Divider -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/qc_divider"
+                    android:layout_marginBottom="4dp"/>
+
+                <!-- Total Orders row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="10dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Total Orders"
+                        android:textSize="13sp"
+                        android:textColor="@color/qc_text_secondary"/>
+                    <TextView
+                        android:id="@+id/tvTotalOrders"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_primary"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/qc_divider"/>
+
+                <!-- Delivered row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="10dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="✅  Delivered"
+                        android:textSize="13sp"
+                        android:textColor="@color/qc_text_secondary"/>
+                    <TextView
+                        android:id="@+id/tvDelivered"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_success"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/qc_divider"/>
+
+                <!-- Failed row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="10dp">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="❌  Failed / Pending"
+                        android:textSize="13sp"
+                        android:textColor="@color/qc_text_secondary"/>
+                    <TextView
+                        android:id="@+id/tvFailed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="--"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_error_text"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== COLLECTION BREAKDOWN CARD ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_stat_box"
+                android:padding="16dp"
+                android:layout_marginBottom="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Collection Breakdown"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_primary"
+                    android:layout_marginBottom="4dp"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/qc_divider"
+                    android:layout_marginBottom="4dp"/>
+
+                <!-- Cash row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="10dp">
+                    <LinearLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="#F0FDF4"
+                        android:gravity="center"
+                        android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="💵" android:textSize="16sp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cash"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_primary"/>
                     <TextView
                         android:id="@+id/tvCash"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:text="₹--"
-                        style="@style/CardNumber"/>
-                    <TextView android:text="Cash" style="@style/CardLabel"/>
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_success"/>
                 </LinearLayout>
 
-                <!-- Credit -->
-                <LinearLayout style="@style/CardStyle" android:layout_weight="1">
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/qc_divider"/>
+
+                <!-- UPI row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="10dp">
+                    <LinearLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="#EFF6FF"
+                        android:gravity="center"
+                        android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="📲" android:textSize="16sp"/>
+                    </LinearLayout>
                     <TextView
-                        android:id="@+id/tvCredit"
-                        android:text="₹--"
-                        style="@style/CardNumber"/>
-                    <TextView android:text="Credit" style="@style/CardLabel"/>
-                </LinearLayout>
-
-                <!-- UPI -->
-                <LinearLayout style="@style/CardStyle" android:layout_weight="1">
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="UPI"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_primary"/>
                     <TextView
                         android:id="@+id/tvUpi"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:text="₹--"
-                        style="@style/CardNumber"/>
-                    <TextView android:text="UPI" style="@style/CardLabel"/>
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_primary"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/qc_divider"/>
+
+                <!-- Cheque row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="10dp">
+                    <LinearLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="#FFF7ED"
+                        android:gravity="center"
+                        android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="🏦" android:textSize="16sp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cheque"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_primary"/>
+                    <TextView
+                        android:id="@+id/tvCheque"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="₹--"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_warning"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/qc_divider"/>
+
+                <!-- Card row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="10dp">
+                    <LinearLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="#F5F3FF"
+                        android:gravity="center"
+                        android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="💳" android:textSize="16sp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Card"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_primary"/>
+                    <TextView
+                        android:id="@+id/tvCard"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="₹--"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#7C3AED"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/qc_divider"/>
+
+                <!-- Credit / Account Transfer row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingVertical="10dp">
+                    <LinearLayout
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="#FEF2F2"
+                        android:gravity="center"
+                        android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="🔁" android:textSize="16sp"/>
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Credit / Transfer"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_primary"/>
+                    <TextView
+                        android:id="@+id/tvCredit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="₹--"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_error_text"/>
                 </LinearLayout>
 
             </LinearLayout>
 
-            <!-- End shift button -->
-            <LinearLayout
+            <!-- ===== END SHIFT BUTTON ===== -->
+            <Button
+                android:id="@+id/btnEndShift"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="16dp"
-                android:orientation="horizontal">
+                android:layout_height="54dp"
+                android:text="Submit Day End"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_primary_btn"
+                android:stateListAnimator="@null"/>
 
-                <Button
-                    android:id="@+id/btnEndShift"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:text="End shift"/>
-            </LinearLayout>
-
-        </LinearLayout><!-- end contentLayout -->
-
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>

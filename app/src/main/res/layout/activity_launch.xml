@@ -1,101 +1,358 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="20dp">
+    android:orientation="vertical"
+    android:background="@color/qc_background">
 
+    <!-- ===== BRAND HEADER ===== -->
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="200dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/bg_header_gradient"
+        android:paddingTop="36dp"
+        android:paddingBottom="28dp">
 
-        <!-- Toggle -->
-        <RadioGroup
-            android:id="@+id/rgLoginType"
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+        <ImageView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@android:drawable/ic_menu_mylocation"
+            android:tint="#FFFFFF"
+            android:layout_marginBottom="12dp"/>
 
-            <RadioButton
-                android:id="@+id/rbOtp"
-                android:text="OTP Login"
-                android:checked="true"/>
-
-            <RadioButton
-                android:id="@+id/rbUserPass"
-                android:text="User Login"/>
-        </RadioGroup>
-
-        <!-- OTP Login -->
-        <LinearLayout
-            android:id="@+id/layoutOtp"
-            android:orientation="vertical"
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingTop="12dp">
+            android:text="Quick Connect"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"/>
 
-            <EditText
-                android:id="@+id/etMobile"
-                android:hint="Mobile Number"
-                android:inputType="phone"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-            <Button
-                android:id="@+id/btnSendOtp"
-                android:text="Send OTP"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"/>
-
-            <EditText
-                android:id="@+id/etOtp"
-                android:hint="Enter OTP"
-                android:inputType="number"
-                android:enabled="false"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"/>
-
-            <Button
-                android:id="@+id/btnVerifyOtp"
-                android:text="Verify OTP"
-                android:enabled="false"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"/>
-        </LinearLayout>
-
-        <!-- Username / Password Login -->
-        <LinearLayout
-            android:id="@+id/layoutUserPass"
-            android:orientation="vertical"
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:paddingTop="12dp"
-            android:visibility="gone">
-
-            <EditText
-                android:id="@+id/etUsername"
-                android:hint="Username"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-            <EditText
-                android:id="@+id/etPassword"
-                android:hint="Password"
-                android:inputType="textPassword"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"/>
-
-            <Button
-                android:id="@+id/btnLoginUser"
-                android:text="Login"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"/>
-        </LinearLayout>
+            android:text="Delivery Partner App"
+            android:textSize="13sp"
+            android:textColor="#90CAF9"
+            android:layout_marginTop="4dp"/>
 
     </LinearLayout>
 
-</ScrollView>
+    <!-- ===== FORM SECTION ===== -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="32dp">
+
+            <!-- ===== LOGIN TYPE TABS ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_tab_container"
+                android:padding="4dp"
+                android:layout_marginBottom="24dp">
+
+                <RadioGroup
+                    android:id="@+id/rgLoginType"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/rbOtp"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="OTP Login"
+                        android:checked="true"
+                        android:gravity="center"
+                        android:button="@null"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/rb_tab_text"
+                        android:background="@drawable/rb_tab_background"/>
+
+                    <RadioButton
+                        android:id="@+id/rbUserPass"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="Password"
+                        android:gravity="center"
+                        android:button="@null"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/rb_tab_text"
+                        android:background="@drawable/rb_tab_background"/>
+
+                </RadioGroup>
+            </LinearLayout>
+
+            <!-- ===== OTP LOGIN SECTION ===== -->
+            <LinearLayout
+                android:id="@+id/layoutOtp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="MOBILE NUMBER"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_secondary"
+                    android:letterSpacing="0.08"
+                    android:layout_marginBottom="8dp"/>
+
+                <!-- Mobile field with +91 prefix -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_otp_box"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+91"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_primary"
+                        android:paddingEnd="10dp"/>
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="20dp"
+                        android:background="@color/qc_divider"
+                        android:layout_marginEnd="10dp"/>
+
+                    <EditText
+                        android:id="@+id/etMobile"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:hint="10-digit number"
+                        android:inputType="phone"
+                        android:maxLength="10"
+                        android:background="@android:color/transparent"
+                        android:textSize="15sp"
+                        android:textColor="@color/qc_text_primary"
+                        android:textColorHint="#94A3B8"/>
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnSendOtp"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="14dp"
+                    android:text="Send OTP"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_primary_btn"
+                    android:stateListAnimator="@null"/>
+
+                <!-- ===== OTP BOXES (shown after Send OTP) ===== -->
+                <LinearLayout
+                    android:id="@+id/layoutOtpBoxes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="28dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ENTER OTP"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_secondary"
+                        android:letterSpacing="0.08"
+                        android:layout_marginBottom="14dp"/>
+
+                    <!-- 4 OTP digit boxes -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center">
+
+                        <EditText
+                            android:id="@+id/etOtp1"
+                            android:layout_width="60dp"
+                            android:layout_height="68dp"
+                            android:layout_marginHorizontal="6dp"
+                            android:background="@drawable/bg_otp_box"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:maxLength="1"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/qc_primary"
+                            android:cursorVisible="false"/>
+
+                        <EditText
+                            android:id="@+id/etOtp2"
+                            android:layout_width="60dp"
+                            android:layout_height="68dp"
+                            android:layout_marginHorizontal="6dp"
+                            android:background="@drawable/bg_otp_box"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:maxLength="1"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/qc_primary"
+                            android:cursorVisible="false"/>
+
+                        <EditText
+                            android:id="@+id/etOtp3"
+                            android:layout_width="60dp"
+                            android:layout_height="68dp"
+                            android:layout_marginHorizontal="6dp"
+                            android:background="@drawable/bg_otp_box"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:maxLength="1"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/qc_primary"
+                            android:cursorVisible="false"/>
+
+                        <EditText
+                            android:id="@+id/etOtp4"
+                            android:layout_width="60dp"
+                            android:layout_height="68dp"
+                            android:layout_marginHorizontal="6dp"
+                            android:background="@drawable/bg_otp_box"
+                            android:gravity="center"
+                            android:inputType="numberDecimal"
+                            android:maxLength="1"
+                            android:textSize="26sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/qc_primary"
+                            android:cursorVisible="false"/>
+
+                    </LinearLayout>
+
+                    <!-- Resend timer -->
+                    <TextView
+                        android:id="@+id/tvOtpTimer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="14dp"
+                        android:text="Resend in 00:30"
+                        android:textSize="13sp"
+                        android:textColor="@color/qc_text_secondary"/>
+
+                    <Button
+                        android:id="@+id/btnVerifyOtp"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="18dp"
+                        android:text="Verify &amp; Login"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_primary_btn"
+                        android:stateListAnimator="@null"/>
+
+                    <!-- Hidden original etOtp kept for backward compatibility -->
+                    <EditText
+                        android:id="@+id/etOtp"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- ===== USER / PASSWORD SECTION ===== -->
+            <LinearLayout
+                android:id="@+id/layoutUserPass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="USERNAME"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_secondary"
+                    android:letterSpacing="0.08"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etUsername"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:hint="Enter your username"
+                    android:background="@drawable/bg_otp_box"
+                    android:paddingHorizontal="16dp"
+                    android:inputType="text"
+                    android:textSize="15sp"
+                    android:textColor="@color/qc_text_primary"
+                    android:textColorHint="#94A3B8"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PASSWORD"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_secondary"
+                    android:letterSpacing="0.08"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/etPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:hint="Enter your password"
+                    android:background="@drawable/bg_otp_box"
+                    android:paddingHorizontal="16dp"
+                    android:inputType="textPassword"
+                    android:textSize="15sp"
+                    android:textColor="@color/qc_text_primary"
+                    android:textColorHint="#94A3B8"/>
+
+                <Button
+                    android:id="@+id/btnLoginUser"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="24dp"
+                    android:text="Login"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_primary_btn"
+                    android:stateListAnimator="@null"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

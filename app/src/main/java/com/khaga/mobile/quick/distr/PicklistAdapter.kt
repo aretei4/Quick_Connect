@@ -1,8 +1,4 @@
 package com.khaga.mobile.quick.distr
-// PicklistAdapter.kt
-
-// PicklistAdapter.kt
-
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -11,15 +7,15 @@ import com.khaga.mobile.quick.api.PicklistItem
 import com.khaga.mobile.quick.databinding.ItemPicklistBinding
 import com.khaga.mobile.quick.databinding.RowPicklistHeaderBinding
 
-
 class PicklistAdapter(
     private var items: List<PicklistItem>,
-    private val onItemClick: (PicklistItem) -> Unit
+    private val onItemClick: (PicklistItem) -> Unit,
+    private val onDirectionClick: (PicklistItem) -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
         private const val TYPE_HEADER = 0
-        private const val TYPE_ITEM = 1
+        private const val TYPE_ITEM   = 1
     }
 
     inner class HeaderViewHolder(val binding: RowPicklistHeaderBinding) :
@@ -33,35 +29,36 @@ class PicklistAdapter(
         notifyDataSetChanged()
     }
 
-    override fun getItemViewType(position: Int): Int {
-        return if (position == 0) TYPE_HEADER else TYPE_ITEM
-    }
+    override fun getItemViewType(position: Int) = if (position == 0) TYPE_HEADER else TYPE_ITEM
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return if (viewType == TYPE_HEADER) {
-            val binding = RowPicklistHeaderBinding.inflate(
-                LayoutInflater.from(parent.context), parent, false
+            HeaderViewHolder(
+                RowPicklistHeaderBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             )
-            HeaderViewHolder(binding)
         } else {
-            val binding = ItemPicklistBinding.inflate(
-                LayoutInflater.from(parent.context), parent, false
+            ItemViewHolder(
+                ItemPicklistBinding.inflate(LayoutInflater.from(parent.context), parent, false)
             )
-            ItemViewHolder(binding)
         }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is ItemViewHolder) {
-            val item = items[position - 1] // because position 0 = header
+            val item = items[position - 1]   // position 0 = header
             with(holder.binding) {
                 txtPicklistNo.text = item.picklistNo
-                txtCustDesc.text = item.custDesc
-                txtNetValue.text = "₹${item.netValue}"
+                txtCustDesc.text   = item.custDesc
+                txtNetValue.text   = "₹${item.netValue}"
+
+                // Whole row → open delivery details
                 root.setOnClickListener { onItemClick(item) }
+
+                // Direction button → open Direction/Maps fragment
+                btnDirection.setOnClickListener { onDirectionClick(item) }
             }
         }
     }
 
-    override fun getItemCount() = items.size + 1 // +1 for header
+    override fun getItemCount() = items.size + 1   // +1 for header
 }

@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="#F2F4F7">
+    android:background="@color/qc_background">
+
+    <!-- No internet overlay (shown when offline) -->
+    <include
+        android:id="@+id/layoutNoInternet"
+        layout="@layout/layout_no_internet"/>
+
+    <!-- Main content (ScrollView) -->
+    <ScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,7 +22,7 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- ===== LOADING ===== -->
+        <!-- Loading indicator -->
         <ProgressBar
             android:id="@+id/progressBar"
             android:layout_width="wrap_content"
@@ -20,321 +31,349 @@
             android:layout_marginBottom="16dp"
             android:visibility="gone"/>
 
-        <!-- ===== TODAY CARD ===== -->
+        <!-- ===== TODAY HERO CARD ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@android:color/white"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp"
-            android:elevation="2dp">
+            android:background="@drawable/bg_hero_card"
+            android:padding="18dp"
+            android:layout_marginBottom="14dp">
 
-            <!-- Header row -->
+            <!-- Card header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="14dp">
+                android:layout_marginBottom="18dp">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Today"
-                    android:textSize="15sp"
+                    android:text="Today's Deliveries"
+                    android:textSize="16sp"
                     android:textStyle="bold"
-                    android:textColor="#1A1A1A"/>
+                    android:textColor="#FFFFFF"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Live"
-                    android:textSize="11sp"
+                    android:text="LIVE"
+                    android:textSize="10sp"
                     android:textStyle="bold"
-                    android:textColor="#0F6E56"
-                    android:background="@drawable/bg_badge_green"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="3dp"/>
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_live_tag"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"/>
             </LinearLayout>
 
-            <!-- 2x2 stat grid -->
+            <!-- Row 1: Total + Delivered -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
 
-                <!-- Total -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:background="#F5F5F5"
-                    android:padding="12dp"
-                    android:layout_marginEnd="6dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Total"
-                        android:textSize="12sp"
-                        android:textColor="#7A869A"
-                        android:layout_marginBottom="4dp"/>
+                    android:gravity="center"
+                    android:background="#20FFFFFF"
+                    android:layout_marginEnd="6dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp">
                     <TextView
                         android:id="@+id/tvTodayTotal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="22sp"
+                        android:textSize="28sp"
                         android:textStyle="bold"
-                        android:textColor="#185FA5"/>
+                        android:textColor="#FFFFFF"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Total"
+                        android:textSize="11sp"
+                        android:textColor="#90CAF9"
+                        android:singleLine="true"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
 
-                <!-- Delivered -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:background="#F5F5F5"
-                    android:padding="12dp"
-                    android:layout_marginStart="6dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Delivered"
-                        android:textSize="12sp"
-                        android:textColor="#7A869A"
-                        android:layout_marginBottom="4dp"/>
+                    android:gravity="center"
+                    android:background="#204CAF50"
+                    android:layout_marginStart="6dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp">
                     <TextView
                         android:id="@+id/tvTodayDelivered"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="22sp"
+                        android:textSize="28sp"
                         android:textStyle="bold"
-                        android:textColor="#0F6E56"/>
+                        android:textColor="#A5F3C6"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Delivered"
+                        android:textSize="11sp"
+                        android:textColor="#90CAF9"
+                        android:singleLine="true"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
 
             </LinearLayout>
 
+            <!-- Row 2: Pending + Cancelled -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:orientation="horizontal">
 
-                <!-- Pending -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:background="#F5F5F5"
-                    android:padding="12dp"
-                    android:layout_marginEnd="6dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Pending"
-                        android:textSize="12sp"
-                        android:textColor="#7A869A"
-                        android:layout_marginBottom="4dp"/>
+                    android:gravity="center"
+                    android:background="#20FFA726"
+                    android:layout_marginEnd="6dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp">
                     <TextView
                         android:id="@+id/tvTodayPending"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="22sp"
+                        android:textSize="28sp"
                         android:textStyle="bold"
-                        android:textColor="#BA7517"/>
+                        android:textColor="#FFD59E"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pending"
+                        android:textSize="11sp"
+                        android:textColor="#90CAF9"
+                        android:singleLine="true"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
 
-                <!-- Cancelled -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:background="#F5F5F5"
-                    android:padding="12dp"
-                    android:layout_marginStart="6dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Cancelled"
-                        android:textSize="12sp"
-                        android:textColor="#7A869A"
-                        android:layout_marginBottom="4dp"/>
+                    android:gravity="center"
+                    android:background="#20FF5252"
+                    android:layout_marginStart="6dp"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp">
                     <TextView
                         android:id="@+id/tvTodayCancelled"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="22sp"
+                        android:textSize="28sp"
                         android:textStyle="bold"
-                        android:textColor="#A32D2D"/>
+                        android:textColor="#FCA5A5"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cancelled"
+                        android:textSize="11sp"
+                        android:textColor="#90CAF9"
+                        android:singleLine="true"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
 
             </LinearLayout>
 
         </LinearLayout>
 
-        <!-- ===== OVERALL CARD ===== -->
+        <!-- ===== OVERALL STATS CARD ===== -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@android:color/white"
-            android:padding="16dp"
-            android:elevation="2dp">
+            android:background="@drawable/bg_stat_box"
+            android:padding="18dp">
 
-            <!-- Header row -->
+            <!-- Card header -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="14dp">
+                android:layout_marginBottom="16dp">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Overall"
-                    android:textSize="15sp"
+                    android:text="Overall Performance"
+                    android:textSize="14sp"
                     android:textStyle="bold"
-                    android:textColor="#1A1A1A"/>
+                    android:textColor="@color/qc_text_primary"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="All time"
-                    android:textSize="11sp"
+                    android:text="All Time"
+                    android:textSize="10sp"
                     android:textStyle="bold"
-                    android:textColor="#185FA5"
+                    android:textColor="#1565C0"
                     android:background="@drawable/bg_badge_blue"
-                    android:paddingHorizontal="10dp"
+                    android:paddingHorizontal="8dp"
                     android:paddingVertical="3dp"/>
             </LinearLayout>
 
-            <!-- 2x2 stat grid -->
+            <!-- Row 1: Total + Delivered -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
 
-                <!-- Total -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:background="#F5F5F5"
-                    android:padding="12dp"
+                    android:background="#EFF6FF"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:layout_marginEnd="6dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Total"
-                        android:textSize="12sp"
-                        android:textColor="#7A869A"
-                        android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/tvTotal"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="22sp"
+                        android:textSize="24sp"
                         android:textStyle="bold"
-                        android:textColor="#185FA5"/>
+                        android:textColor="#1565C0"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Total"
+                        android:textSize="11sp"
+                        android:textColor="@color/qc_text_secondary"
+                        android:singleLine="true"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
 
-                <!-- Delivered -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:background="#F5F5F5"
-                    android:padding="12dp"
+                    android:background="#F0FDF4"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:layout_marginStart="6dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Delivered"
-                        android:textSize="12sp"
-                        android:textColor="#7A869A"
-                        android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/tvDelivered"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="22sp"
+                        android:textSize="24sp"
                         android:textStyle="bold"
-                        android:textColor="#0F6E56"/>
+                        android:textColor="#15803D"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Delivered"
+                        android:textSize="11sp"
+                        android:textColor="@color/qc_text_secondary"
+                        android:singleLine="true"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
 
             </LinearLayout>
 
+            <!-- Row 2: Pending + Cancelled -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginTop="10dp">
+                android:orientation="horizontal">
 
-                <!-- Pending -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:background="#F5F5F5"
-                    android:padding="12dp"
+                    android:background="#FFF7ED"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:layout_marginEnd="6dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Pending"
-                        android:textSize="12sp"
-                        android:textColor="#7A869A"
-                        android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/tvPending"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="22sp"
+                        android:textSize="24sp"
                         android:textStyle="bold"
-                        android:textColor="#BA7517"/>
+                        android:textColor="#C2410C"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pending"
+                        android:textSize="11sp"
+                        android:textColor="@color/qc_text_secondary"
+                        android:singleLine="true"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
 
-                <!-- Cancelled -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:orientation="vertical"
-                    android:background="#F5F5F5"
-                    android:padding="12dp"
+                    android:background="#FEF2F2"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
                     android:layout_marginStart="6dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Cancelled"
-                        android:textSize="12sp"
-                        android:textColor="#7A869A"
-                        android:layout_marginBottom="4dp"/>
                     <TextView
                         android:id="@+id/tvCancelled"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="0"
-                        android:textSize="22sp"
+                        android:textSize="24sp"
                         android:textStyle="bold"
-                        android:textColor="#A32D2D"/>
+                        android:textColor="#B91C1C"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cancelled"
+                        android:textSize="11sp"
+                        android:textColor="@color/qc_text_secondary"
+                        android:singleLine="true"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
 
             </LinearLayout>
@@ -342,4 +381,7 @@
         </LinearLayout>
 
     </LinearLayout>
-</ScrollView>
+
+    </ScrollView>
+
+</FrameLayout>

@@ -134,18 +134,18 @@ class DayEndFragment : Fragment() {
 
                 is Resource.Success -> {
                     binding.btnEndShift.isEnabled = true
-                    binding.btnEndShift.text      = "End shift"
-                    Toast.makeText(
-                        requireContext(),
-                        state.data.message.ifBlank { "Day-end submitted successfully" },
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    binding.btnEndShift.text      = "Submit Day End"
+                    val msg = state.data.message
+                        ?.takeIf { it.isNotBlank() }
+                        ?: "Day-end submitted successfully ✅"
+                    Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
                 }
 
                 is Resource.Error -> {
                     binding.btnEndShift.isEnabled = true
-                    binding.btnEndShift.text      = "End shift"
-                    Toast.makeText(requireContext(), state.message, Toast.LENGTH_LONG).show()
+                    binding.btnEndShift.text      = "Submit Day End"
+                    val errMsg = state.message.takeIf { it.isNotBlank() } ?: "Submission failed"
+                    Toast.makeText(requireContext(), errMsg, Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -175,8 +175,10 @@ class DayEndFragment : Fragment() {
 
             val pm = data.amountByPaymentMode
             tvCash.text   = formatCurrency(pm["Cash"]   ?: 0.0)
-            tvCredit.text = formatCurrency(pm["Credit"] ?: 0.0)
             tvUpi.text    = formatCurrency(pm["UPI"]    ?: 0.0)
+            tvCheque.text = formatCurrency(pm["Cheque"] ?: 0.0)
+            tvCard.text   = formatCurrency(pm["Card"]   ?: 0.0)
+            tvCredit.text = formatCurrency(pm["Credit"] ?: 0.0)
         }
     }
 

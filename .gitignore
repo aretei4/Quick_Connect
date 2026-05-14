@@ -19,3 +19,5 @@
 .idea/
 .sonarlint/
 app/google-services.json
+/design
+.claude
