@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#EEF0F8">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#534AB7"
+        android:paddingTop="36dp"
+        android:paddingBottom="14dp"
+        android:paddingHorizontal="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <!-- Back circle button (shown when DAN selected) -->
+            <TextView
+                android:id="@+id/btnBack"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:text="←"
+                android:textColor="#fff"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:background="@drawable/bg_back_circle"
+                android:layout_marginEnd="10dp"
+                android:visibility="gone"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvHeaderTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Select DAN"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#fff"/>
+
+                <TextView
+                    android:id="@+id/tvHeaderSub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Accountant · choose a DAN to continue"
+                    android:textSize="11sp"
+                    android:textColor="#CCffffff"
+                    android:layout_marginTop="1dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- DAN Select Screen -->
+    <LinearLayout
+        android:id="@+id/layoutDanSelect"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select a DAN to proceed"
+            android:textSize="12sp"
+            android:textColor="#64748B"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Search bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:orientation="horizontal"
+            android:background="@drawable/bg_search_pill"
+            android:paddingHorizontal="16dp"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔍"
+                android:textSize="14sp"
+                android:textColor="#B0B2C8"
+                android:layout_marginEnd="8dp"/>
+
+            <EditText
+                android:id="@+id/etDanSearch"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="Search DAN or agent..."
+                android:textColorHint="#B0B2C8"
+                android:textSize="13sp"
+                android:textColor="#1a1a2e"
+                android:singleLine="true"/>
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/progressDan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/tvNoDan"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No DAN found"
+            android:textSize="13sp"
+            android:textColor="#B0B2C8"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="32dp"
+            android:visibility="gone"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDanList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:nestedScrollingEnabled="false"/>
+    </LinearLayout>
+
+    <!-- Main Tabs (Payment + Returns) -->
+    <LinearLayout
+        android:id="@+id/layoutMainTabs"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- Tab Content (fills remaining space) -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- ── Payment Tab ────────────────────────────────────────── -->
+            <ScrollView
+                android:id="@+id/contentPayment"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- DAN info line -->
+                    <TextView
+                        android:id="@+id/tvDanInfoPayment"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="11sp"
+                        android:textColor="#64748B"
+                        android:layout_marginBottom="14dp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="COLLECTED BY MODE"
+                        android:textSize="10sp"
+                        android:textColor="#5A5A7A"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.06"
+                        android:layout_marginBottom="10dp"/>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvPaymentModes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"/>
+
+                    <!-- Shortage block -->
+                    <LinearLayout
+                        android:id="@+id/layoutShortage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:background="@drawable/bg_shortage"
+                        android:padding="14dp"
+                        android:layout_marginTop="10dp"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginBottom="6dp">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Shortage"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                android:textColor="#993C1D"/>
+
+                            <TextView
+                                android:id="@+id/tvShortageAmt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#D85A30"/>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tvShortageAgent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="11sp"
+                            android:textColor="#D85A30"
+                            android:layout_marginBottom="12dp"/>
+
+                        <Button
+                            android:id="@+id/btnDebit"
+                            android:layout_width="match_parent"
+                            android:layout_height="46dp"
+                            android:textColor="#fff"
+                            android:backgroundTint="#D85A30"
+                            android:textSize="13sp"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+
+                    <!-- Grand total bar -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/bg_dark_card"
+                        android:padding="16dp"
+                        android:layout_marginTop="10dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="GRAND TOTAL"
+                            android:textSize="11sp"
+                            android:textColor="#99FFFFFF"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.06"/>
+
+                        <TextView
+                            android:id="@+id/tvGrandTotal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                            android:textColor="#fff"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- ── Returns Tab ────────────────────────────────────────── -->
+            <ScrollView
+                android:id="@+id/contentReturns"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp"
+                    android:paddingBottom="24dp">
+
+                    <!-- DAN info line -->
+                    <TextView
+                        android:id="@+id/tvDanInfoReturns"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="11sp"
+                        android:textColor="#64748B"
+                        android:layout_marginBottom="10dp"/>
+
+                    <!-- Return totals summary (hidden until there are returns) -->
+                    <LinearLayout
+                        android:id="@+id/layoutReturnSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="@drawable/bg_primary_light"
+                        android:padding="14dp"
+                        android:layout_marginBottom="12dp"
+                        android:gravity="center_vertical"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="TOTAL RETURN QTY"
+                                android:textSize="9sp"
+                                android:textColor="#7B73CC"
+                                android:textStyle="bold"/>
+                            <TextView
+                                android:id="@+id/tvTotalReturnQty"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#534AB7"/>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="0.5dp"
+                            android:layout_height="32dp"
+                            android:background="#C4BEF0"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:gravity="end">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="TOTAL RETURN AMT"
+                                android:textSize="9sp"
+                                android:textColor="#7B73CC"
+                                android:textStyle="bold"/>
+                            <TextView
+                                android:id="@+id/tvTotalReturnAmt"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="#D85A30"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvPicklistReturns"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"/>
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+
+        <!-- ── Bottom Tab Nav ──────────────────────────────────────────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#fff"
+            android:elevation="6dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/viewTabPaymentLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="2.5dp"
+                    android:background="#534AB7"/>
+
+                <Button
+                    android:id="@+id/btnTabPayment"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Payment"
+                    android:textSize="12sp"
+                    android:textColor="#534AB7"
+                    android:textStyle="bold"
+                    android:background="@null"
+                    android:stateListAnimator="@null"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/viewTabReturnsLine"
+                    android:layout_width="match_parent"
+                    android:layout_height="2.5dp"
+                    android:background="#534AB7"
+                    android:visibility="invisible"/>
+
+                <Button
+                    android:id="@+id/btnTabReturns"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:text="Returns"
+                    android:textSize="12sp"
+                    android:textColor="#9090A8"
+                    android:background="@null"
+                    android:stateListAnimator="@null"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,1402 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/qc_background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <!-- ← Back -->
+        <TextView
+            android:id="@+id/tvBackToList"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Back to list"
+            android:textSize="13sp"
+            android:textColor="@color/qc_primary"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="4dp"/>
+
+        <!-- ===== CUSTOMER CARD (always visible) ===== -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <!-- Progress ring + customer info row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <!-- Circular progress with step number -->
+                    <FrameLayout
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:layout_marginEnd="12dp">
+
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/circularProgress"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:layout_gravity="center"
+                            android:progress="25"
+                            app:indicatorColor="#534AB7"
+                            app:trackColor="#E0E0EA"
+                            app:indicatorSize="48dp"
+                            app:trackThickness="3dp"/>
+
+                        <TextView
+                            android:id="@+id/tvStepNumber"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:text="1"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#534AB7"/>
+
+                    </FrameLayout>
+
+                    <!-- Chips + name + step subtitle -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="4dp">
+
+                            <TextView
+                                android:id="@+id/chipDetailDireId"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="11sp"
+                                android:textColor="#3B4DB5"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_chip_dir"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:paddingTop="3dp"
+                                android:paddingBottom="3dp"
+                                android:layout_marginEnd="6dp"/>
+
+                            <TextView
+                                android:id="@+id/chipDetailInvoiceNo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textSize="11sp"
+                                android:textColor="#0E7467"
+                                android:textStyle="bold"
+                                android:background="@drawable/bg_chip_inv"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
+                                android:paddingTop="3dp"
+                                android:paddingBottom="3dp"/>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/txtCustDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/qc_text_primary"
+                            android:layout_marginBottom="2dp"/>
+
+                        <TextView
+                            android:id="@+id/tvStepSubtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Return · Step 1 of 3"
+                            android:textSize="10sp"
+                            android:textColor="#9090A8"/>
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0.5dp"
+                    android:background="@color/qc_divider"
+                    android:layout_marginBottom="10dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Net Value"
+                        android:textSize="12sp"
+                        android:textColor="@color/qc_text_secondary"/>
+                    <TextView
+                        android:id="@+id/txtNetValue"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#534AB7"/>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- STEP 0: Return Decision                                        -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/layoutStep0"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="visible"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ANY RETURN ITEMS?"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_secondary"
+                    android:letterSpacing="0.07"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- Yes / No choice buttons -->
+                <LinearLayout
+                    android:id="@+id/layoutYesNoRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="14dp">
+
+                    <LinearLayout
+                        android:id="@+id/btnHasReturnYes"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="14dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_nd_card_default"
+                        android:clickable="true"
+                        android:focusable="true">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📦"
+                            android:textSize="22sp"
+                            android:layout_marginBottom="5dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Yes, has return"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#993C1D"
+                            android:gravity="center"
+                            android:layout_marginBottom="2dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Full or partial return"
+                            android:textSize="10sp"
+                            android:textColor="#D85A30"
+                            android:gravity="center"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/btnHasReturnNo"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:padding="14dp"
+                        android:layout_marginStart="6dp"
+                        android:background="@drawable/bg_nd_card_default"
+                        android:clickable="true"
+                        android:focusable="true">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="✅"
+                            android:textSize="22sp"
+                            android:layout_marginBottom="5dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No return"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F6E56"
+                            android:gravity="center"
+                            android:layout_marginBottom="2dp"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Proceed to payment"
+                            android:textSize="10sp"
+                            android:textColor="#1D9E75"
+                            android:gravity="center"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Return type + reason (replaces Yes/No row when Yes is selected) -->
+                <LinearLayout
+                    android:id="@+id/layoutReturnChoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- "Change" link — tapping returns to the Yes/No buttons -->
+                    <TextView
+                        android:id="@+id/tvChangeReturnChoice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="← Change"
+                        android:textSize="12sp"
+                        android:textColor="@color/qc_primary"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="10dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+
+                    <!-- Warning banner -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:background="#FFF8E6"
+                        android:padding="10dp"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="⚠"
+                            android:textSize="14sp"
+                            android:layout_marginEnd="8dp"
+                            android:textColor="#854F0B"/>
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Select return type and reason."
+                            android:textSize="12sp"
+                            android:textColor="#854F0B"/>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RETURN TYPE"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_secondary"
+                        android:letterSpacing="0.07"
+                        android:layout_marginBottom="10dp"/>
+
+                    <!-- Full / Partial type cards -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="12dp">
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardNdFull"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardCornerRadius="10dp"
+                            app:cardElevation="1dp"
+                            app:cardBackgroundColor="#F8F8FC"
+                            app:strokeWidth="1.5dp"
+                            app:strokeColor="#E0E0EA">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:padding="12dp">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="📦"
+                                    android:textSize="20sp"
+                                    android:layout_marginBottom="4dp"/>
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Full non-delivery"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#888"
+                                    android:gravity="center"/>
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Entire order"
+                                    android:textSize="9sp"
+                                    android:textColor="#aaa"
+                                    android:gravity="center"
+                                    android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardNdPartial"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            app:cardCornerRadius="10dp"
+                            app:cardElevation="1dp"
+                            app:cardBackgroundColor="#F8F8FC"
+                            app:strokeWidth="1.5dp"
+                            app:strokeColor="#E0E0EA">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:gravity="center"
+                                android:padding="12dp">
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="📬"
+                                    android:textSize="20sp"
+                                    android:layout_marginBottom="4dp"/>
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Partial delivery"
+                                    android:textSize="12sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#888"
+                                    android:gravity="center"/>
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="Some items"
+                                    android:textSize="9sp"
+                                    android:textColor="#aaa"
+                                    android:gravity="center"
+                                    android:layout_marginTop="2dp"/>
+                            </LinearLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                    </LinearLayout>
+
+                    <!-- Reason + partial hint (shown after type selected) -->
+                    <LinearLayout
+                        android:id="@+id/layoutNdDetails"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/layoutNdReason"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="REASON"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/qc_text_secondary"
+                                android:letterSpacing="0.07"
+                                android:layout_marginBottom="8dp"/>
+
+                            <Spinner
+                                android:id="@+id/spinnerReason"
+                                android:layout_width="match_parent"
+                                android:layout_height="52dp"
+                                android:background="@drawable/bg_spinner_field"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp"
+                                android:layout_marginBottom="10dp"
+                                android:popupBackground="@drawable/bg_spinner_dropdown"/>
+
+                        </LinearLayout>
+
+                        <!-- Hint shown only for partial -->
+                        <LinearLayout
+                            android:id="@+id/layoutPartialHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:background="#F0EEFF"
+                            android:padding="10dp"
+                            android:gravity="center_vertical"
+                            android:visibility="gone"
+                            android:layout_marginBottom="4dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ℹ"
+                                android:textSize="14sp"
+                                android:layout_marginEnd="8dp"
+                                android:textColor="#534AB7"/>
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Click Next to enter return items on the next screen."
+                                android:textSize="12sp"
+                                android:textColor="#534AB7"/>
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Next button -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <Button
+                        android:id="@+id/btnNextStep0"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="Next →"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_primary_btn"
+                        android:stateListAnimator="@null"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- STEP 1: Return Items (partial only)                            -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/layoutStep1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <!-- Header row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="RETURN ITEMS"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_secondary"
+                        android:letterSpacing="0.07"/>
+
+                    <TextView
+                        android:id="@+id/tvTotalReturnAmt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="₹0.00"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#D85A30"/>
+
+                </LinearLayout>
+
+                <!-- Tags row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📬 Partial delivery"
+                        android:textSize="11sp"
+                        android:padding="4dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:background="#FFF8E6"
+                        android:textColor="#854F0B"
+                        android:layout_marginEnd="6dp"/>
+
+                    <TextView
+                        android:id="@+id/tvReasonTag"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="11sp"
+                        android:padding="4dp"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:background="#F0EEFF"
+                        android:textColor="#534AB7"/>
+
+                </LinearLayout>
+
+                <!-- Return mode picker: Amount only | Add details -->
+                <LinearLayout
+                    android:id="@+id/layoutReturnModePicker"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="14dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardReturnModeAmt"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="1dp"
+                        app:cardBackgroundColor="#F8F8FC"
+                        app:strokeWidth="1.5dp"
+                        app:strokeColor="#E0E0EA">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="₹"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:textColor="#534AB7"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Amount only"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:textColor="#534AB7"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cardReturnModeDetail"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        app:cardCornerRadius="10dp"
+                        app:cardElevation="1dp"
+                        app:cardBackgroundColor="#F8F8FC"
+                        app:strokeWidth="1.5dp"
+                        app:strokeColor="#E0E0EA">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:orientation="vertical"
+                            android:gravity="center"
+                            android:padding="8dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="☰"
+                                android:textSize="16sp"
+                                android:textColor="#5A5A7A"/>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Add return details"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:textColor="#5A5A7A"/>
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+                </LinearLayout>
+
+                <!-- Amount-only input (shown when amt mode selected) -->
+                <LinearLayout
+                    android:id="@+id/layoutReturnAmtOnly"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="14dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RETURN AMOUNT"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_secondary"
+                        android:letterSpacing="0.07"
+                        android:layout_marginBottom="8dp"/>
+
+                    <EditText
+                        android:id="@+id/etReturnAmtOnly"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:hint="Enter return amount"
+                        android:inputType="numberDecimal"
+                        android:background="@drawable/bg_otp_box"
+                        android:paddingHorizontal="16dp"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#1a1a2e"
+                        android:textColorHint="#B0B2C8"/>
+
+                    <TextView
+                        android:id="@+id/tvReturnAmtNote"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="11sp"
+                        android:textColor="#D85A30"
+                        android:layout_marginTop="6dp"/>
+                </LinearLayout>
+
+                <!-- Detail mode: banner + RV + add button (shown when detail mode selected) -->
+                <LinearLayout
+                    android:id="@+id/layoutReturnDetailMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <!-- Return items total banner -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="#FAECE7"
+                        android:paddingStart="14dp"
+                        android:paddingEnd="14dp"
+                        android:layout_marginBottom="10dp">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Total Return Amount"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#993C1D"/>
+                        <TextView
+                            android:id="@+id/tvTotalReturnAmtBanner"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#D85A30"/>
+                    </LinearLayout>
+
+                    <!-- Return items RecyclerView -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvReturnItems"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        android:layout_marginBottom="8dp"/>
+
+                    <!-- Add row button -->
+                    <TextView
+                        android:id="@+id/btnAddReturnRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:text="+ Add Item"
+                        android:gravity="center"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#534AB7"
+                        android:background="@drawable/bg_accept_btn"
+                        android:layout_marginBottom="14dp"
+                        android:clickable="true"
+                        android:focusable="true"/>
+                </LinearLayout>
+
+                <!-- Navigation: Back | Next -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <Button
+                        android:id="@+id/btnBackStep1"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="← Back"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#534AB7"
+                        android:background="@drawable/bg_accept_btn"
+                        android:stateListAnimator="@null"
+                        android:layout_marginEnd="8dp"/>
+
+                    <Button
+                        android:id="@+id/btnNextStep1"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="2"
+                        android:text="Next →"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_primary_btn"
+                        android:stateListAnimator="@null"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- STEP 2: Payment Details                                         -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/layoutPaymentDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PAYMENT DETAILS"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_secondary"
+                    android:letterSpacing="0.07"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- Payment summary box -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="#F5F3FF"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:layout_marginBottom="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Net Value"
+                            android:textSize="12sp"
+                            android:textColor="#888"/>
+                        <TextView
+                            android:id="@+id/tvPaySummaryNetValue"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#1a1a2e"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutReturnAmtRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="8dp"
+                        android:visibility="gone">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Return Amount"
+                            android:textSize="12sp"
+                            android:textColor="#888"/>
+                        <TextView
+                            android:id="@+id/tvPaySummaryReturnAmt"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#D85A30"/>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:background="#AFA9EC"
+                        android:layout_marginBottom="8dp"/>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Net Payable"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#534AB7"/>
+                        <TextView
+                            android:id="@+id/tvPaySummaryNetPayable"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="#534AB7"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Payment Mode -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Payment Mode"
+                    android:textSize="12sp"
+                    android:textColor="@color/qc_text_secondary"
+                    android:layout_marginBottom="6dp"/>
+
+                <Spinner
+                    android:id="@+id/spinnerPaymentMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_spinner_field"
+                    android:paddingStart="4dp"
+                    android:paddingEnd="4dp"
+                    android:layout_marginBottom="12dp"
+                    android:popupBackground="@drawable/bg_spinner_dropdown"/>
+
+                <!-- Payment Amount -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Payment Amount"
+                    android:textSize="12sp"
+                    android:textColor="@color/qc_text_secondary"
+                    android:layout_marginBottom="6dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:background="@drawable/bg_otp_box"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:layout_marginBottom="10dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="₹"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_primary"
+                        android:paddingEnd="10dp"/>
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="20dp"
+                        android:background="@color/qc_divider"
+                        android:layout_marginEnd="12dp"/>
+                    <EditText
+                        android:id="@+id/edtPaymentAmount"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:hint="0.00"
+                        android:inputType="numberDecimal"
+                        android:background="@android:color/transparent"
+                        android:textSize="17sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_text_primary"
+                        android:textColorHint="#94A3B8"/>
+                </LinearLayout>
+
+                <!-- Cheque fields -->
+                <LinearLayout
+                    android:id="@+id/layoutChequeFields"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Cheque Number" android:textSize="12sp"
+                        android:textColor="@color/qc_text_secondary" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/edtChequeNumber"
+                        android:layout_width="match_parent" android:layout_height="52dp"
+                        android:background="@drawable/bg_otp_box" android:hint="Enter cheque number"
+                        android:inputType="number" android:paddingStart="14dp" android:paddingEnd="14dp"
+                        android:textSize="14sp" android:textColor="@color/qc_text_primary"
+                        android:textColorHint="#94A3B8" android:layout_marginBottom="10dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Bank Name" android:textSize="12sp"
+                        android:textColor="@color/qc_text_secondary" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/edtBankName"
+                        android:layout_width="match_parent" android:layout_height="52dp"
+                        android:background="@drawable/bg_otp_box" android:hint="Enter bank name"
+                        android:inputType="text" android:paddingStart="14dp" android:paddingEnd="14dp"
+                        android:textSize="14sp" android:textColor="@color/qc_text_primary"
+                        android:textColorHint="#94A3B8" android:layout_marginBottom="10dp"/>
+                </LinearLayout>
+
+                <!-- UTR field -->
+                <LinearLayout
+                    android:id="@+id/layoutUtrField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+                    <TextView android:id="@+id/tvUtrLabel"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="UTR / Reference Number" android:textSize="12sp"
+                        android:textColor="@color/qc_text_secondary" android:layout_marginBottom="6dp"/>
+                    <EditText android:id="@+id/edtUtrNumber"
+                        android:layout_width="match_parent" android:layout_height="52dp"
+                        android:background="@drawable/bg_otp_box" android:hint="Enter reference number"
+                        android:inputType="text" android:paddingStart="14dp" android:paddingEnd="14dp"
+                        android:textSize="14sp" android:textColor="@color/qc_text_primary"
+                        android:textColorHint="#94A3B8" android:layout_marginBottom="10dp"/>
+                </LinearLayout>
+
+                <!-- Remaining balance banner -->
+                <LinearLayout
+                    android:id="@+id/layoutRemainingBalance"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="#FEF3C7"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:visibility="gone">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="Remaining Balance"
+                        android:textSize="13sp" android:textStyle="bold" android:textColor="#92400E"/>
+                    <TextView android:id="@+id/tvRemainingAmount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:textSize="15sp" android:textStyle="bold" android:textColor="#B45309"/>
+                </LinearLayout>
+
+                <!-- Add another payment method -->
+                <TextView
+                    android:id="@+id/btnAddPaymentMethod"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
+                    android:text="+ Add Another Payment Method"
+                    android:gravity="center"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_primary"
+                    android:background="@drawable/bg_accept_btn"
+                    android:layout_marginBottom="10dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone"/>
+
+                <!-- Second payment block -->
+                <LinearLayout
+                    android:id="@+id/layoutSecondPayment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:background="@drawable/bg_stat_box"
+                    android:padding="14dp"
+                    android:layout_marginBottom="10dp"
+                    android:visibility="gone">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical"
+                        android:layout_marginBottom="10dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="Second Payment"
+                            android:textSize="13sp" android:textStyle="bold"
+                            android:textColor="@color/qc_text_primary"/>
+                        <TextView android:id="@+id/btnRemoveSecondPayment"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="✕ Remove" android:textSize="12sp" android:textColor="#DC2626"
+                            android:clickable="true" android:focusable="true"/>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Payment Mode" android:textSize="12sp"
+                        android:textColor="@color/qc_text_secondary" android:layout_marginBottom="6dp"/>
+                    <Spinner android:id="@+id/spinnerPaymentMode2"
+                        android:layout_width="match_parent" android:layout_height="52dp"
+                        android:background="@drawable/bg_spinner_field"
+                        android:paddingStart="4dp" android:paddingEnd="4dp"
+                        android:layout_marginBottom="10dp"
+                        android:popupBackground="@drawable/bg_spinner_dropdown"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Amount" android:textSize="12sp"
+                        android:textColor="@color/qc_text_secondary" android:layout_marginBottom="6dp"/>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="52dp"
+                        android:background="@drawable/bg_otp_box" android:gravity="center_vertical"
+                        android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="₹" android:textSize="18sp" android:textStyle="bold"
+                            android:textColor="@color/qc_primary" android:paddingEnd="10dp"/>
+                        <View android:layout_width="1dp" android:layout_height="20dp"
+                            android:background="@color/qc_divider" android:layout_marginEnd="12dp"/>
+                        <TextView android:id="@+id/tvSecondPaymentAmount"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:textSize="15sp" android:textStyle="bold"
+                            android:textColor="@color/qc_text_primary"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/layoutChequeFields2"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:visibility="gone" android:layout_marginTop="10dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Cheque Number" android:textSize="12sp"
+                            android:textColor="@color/qc_text_secondary" android:layout_marginBottom="6dp"/>
+                        <EditText android:id="@+id/edtChequeNumber2"
+                            android:layout_width="match_parent" android:layout_height="52dp"
+                            android:background="@drawable/bg_otp_box" android:hint="Enter cheque number"
+                            android:inputType="number" android:paddingStart="14dp" android:paddingEnd="14dp"
+                            android:textSize="14sp" android:textColor="@color/qc_text_primary"
+                            android:textColorHint="#94A3B8" android:layout_marginBottom="10dp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Bank Name" android:textSize="12sp"
+                            android:textColor="@color/qc_text_secondary" android:layout_marginBottom="6dp"/>
+                        <EditText android:id="@+id/edtBankName2"
+                            android:layout_width="match_parent" android:layout_height="52dp"
+                            android:background="@drawable/bg_otp_box" android:hint="Enter bank name"
+                            android:inputType="text" android:paddingStart="14dp" android:paddingEnd="14dp"
+                            android:textSize="14sp" android:textColor="@color/qc_text_primary"
+                            android:textColorHint="#94A3B8"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:id="@+id/layoutUtrField2"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:visibility="gone" android:layout_marginTop="10dp">
+                        <TextView android:id="@+id/tvUtrLabel2"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="UTR / Reference Number" android:textSize="12sp"
+                            android:textColor="@color/qc_text_secondary" android:layout_marginBottom="6dp"/>
+                        <EditText android:id="@+id/edtUtrNumber2"
+                            android:layout_width="match_parent" android:layout_height="52dp"
+                            android:background="@drawable/bg_otp_box" android:hint="Enter reference number"
+                            android:inputType="text" android:paddingStart="14dp" android:paddingEnd="14dp"
+                            android:textSize="14sp" android:textColor="@color/qc_text_primary"
+                            android:textColorHint="#94A3B8"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Navigation: Back | Send OTP (→ step 3) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="4dp">
+
+                    <Button
+                        android:id="@+id/btnBackStep2"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:text="← Back"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#534AB7"
+                        android:background="@drawable/bg_accept_btn"
+                        android:stateListAnimator="@null"
+                        android:layout_marginEnd="8dp"/>
+
+                    <Button
+                        android:id="@+id/btnSendOtp"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="2"
+                        android:text="Send OTP →"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_primary_btn"
+                        android:stateListAnimator="@null"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <!-- STEP 3: OTP & Confirm                                           -->
+        <!-- ══════════════════════════════════════════════════════════════ -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/layoutStep3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OTP VERIFICATION"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/qc_text_secondary"
+                    android:letterSpacing="0.07"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- Payment summary strip -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="#F5F3FF"
+                    android:padding="12dp"
+                    android:layout_marginBottom="16dp">
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Mode" android:textSize="10sp" android:textColor="#888"
+                            android:layout_marginBottom="3dp"/>
+                        <TextView android:id="@+id/tvOtpMode"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textSize="13sp" android:textStyle="bold" android:textColor="#534AB7"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Amount" android:textSize="10sp" android:textColor="#888"
+                            android:layout_marginBottom="3dp"/>
+                        <TextView android:id="@+id/tvOtpAmount"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textSize="13sp" android:textStyle="bold" android:textColor="#1a1a2e"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Net Payable" android:textSize="10sp" android:textColor="#888"
+                            android:layout_marginBottom="3dp"/>
+                        <TextView android:id="@+id/tvOtpNetPayable"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:textSize="13sp" android:textStyle="bold" android:textColor="#534AB7"/>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Enter OTP sent to customer"
+                    android:textSize="12sp"
+                    android:textColor="#888"
+                    android:gravity="center"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- 4-box OTP input -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_marginBottom="20dp">
+
+                    <EditText
+                        android:id="@+id/etOtp1"
+                        android:layout_width="56dp"
+                        android:layout_height="62dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_otp_box"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:maxLength="1"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_primary"/>
+
+                    <EditText
+                        android:id="@+id/etOtp2"
+                        android:layout_width="56dp"
+                        android:layout_height="62dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_otp_box"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:maxLength="1"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_primary"/>
+
+                    <EditText
+                        android:id="@+id/etOtp3"
+                        android:layout_width="56dp"
+                        android:layout_height="62dp"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_otp_box"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:maxLength="1"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_primary"/>
+
+                    <EditText
+                        android:id="@+id/etOtp4"
+                        android:layout_width="56dp"
+                        android:layout_height="62dp"
+                        android:background="@drawable/bg_otp_box"
+                        android:gravity="center"
+                        android:inputType="number"
+                        android:maxLength="1"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/qc_primary"/>
+
+                </LinearLayout>
+
+                <!-- Navigation: Back | Confirm Delivery -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnBackStep3"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        android:text="← Back"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#534AB7"
+                        android:background="@drawable/bg_accept_btn"
+                        android:stateListAnimator="@null"
+                        android:layout_marginEnd="8dp"/>
+
+                    <Button
+                        android:id="@+id/btnConfirmDelivery"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="2"
+                        android:text="✓  Confirm Delivery"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/bg_success_btn"
+                        android:stateListAnimator="@null"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Legacy hidden compat fields -->
+        <EditText
+            android:id="@+id/edtOtp"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone"/>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_input_field"
+    android:padding="12dp"
+    android:layout_marginBottom="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <Spinner
+            android:id="@+id/spinnerMode"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_input_field"/>
+
+        <ImageButton
+            android:id="@+id/btnRemoveMode"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="@null"
+            android:src="@android:drawable/ic_delete"
+            android:tint="#D85A30"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Amount (₹)" android:textSize="10sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="4dp"/>
+    <EditText android:id="@+id/etPayAmt" android:layout_width="match_parent" android:layout_height="40dp" android:background="@drawable/bg_card_white" android:paddingHorizontal="12dp" android:inputType="numberDecimal" android:textSize="13sp" android:hint="0.00" android:layout_marginBottom="8dp"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Reference No." android:textSize="10sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="4dp"/>
+    <EditText android:id="@+id/etPayRef" android:layout_width="match_parent" android:layout_height="40dp" android:background="@drawable/bg_card_white" android:paddingHorizontal="12dp" android:textSize="12sp" android:hint="UTR / UPI ref..." android:layout_marginBottom="8dp"/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="6dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cheque No." android:textSize="10sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="4dp"/>
+            <EditText android:id="@+id/etPayChequeNo" android:layout_width="match_parent" android:layout_height="40dp" android:background="@drawable/bg_card_white" android:paddingHorizontal="10dp" android:textSize="12sp" android:hint="e.g. 5666"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bank" android:textSize="10sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="4dp"/>
+            <EditText android:id="@+id/etPayBank" android:layout_width="match_parent" android:layout_height="40dp" android:background="@drawable/bg_card_white" android:paddingHorizontal="10dp" android:textSize="12sp" android:hint="e.g. HDFC"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

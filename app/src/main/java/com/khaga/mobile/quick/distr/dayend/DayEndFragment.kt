@@ -1,23 +1,30 @@
 package com.khaga.mobile.quick.distr.dayend
 
-
-
+import android.app.Dialog
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
+import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.datepicker.CalendarConstraints
 import com.google.android.material.datepicker.DateValidatorPointBackward
 import com.google.android.material.datepicker.MaterialDatePicker
+import com.khaga.mobile.quick.R
 import com.khaga.mobile.quick.api.RetrofitClient
 import com.khaga.mobile.quick.databinding.FragmentDayEndBinding
-
+import com.khaga.mobile.quick.distr.Constants_Distr.DELIVEREY_ID
+import com.khaga.mobile.quick.distr.PreferenceHelper
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
@@ -28,15 +35,18 @@ class DayEndFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var viewModel: DayEndViewModel
+
+    /** Step 1 — picklist overview list */
+    private lateinit var step1Adapter: DayEndPicklistAdapter
+
     private var currentSummary: DayEndSummary? = null
+    private var selectedDate: String = todayDate()
 
     // -------------------------------------------------------------------------
     // Lifecycle
     // -------------------------------------------------------------------------
     override fun onCreateView(
-        inflater: LayoutInflater,
-        container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         _binding = FragmentDayEndBinding.inflate(inflater, container, false)
         return binding.root
@@ -45,11 +55,21 @@ class DayEndFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupViewModel()
+        setupRecyclerViews()
+        setupListeners()
         observeSummary()
         observeCreate()
+        observePamtReturns()
+        checkDayStarted()
 
-        binding.layoutDatePicker.setOnClickListener { showDatePicker() }
-        binding.btnEndShift.setOnClickListener { onEndShiftClicked() }
+        binding.tvSelectedDate.text = formatDisplayDate(selectedDate)
+        showStep(1)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        checkDayStarted()
+        viewModel.loadPamtReturns()
     }
 
     override fun onDestroyView() {
@@ -58,50 +78,91 @@ class DayEndFragment : Fragment() {
     }
 
     // -------------------------------------------------------------------------
-    // ViewModel
+    // Setup
     // -------------------------------------------------------------------------
     private fun setupViewModel() {
-        val repository = DayEndRepository(RetrofitClient.api)
-        val factory    = DayEndViewModelFactory(repository)
-        viewModel      = ViewModelProvider(this, factory)[DayEndViewModel::class.java]
+        val factory = DayEndViewModelFactory(DayEndRepository(RetrofitClient.api))
+        viewModel   = ViewModelProvider(this, factory)[DayEndViewModel::class.java]
+    }
 
-        val deliveryId = arguments?.getInt(ARG_DELIVERY_ID, 0) ?: 0
-        viewModel.fetchSummary()  // uses today's date by default
+    private fun setupRecyclerViews() {
+        step1Adapter = DayEndPicklistAdapter()
+        binding.rvPicklists.apply {
+            layoutManager            = LinearLayoutManager(requireContext())
+            adapter                  = step1Adapter
+            isNestedScrollingEnabled = false
+        }
+    }
 
-        // Show today's date label immediately
-        binding.tvSelectedDate.text = formatDisplayDate(getTodayDate())
+    private fun setupListeners() {
+        binding.layoutDatePicker.setOnClickListener { showDatePicker() }
+
+        // Step 1 → Step 2
+        binding.btnViewSummary.setOnClickListener { showStep(2) }
+
+        // Step 2 → Step 1
+        binding.tvBackToPicklist.setOnClickListener { showStep(1) }
+
+        // Submit
+        binding.btnEndShift.setOnClickListener {
+            val summary = currentSummary
+            if (summary == null) {
+                Toast.makeText(requireContext(), "Summary not loaded yet", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            showDayEndConfirmDialog(summary)
+        }
+    }
+
+    /** Check if day was started today; disable submit button if not */
+    private fun checkDayStarted() {
+        val started = PreferenceHelper.getDayStartTime(
+            requireContext(), DELIVEREY_ID, todayDate()
+        )
+        if (started != null) {
+            binding.btnEndShift.isEnabled = true
+            binding.btnEndShift.alpha     = 1.0f
+            binding.tvDayNotStartedWarning.visibility = View.GONE
+        } else {
+            binding.btnEndShift.isEnabled = false
+            binding.btnEndShift.alpha     = 0.4f
+            binding.tvDayNotStartedWarning.visibility = View.VISIBLE
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Step navigation
+    // -------------------------------------------------------------------------
+    private fun showStep(step: Int) {
+        binding.layoutPicklists.visibility = if (step == 1) View.VISIBLE else View.GONE
+        binding.layoutSummary.visibility   = if (step == 2) View.VISIBLE else View.GONE
     }
 
     // -------------------------------------------------------------------------
     // Date Picker
     // -------------------------------------------------------------------------
     private fun showDatePicker() {
-        // Constrain selection to today and earlier (no future dates)
-        val constraints = CalendarConstraints.Builder()
-            .setValidator(DateValidatorPointBackward.now())
-            .build()
-
         val picker = MaterialDatePicker.Builder.datePicker()
             .setTitleText("Select date")
             .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
-            .setCalendarConstraints(constraints)
-            .build()
+            .setCalendarConstraints(
+                CalendarConstraints.Builder()
+                    .setValidator(DateValidatorPointBackward.now())
+                    .build()
+            ).build()
 
         picker.addOnPositiveButtonClickListener { millis ->
-            val selectedDate = millisToApiDate(millis)
+            selectedDate                = millisToApiDate(millis)
             binding.tvSelectedDate.text = formatDisplayDate(selectedDate)
-            viewModel.fetchSummary(
-                date       = selectedDate
-              //  deliveryId = arguments?.getInt(ARG_DELIVERY_ID, 0) ?: 0
-            )
+            viewModel.loadSummary(selectedDate)
         }
-
         picker.show(parentFragmentManager, "DAY_END_DATE_PICKER")
     }
 
     // -------------------------------------------------------------------------
-    // Observe GET summary
+    // Observers
     // -------------------------------------------------------------------------
+    /** Service 1 result — powers BOTH Step 1 list and Step 2 stats */
     private fun observeSummary() {
         viewModel.summaryState.observe(viewLifecycleOwner) { state ->
             when (state) {
@@ -110,7 +171,9 @@ class DayEndFragment : Fragment() {
                 is Resource.Success -> {
                     showLoading(false)
                     currentSummary = state.data
-                    populateViews(state.data)
+                    populateStep1(state.data)
+                    populateStep2(state.data)
+                    viewModel.loadPamtReturns()
                 }
 
                 is Resource.Error -> {
@@ -121,9 +184,38 @@ class DayEndFragment : Fragment() {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // Observe POST dayend/create
-    // -------------------------------------------------------------------------
+    /** Pamt check — show warning rows for incomplete returns */
+    private fun observePamtReturns() {
+        viewModel.pamtState.observe(viewLifecycleOwner) { state ->
+            if (state !is Resource.Success) return@observe
+            val items = state.data
+            if (items.isEmpty()) {
+                binding.layoutPamtWarning.visibility = View.GONE
+                return@observe
+            }
+            binding.layoutPamtWarning.visibility = View.VISIBLE
+            binding.tvPamtCount.text = "${items.size} pending"
+
+            val container = binding.layoutPamtRows
+            container.removeAllViews()
+            val inf = LayoutInflater.from(requireContext())
+            items.forEach { item ->
+                val row = inf.inflate(R.layout.item_pamt_return, container, false)
+                row.findViewById<TextView>(R.id.tvPamtCustName).text =
+                    item.custDesc?.takeIf { it.isNotBlank() } ?: "DIRE #${item.direId}"
+                row.findViewById<TextView>(R.id.tvPamtDireId).text  = "#${item.direId}"
+                row.findViewById<TextView>(R.id.tvPamtAmt).text     =
+                    "Return: ${formatCurrency(item.returnAmt)}"
+                row.findViewById<Button>(R.id.btnPamtAddDetails).setOnClickListener {
+                    PamtDetailSheet.newInstance(item.direId, item.custDesc, item.returnAmt)
+                        .show(childFragmentManager, "pamt_detail")
+                }
+                container.addView(row)
+            }
+        }
+    }
+
+    /** Service 2 result — submit response */
     private fun observeCreate() {
         viewModel.createState.observe(viewLifecycleOwner) { state ->
             when (state) {
@@ -131,42 +223,40 @@ class DayEndFragment : Fragment() {
                     binding.btnEndShift.isEnabled = false
                     binding.btnEndShift.text      = "Submitting…"
                 }
-
                 is Resource.Success -> {
                     binding.btnEndShift.isEnabled = true
                     binding.btnEndShift.text      = "Submit Day End"
-                    val msg = state.data.message
-                        ?.takeIf { it.isNotBlank() }
+                    val msg = state.data.message?.takeIf { it.isNotBlank() }
                         ?: "Day-end submitted successfully ✅"
                     Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show()
                 }
-
                 is Resource.Error -> {
                     binding.btnEndShift.isEnabled = true
                     binding.btnEndShift.text      = "Submit Day End"
-                    val errMsg = state.message.takeIf { it.isNotBlank() } ?: "Submission failed"
-                    Toast.makeText(requireContext(), errMsg, Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        requireContext(),
+                        state.message.ifBlank { "Submission failed" },
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
     }
 
     // -------------------------------------------------------------------------
-    // Button — POST dayend/create
+    // Populate Step 1 — picklist list (from summary.picklists)
     // -------------------------------------------------------------------------
-    private fun onEndShiftClicked() {
-        val summary = currentSummary
-        if (summary == null) {
-            Toast.makeText(requireContext(), "Summary not loaded yet", Toast.LENGTH_SHORT).show()
-            return
-        }
-        viewModel.createDayEnd(totalAmount = summary.totalAmount)
+    private fun populateStep1(data: DayEndSummary) {
+        val rows = toPicklistRows(data.picklists)
+        step1Adapter.updateList(rows)
+        val deliveredCount = rows.count { it.delivered == true }
+        binding.tvPicklistCount.text = "${rows.size} orders · $deliveredCount delivered"
     }
 
     // -------------------------------------------------------------------------
-    // Populate UI
+    // Populate Step 2 — overall stats + payment breakdown
     // -------------------------------------------------------------------------
-    private fun populateViews(data: DayEndSummary) {
+    private fun populateStep2(data: DayEndSummary) {
         with(binding) {
             tvTotalOrders.text = data.total.toString()
             tvDelivered.text   = data.delivered.toString()
@@ -174,17 +264,31 @@ class DayEndFragment : Fragment() {
             tvTotalPay.text    = formatCurrency(data.totalAmount)
 
             val pm = data.amountByPaymentMode
-            tvCash.text   = formatCurrency(pm["Cash"]   ?: 0.0)
-            tvUpi.text    = formatCurrency(pm["UPI"]    ?: 0.0)
-            tvCheque.text = formatCurrency(pm["Cheque"] ?: 0.0)
-            tvCard.text   = formatCurrency(pm["Card"]   ?: 0.0)
-            tvCredit.text = formatCurrency(pm["Credit"] ?: 0.0)
+            tvCash.text   = formatCurrency(pm["Cash"]          ?: 0.0)
+            tvUpi.text    = formatCurrency(pm["UPI"]           ?: 0.0)
+            tvCheque.text = formatCurrency(pm["Card"]          ?: pm["Cheque"] ?: 0.0)
+            tvCard.text   = formatCurrency(pm["Bank Transfer"] ?: 0.0)
+            tvCredit.text = formatCurrency(pm["Credit"]        ?: 0.0)
         }
     }
 
     // -------------------------------------------------------------------------
     // Helpers
     // -------------------------------------------------------------------------
+    private fun toPicklistRows(details: List<DayEndPicklistDetailItem>?): List<DayEndPicklistRow> =
+        details?.map { d ->
+            DayEndPicklistRow(
+                direId        = d.direId        ?: 0L,
+                invoiceNo     = d.invoiceNo     ?: "",
+                custDesc      = d.custDesc      ?: "",
+                netValue      = d.netValue      ?: 0.0,
+                delivered     = d.delivered,
+                paymentAmount = d.paymentAmount,
+                paymentModes  = d.paymentModes,
+                reason        = d.reason
+            )
+        } ?: emptyList()
+
     private fun showLoading(isLoading: Boolean) {
         binding.progressLayout.visibility = if (isLoading) View.VISIBLE else View.GONE
         binding.contentLayout.visibility  = if (isLoading) View.GONE   else View.VISIBLE
@@ -193,41 +297,78 @@ class DayEndFragment : Fragment() {
     private fun formatCurrency(amount: Double): String =
         NumberFormat.getCurrencyInstance(Locale("en", "IN")).format(amount)
 
-    /** Converts MaterialDatePicker UTC millis → "dd-MM-yyyy" for the API */
     private fun millisToApiDate(millis: Long): String {
         val sdf = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
         sdf.timeZone = TimeZone.getTimeZone("UTC")
         return sdf.format(Date(millis))
     }
 
-    /** "dd-MM-yyyy" → "17 Apr 2026" for display in the UI */
-    private fun formatDisplayDate(apiDate: String): String {
-        return try {
+    private fun formatDisplayDate(apiDate: String): String =
+        try {
             val parse   = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
             val display = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
             display.format(parse.parse(apiDate)!!)
-        } catch (e: Exception) {
-            apiDate
+        } catch (e: Exception) { apiDate }
+
+    // -------------------------------------------------------------------------
+    // Confirm Dialogs
+    // -------------------------------------------------------------------------
+
+    /** Rich confirm dialog shown before Day End submission — shows live summary */
+    private fun showDayEndConfirmDialog(summary: DayEndSummary) {
+        val dialog = Dialog(requireContext())
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+
+        val view = LayoutInflater.from(requireContext())
+            .inflate(R.layout.dialog_confirm, null)
+        dialog.setContentView(view)
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.88).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        dialog.setCanceledOnTouchOutside(true)
+
+        // Icon
+        view.findViewById<View>(R.id.layoutDialogIcon)
+            .setBackgroundColor(Color.parseColor("#15803D"))
+        view.findViewById<TextView>(R.id.tvDialogIcon).text = "🏁"
+
+        // Title + message
+        view.findViewById<TextView>(R.id.tvDialogTitle).text   = "Submit Day End?"
+        view.findViewById<TextView>(R.id.tvDialogMessage).text =
+            "You are about to close today's shift.\nThis action cannot be undone."
+
+        // Info card with summary rows
+        view.findViewById<View>(R.id.layoutDialogInfo).visibility = View.VISIBLE
+        view.findViewById<TextView>(R.id.tvInfoLabel1).text = "Total Orders"
+        view.findViewById<TextView>(R.id.tvInfoValue1).text = summary.total.toString()
+        view.findViewById<TextView>(R.id.tvInfoLabel2).text = "Delivered / Failed"
+        view.findViewById<TextView>(R.id.tvInfoValue2).text =
+            "${summary.delivered}  ✅  /  ${summary.failed}  ❌"
+        view.findViewById<TextView>(R.id.tvInfoLabel3).text = "Total Collected"
+        view.findViewById<TextView>(R.id.tvInfoValue3).text = formatCurrency(summary.totalAmount)
+
+        // Buttons
+        val btnConfirm = view.findViewById<Button>(R.id.btnDialogConfirm)
+        btnConfirm.text = "Submit"
+        btnConfirm.setBackgroundResource(R.drawable.bg_success_btn)
+        btnConfirm.setOnClickListener {
+            dialog.dismiss()
+            viewModel.createDayEnd(summary.totalAmount)
         }
+        view.findViewById<Button>(R.id.btnDialogCancel)
+            .setOnClickListener { dialog.dismiss() }
+
+        dialog.show()
     }
 
-    private fun getTodayDate(): String {
-        val sdf = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
-        return sdf.format(Date())
-    }
-
-    // -------------------------------------------------------------------------
-    // Companion
-    // -------------------------------------------------------------------------
     companion object {
-        private const val ARG_DELIVERY_ID = "delivery_id"
+        private fun todayDate(): String =
+            SimpleDateFormat("dd-MM-yyyy", Locale.getDefault()).format(Date())
 
-        fun newInstance(deliveryId: Int): DayEndFragment {
-            return DayEndFragment().apply {
-                arguments = Bundle().apply {
-                    putInt(ARG_DELIVERY_ID, deliveryId)
-                }
-            }
+        fun newInstance(deliveryId: Int) = DayEndFragment().apply {
+            arguments = Bundle().apply { putInt("delivery_id", deliveryId) }
         }
     }
 }

@@ -3,15 +3,20 @@ package com.khaga.mobile.quick.distr.dayend
 import com.khaga.mobile.quick.api.ApiService
 import org.json.JSONObject
 
+/**
+ * Two service methods:
+ *  1. getSummary   — enriched summary (aggregate + per-picklist details + payment breakdown)
+ *  2. createDayEnd — submit day-end record
+ */
 class DayEndRepository(private val apiService: ApiService) {
 
-    suspend fun getDayEndSummary(date: String, deliveryId: Int): Resource<DayEndSummary> {
+    // ── 1. GET enriched summary ───────────────────────────────────────────────
+    suspend fun getSummary(date: String, deliveryId: Int): Resource<DayEndSummary> {
         return try {
             val response = apiService.getDayEndSummary(date, deliveryId)
             if (response.isSuccessful) {
-                response.body()?.let {
-                    Resource.Success(it)
-                } ?: Resource.Error("Empty response body")
+                response.body()?.let { Resource.Success(it) }
+                    ?: Resource.Error("Empty response body")
             } else {
                 Resource.Error(parseErrorBody(response.errorBody()?.string(), response.code()))
             }
@@ -20,19 +25,29 @@ class DayEndRepository(private val apiService: ApiService) {
         }
     }
 
+    // ── 2. GET pamt-check ────────────────────────────────────────────────────
+    suspend fun getPamtReturns(deliveryId: Long): Resource<List<PamtReturnItem>> {
+        return try {
+            val response = apiService.getPamtReturns(deliveryId)
+            if (response.isSuccessful) {
+                Resource.Success(response.body() ?: emptyList())
+            } else {
+                Resource.Error(parseErrorBody(response.errorBody()?.string(), response.code()))
+            }
+        } catch (e: Exception) {
+            Resource.Error(e.localizedMessage ?: "Unknown error")
+        }
+    }
+
+    // ── 3. POST create day-end ────────────────────────────────────────────────
     suspend fun createDayEnd(request: DayEndCreateRequest): Resource<DayEndCreateResponse> {
         return try {
             val response = apiService.createDayEnd(request)
             if (response.isSuccessful) {
-                // Parse message from body if available, else use a safe fallback.
-                // (API may return success:1 as integer — handle gracefully)
-                val rawBody  = response.body()
-                val message  = rawBody?.message?.takeIf { it.isNotBlank() }
+                val message = response.body()?.message?.takeIf { it.isNotBlank() }
                     ?: "Day-end submitted successfully"
                 Resource.Success(DayEndCreateResponse(success = true, message = message))
             } else {
-                // Extract the actual error text from the JSON body, e.g.
-                // {"error":"DayEnd already exists for this delivery & date"}
                 Resource.Error(parseErrorBody(response.errorBody()?.string(), response.code()))
             }
         } catch (e: Exception) {
@@ -45,7 +60,6 @@ class DayEndRepository(private val apiService: ApiService) {
         if (body.isNullOrBlank()) return "Error $httpCode"
         return try {
             val json = JSONObject(body)
-            // Try common keys: "error", "message", "msg"
             json.optString("error").takeIf { it.isNotBlank() }
                 ?: json.optString("message").takeIf { it.isNotBlank() }
                 ?: json.optString("msg").takeIf { it.isNotBlank() }

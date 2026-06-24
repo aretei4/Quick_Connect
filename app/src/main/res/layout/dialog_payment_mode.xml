@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <!-- Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Select Payment Mode"
+        android:textSize="17sp"
+        android:textStyle="bold"
+        android:textColor="#1E293B"
+        android:layout_marginBottom="4dp"/>
+
+    <TextView
+        android:id="@+id/tvModeSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="13sp"
+        android:textColor="#64748B"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Mode options — inflated dynamically -->
+    <LinearLayout
+        android:id="@+id/layoutModeOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginBottom="20dp"/>
+
+    <!-- Confirm button -->
+    <TextView
+        android:id="@+id/btnModeConfirm"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:text="Confirm"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_hero_card"
+        android:layout_marginBottom="10dp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <!-- Back -->
+    <TextView
+        android:id="@+id/btnModeBack"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:text="← Back"
+        android:gravity="center"
+        android:textSize="13sp"
+        android:textColor="#64748B"
+        android:clickable="true"
+        android:focusable="true"/>
+
+</LinearLayout>

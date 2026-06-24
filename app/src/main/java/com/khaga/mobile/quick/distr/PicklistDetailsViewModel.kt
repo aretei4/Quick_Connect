@@ -3,6 +3,8 @@ package com.khaga.mobile.quick.distr
 import android.content.Context
 import com.khaga.mobile.quick.api.PicklistRepository
 import com.khaga.mobile.quick.api.model.ApiResponse
+import com.khaga.mobile.quick.api.model.ReturnRequest
+import com.khaga.mobile.quick.api.model.ReturnSaveResponse
 import com.khaga.mobile.quick.api.model.SendOtpResponse
 
 
@@ -27,6 +29,9 @@ class PicklistDetailsViewModel : ViewModel() {
     private val _deliveryResponse = MutableLiveData<ApiResponse?>()
     val deliveryResponse: LiveData<ApiResponse?> get() = _deliveryResponse
 
+    private val _returnResponse = MutableLiveData<ReturnSaveResponse?>()
+    val returnResponse: LiveData<ReturnSaveResponse?> get() = _returnResponse
+
     fun sendOtp(picklistNo: String, mobile: String) {
         viewModelScope.launch {
             val result = repo.sendOtp(picklistNo, mobile)
@@ -50,12 +55,24 @@ class PicklistDetailsViewModel : ViewModel() {
             locationData.value = Pair(0.00001,.00)
         }
     }
-    fun updateDeliveryStatus(
-        poReq:DeliveryStatusRequest
-    ) {
+    fun updateDeliveryStatus(poReq: DeliveryStatusRequest) {
         viewModelScope.launch {
             val result = repo.updateDeliveryStatus(poReq)
             _deliveryResponse.postValue(result)
+        }
+    }
+
+    fun submitReturn(request: ReturnRequest) {
+        viewModelScope.launch {
+            _returnResponse.postValue(repo.submitReturn(request))
+        }
+    }
+
+    fun updateCustomerMobile(
+        customerNo: String, custDesc: String, mobile: String, lat: Double, lon: Double
+    ) {
+        viewModelScope.launch {
+            repo.updateCustomerMobile(customerNo, custDesc, mobile, lat, lon)
         }
     }
 }

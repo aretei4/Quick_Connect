@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="#fff">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Card header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FAFAFA"
+            android:padding="12dp">
+
+            <!-- Row: number badge + customer name + approved badge -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">
+
+                <!-- Numbered circle badge -->
+                <TextView
+                    android:id="@+id/tvCardNumber"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:gravity="center"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textColor="#534AB7"
+                    android:background="@drawable/bg_badge_primary"
+                    android:layout_marginEnd="8dp"/>
+
+                <TextView
+                    android:id="@+id/tvCustName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#1a1a2e"/>
+
+                <TextView
+                    android:id="@+id/tvApprovedBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✓ Approved"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="#1D9E75"
+                    android:background="@drawable/bg_badge_green"
+                    android:paddingHorizontal="9dp"
+                    android:paddingVertical="2dp"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+            <!-- DIRE + INV badges row -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvDireId"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="#534AB7"
+                    android:background="@drawable/bg_badge_primary"
+                    android:paddingHorizontal="7dp"
+                    android:paddingVertical="2dp"
+                    android:layout_marginEnd="5dp"/>
+
+                <TextView
+                    android:id="@+id/tvInvoiceNo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="10sp"
+                    android:textColor="#666"
+                    android:background="#EFEFEF"
+                    android:paddingHorizontal="7dp"
+                    android:paddingVertical="2dp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Return rows table header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="32dp"
+            android:orientation="horizontal"
+            android:background="#F8F8FC"
+            android:paddingHorizontal="10dp"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="SERIAL NO"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:textColor="#9090A8"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="QTY"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:textColor="#9090A8"
+                android:gravity="end"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.5"
+                android:text="AMT (₹)"
+                android:textSize="9sp"
+                android:textStyle="bold"
+                android:textColor="#9090A8"
+                android:gravity="end"/>
+        </LinearLayout>
+
+        <!-- Dynamic return row container -->
+        <LinearLayout
+            android:id="@+id/layoutReturnRows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"/>
+
+        <!-- Totals row -->
+        <LinearLayout
+            android:id="@+id/layoutTotals"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#FFF5F2"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Total"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:textColor="#993C1D"/>
+
+            <TextView
+                android:id="@+id/tvTotalRetQty"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#534AB7"
+                android:gravity="end"/>
+
+            <TextView
+                android:id="@+id/tvTotalRetAmt"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1.5"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#D85A30"
+                android:gravity="end"/>
+        </LinearLayout>
+
+        <!-- Action buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+            <!-- Outline Edit button -->
+            <Button
+                android:id="@+id/btnEdit"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Edit"
+                android:textSize="12sp"
+                android:textColor="#534AB7"
+                android:background="@drawable/bg_btn_outline_primary"
+                android:textStyle="bold"
+                android:stateListAnimator="@null"/>
+
+            <Button
+                android:id="@+id/btnApprove"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="Approve"
+                android:textSize="12sp"
+                android:textColor="#fff"
+                android:backgroundTint="#534AB7"
+                android:textStyle="bold"
+                android:stateListAnimator="@null"/>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

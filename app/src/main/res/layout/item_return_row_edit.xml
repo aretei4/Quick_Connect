@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#F5F3FF"
+    android:padding="10dp"
+    android:layout_marginBottom="8dp">
+
+    <!-- Header row: checkbox + label + delete -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="8dp">
+
+        <CheckBox
+            android:id="@+id/cbSelected"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:buttonTint="#534AB7"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Return Item"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="#534AB7"
+            android:layout_marginStart="4dp"/>
+
+        <ImageButton
+            android:id="@+id/btnRemoveRow"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@null"
+            android:src="@android:drawable/ic_delete"
+            android:tint="#D85A30"/>
+    </LinearLayout>
+
+    <!-- Serial + Desc -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="7dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="6dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SERIAL" android:textSize="9sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+            <EditText android:id="@+id/etSerial" android:layout_width="match_parent" android:layout_height="36dp" android:background="@drawable/bg_input_field" android:paddingHorizontal="8dp" android:hint="e.g. SRL001" android:textSize="11sp" android:singleLine="true"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="2" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DESCRIPTION" android:textSize="9sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+            <EditText android:id="@+id/etDesc" android:layout_width="match_parent" android:layout_height="36dp" android:background="@drawable/bg_input_field" android:paddingHorizontal="8dp" android:hint="Item description" android:textSize="11sp" android:singleLine="true"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Bill Qty + Bill Amt -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="7dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="6dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BILL QTY" android:textSize="9sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+            <EditText android:id="@+id/etBillQty" android:layout_width="match_parent" android:layout_height="36dp" android:background="@drawable/bg_input_field" android:paddingHorizontal="8dp" android:inputType="numberDecimal" android:textSize="11sp" android:gravity="end|center_vertical"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BILL AMT (₹)" android:textSize="9sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+            <EditText android:id="@+id/etBillAmt" android:layout_width="match_parent" android:layout_height="36dp" android:background="@drawable/bg_input_field" android:paddingHorizontal="8dp" android:inputType="numberDecimal" android:textSize="11sp" android:gravity="end|center_vertical"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Return Qty + Return Amt -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="7dp">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginEnd="6dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RETURN QTY" android:textSize="9sp" android:textColor="#D85A30" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+            <EditText android:id="@+id/etReturnQty" android:layout_width="match_parent" android:layout_height="36dp" android:background="@drawable/bg_input_orange" android:paddingHorizontal="8dp" android:inputType="numberDecimal" android:textSize="11sp" android:gravity="end|center_vertical"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RETURN AMT (₹)" android:textSize="9sp" android:textColor="#D85A30" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+            <EditText android:id="@+id/etReturnAmt" android:layout_width="match_parent" android:layout_height="36dp" android:background="@drawable/bg_input_orange" android:paddingHorizontal="8dp" android:inputType="numberDecimal" android:textSize="11sp" android:gravity="end|center_vertical"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Reason -->
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="REASON" android:textSize="9sp" android:textColor="#888" android:textStyle="bold" android:layout_marginBottom="3dp"/>
+    <EditText android:id="@+id/etReason" android:layout_width="match_parent" android:layout_height="36dp" android:background="@drawable/bg_input_field" android:paddingHorizontal="8dp" android:hint="e.g. Damaged, Expired..." android:textSize="11sp" android:singleLine="true"/>
+</LinearLayout>

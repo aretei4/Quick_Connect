@@ -39,4 +39,12 @@
     <color name="qc_text_primary">#1E293B</color>
     <color name="qc_text_secondary">#64748B</color>
     <color name="qc_divider">#E2E8F0</color>
+
+    <!-- Storekeeper / DAN Settlement palette -->
+    <color name="sk_primary">#534AB7</color>
+    <color name="sk_primary_light">#EEEDFE</color>
+    <color name="sk_success">#1D9E75</color>
+    <color name="sk_warning">#D85A30</color>
+    <color name="sk_warning_bg">#FAECE7</color>
+    <color name="sk_dark">#1a1a2e</color>
 </resources>

@@ -25,7 +25,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Change this URL when pointing at a different backend environment
+            buildConfigField "String", "REGISTRY_URL", '"https://device4autism.in/api/"'
+        }
         release {
+            buildConfigField "String", "REGISTRY_URL", '"https://device4autism.in/api/"'
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -39,10 +44,9 @@ android {
         jvmTarget = '1.8'
     }
     buildFeatures {
-        viewBinding true
-    }
-    buildFeatures {
-     compose = true
+        viewBinding   = true
+        compose       = true
+        buildConfig   = true   // exposes BuildConfig.REGISTRY_URL to Kotlin code
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.7.0"

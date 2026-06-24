@@ -16,8 +16,10 @@
         android:paddingBottom="28dp">
 
         <ImageView
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_logo_circle"
+            android:padding="4dp"
             android:src="@android:drawable/ic_menu_mylocation"
             android:tint="#FFFFFF"
             android:layout_marginBottom="12dp"/>
@@ -99,6 +101,83 @@
                 </RadioGroup>
             </LinearLayout>
 
+            <!-- ===== COMPANY CODE — shared by both login tabs ===== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="COMPANY CODE"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="@color/qc_text_secondary"
+                android:letterSpacing="0.08"
+                android:layout_marginBottom="8dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:background="@drawable/bg_otp_box"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp">
+
+                <EditText
+                    android:id="@+id/etCompanyCode"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:hint="E.G. ACME2024"
+                    android:inputType="textCapCharacters"
+                    android:maxLines="1"
+                    android:background="@android:color/transparent"
+                    android:textSize="15sp"
+                    android:textColor="@color/qc_text_primary"
+                    android:textColorHint="#94A3B8"/>
+
+                <TextView
+                    android:id="@+id/tvCompanyTick"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="✓"
+                    android:textSize="18sp"
+                    android:textColor="#16A34A"
+                    android:textStyle="bold"
+                    android:visibility="gone"/>
+            </LinearLayout>
+
+            <!-- Suggestion dropdown -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardCompanySuggestions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                app:cardElevation="6dp"
+                app:cardCornerRadius="10dp"
+                app:cardBackgroundColor="#FFFFFF"
+                android:layout_marginTop="2dp">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvCompanySuggestions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    android:paddingVertical="4dp"/>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- Selected company confirmation label -->
+            <TextView
+                android:id="@+id/tvSelectedCompany"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="16dp"
+                android:textSize="12sp"
+                android:textColor="#16A34A"
+                android:visibility="gone"/>
+
             <!-- ===== OTP LOGIN SECTION ===== -->
             <LinearLayout
                 android:id="@+id/layoutOtp"
@@ -116,7 +195,6 @@
                     android:letterSpacing="0.08"
                     android:layout_marginBottom="8dp"/>
 
-                <!-- Mobile field with +91 prefix -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="54dp"
@@ -159,13 +237,15 @@
                     android:id="@+id/btnSendOtp"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:layout_marginTop="14dp"
+                    android:layout_marginTop="20dp"
                     android:text="Send OTP"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#FFFFFF"
                     android:background="@drawable/bg_primary_btn"
-                    android:stateListAnimator="@null"/>
+                    android:stateListAnimator="@null"
+                    android:enabled="false"
+                    android:alpha="0.5"/>
 
                 <!-- ===== OTP BOXES (shown after Send OTP) ===== -->
                 <LinearLayout
@@ -338,11 +418,19 @@
                     android:textColor="@color/qc_text_primary"
                     android:textColorHint="#94A3B8"/>
 
+                <ProgressBar
+                    android:id="@+id/progressUserPass"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone"/>
+
                 <Button
                     android:id="@+id/btnLoginUser"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="16dp"
                     android:text="Login"
                     android:textSize="14sp"
                     android:textStyle="bold"

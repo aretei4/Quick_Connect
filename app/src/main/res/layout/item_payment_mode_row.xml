@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Single payment-mode row inside the day-end picklist expanded section -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:layout_marginTop="4dp"
+    android:clipToPadding="false">
+
+    <!-- Colored left stripe accent -->
+    <View
+        android:id="@+id/viewStripe"
+        android:layout_width="4dp"
+        android:layout_height="match_parent"
+        android:background="#4CAF50"/>
+
+    <!-- Tinted background container -->
+    <LinearLayout
+        android:id="@+id/containerRow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#E8F5E9"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp">
+
+        <!-- Mode icon -->
+        <TextView
+            android:id="@+id/tvModeIcon"
+            android:layout_width="22dp"
+            android:layout_height="wrap_content"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:text="💵"/>
+
+        <!-- Mode label -->
+        <TextView
+            android:id="@+id/tvModeLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#1B5E20"
+            android:layout_marginStart="6dp"
+            android:text="Cash"/>
+
+        <!-- Amount -->
+        <TextView
+            android:id="@+id/tvModeAmount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="#1B5E20"
+            android:text="₹0"/>
+
+    </LinearLayout>
+
+</LinearLayout>

@@ -48,7 +48,7 @@ class DeliverySummaryFragment : Fragment() {
             return
         }
         showNoInternet(false)
-        viewModel.fetchDeliverySummary(DELIVEREY_ID.toInt())
+        viewModel.fetchDeliverySummary(DELIVEREY_ID.toLongOrNull() ?: 0L)
     }
 
     private fun showNoInternet(show: Boolean) {
@@ -64,22 +64,35 @@ class DeliverySummaryFragment : Fragment() {
         }
 
         viewModel.deliveryData.observe(viewLifecycleOwner) { data ->
-            // Overall
+            // Today — counts
+            binding.tvTodayTotal.text     = data.todayTotal.toString()
+            binding.tvTodayDelivered.text = data.todayDelivered.toString()
+            binding.tvTodayPending.text   = data.todayPending.toString()
+            binding.tvTodayCancelled.text = data.todayCancelled.toString()
+
+            // Today — amounts
+            binding.tvTodayNetValue.text  = fmtAmount(data.todayNetValue)
+            binding.tvTodayCollected.text = fmtAmount(data.todayCollected)
+
+            // Overall — counts
             binding.tvTotal.text     = data.totalDeliveries.toString()
             binding.tvDelivered.text = data.delivered.toString()
             binding.tvPending.text   = data.pending.toString()
             binding.tvCancelled.text = data.cancelled.toString()
 
-            // Today
-            binding.tvTodayTotal.text     = data.todayTotal.toString()
-            binding.tvTodayDelivered.text = data.todayDelivered.toString()
-            binding.tvTodayPending.text   = data.todayPending.toString()
-            binding.tvTodayCancelled.text = data.todayCancelled.toString()
+            // Overall — amounts
+            binding.tvTotalNetValue.text  = fmtAmount(data.totalNetValue)
+            binding.tvTotalCollected.text = fmtAmount(data.totalCollected)
         }
 
         viewModel.error.observe(viewLifecycleOwner) {
             Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
         }
+    }
+
+    private fun fmtAmount(v: Double): String {
+        val fmt = java.text.NumberFormat.getCurrencyInstance(java.util.Locale("en", "IN"))
+        return fmt.format(v)
     }
 
     override fun onDestroyView() {

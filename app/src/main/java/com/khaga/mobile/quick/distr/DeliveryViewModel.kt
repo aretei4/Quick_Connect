@@ -19,7 +19,7 @@ class DeliveryViewModel : ViewModel() {
     private val _error = MutableLiveData<String>()
     val error: LiveData<String> = _error
 
-    fun fetchDeliverySummary(boyId: Int) {
+    fun fetchDeliverySummary(boyId: Long) {
         _loading.value = true
 
         viewModelScope.launch {

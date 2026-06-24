@@ -44,19 +44,15 @@ class PicklistAdapter(
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if (holder is ItemViewHolder) {
-            val item = items[position - 1]   // position 0 = header
-            with(holder.binding) {
-                txtPicklistNo.text = item.picklistNo
-                txtCustDesc.text   = item.custDesc
-                txtNetValue.text   = "₹${item.netValue}"
-
-                // Whole row → open delivery details
-                root.setOnClickListener { onItemClick(item) }
-
-                // Direction button → open Direction/Maps fragment
-                btnDirection.setOnClickListener { onDirectionClick(item) }
-            }
+        if (holder !is ItemViewHolder) return
+        val item = items[position - 1]   // position 0 = header
+        with(holder.binding) {
+            txtCustDesc.text    = item.custDesc ?: ""
+            txtNetValue.text    = "₹${item.netValue}"
+            chipDireId.text     = if (item.direId > 0) "DIR-${item.direId}" else ""
+            chipInvoiceNo.text  = if (!item.invoiceNo.isNullOrBlank()) "INV-${item.invoiceNo}" else ""
+            root.setOnClickListener { onItemClick(item) }
+            btnDirection.setOnClickListener { onDirectionClick(item) }
         }
     }
 

@@ -1,13 +1,14 @@
 package com.khaga.mobile.quick.api.model
 
+import com.google.gson.annotations.SerializedName
+
 data class DeliveryStatusRequest(
-    val delivery_id: String,
-    val picklistNo: String,
-    val paymentAmount: Double,
-    val paymentMode: String,
-    val otp: Boolean,
-    val delivered: Boolean,
-    val reason: String?,
-    val lat: Double,
-    val lon: Double
+    @SerializedName("delivery_id")  val delivery_id:  String,
+    @SerializedName("direId")       val direId:       Long,
+    @SerializedName("paymentModes") val paymentModes: List<PaymentModeEntry>,
+    @SerializedName("otp")          val otp:          Boolean,
+    @SerializedName("delivered")    val delivered:    Boolean,
+    @SerializedName("reason")       val reason:       String?,
+    @SerializedName("lat")          val lat:          Double,
+    @SerializedName("lon")          val lon:          Double
 )
