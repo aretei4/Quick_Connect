@@ -103,6 +103,12 @@ class DayEndFragment : Fragment() {
         // Step 2 → Step 1
         binding.tvBackToPicklist.setOnClickListener { showStep(1) }
 
+        // Refresh when PamtDetailSheet saves return details
+        childFragmentManager.setFragmentResultListener("pamt_saved", viewLifecycleOwner) { _, _ ->
+            viewModel.loadSummary(selectedDate)
+            viewModel.loadPamtReturns()
+        }
+
         // Submit
         binding.btnEndShift.setOnClickListener {
             val summary = currentSummary
@@ -254,21 +260,52 @@ class DayEndFragment : Fragment() {
     }
 
     // -------------------------------------------------------------------------
-    // Populate Step 2 — overall stats + payment breakdown
+    // Populate Step 2 — delivery summary + settlement + payment break-up
     // -------------------------------------------------------------------------
     private fun populateStep2(data: DayEndSummary) {
         with(binding) {
+            // Delivery summary tiles
             tvTotalOrders.text = data.total.toString()
             tvDelivered.text   = data.delivered.toString()
             tvFailed.text      = data.failed.toString()
-            tvTotalPay.text    = formatCurrency(data.totalAmount)
 
-            val pm = data.amountByPaymentMode
+            // Settlement calculations
+            // Note: data.totalAmount is the sum of ALL payment modes including credit
+            val pm              = data.amountByPaymentMode
+            val creditAmt       = pm["Credit"] ?: 0.0
+            val picklists       = data.picklists ?: emptyList()
+
+            // A: total billed value of all items (delivered + failed)
+            val assignedAmt     = picklists.sumOf { it.netValue ?: 0.0 }
+
+            // components of B
+            val nonDeliveredAmt = picklists
+                .filter { it.delivered == false }
+                .sumOf { it.netValue ?: 0.0 }
+            val netDelivered    = assignedAmt - nonDeliveredAmt
+            // totalAmount includes credit, so compare directly against netDelivered
+            val returnAmt       = maxOf(0.0, netDelivered - data.totalAmount)
+
+            // B: Return + Non-delivered (combined deduction)
+            val totalDeduction  = returnAmt + nonDeliveredAmt
+
+            // C: A − B  (= totalAmount when there is no rounding gap)
+            val netAfterDeduction = assignedAmt - totalDeduction
+
+            // E: cash actually collected = totalAmount − credit (credit is not cash)
+            val cashCollected   = data.totalAmount - creditAmt
+
+            tvAssignedAmt.text    = formatCurrency(assignedAmt)
+            tvReturnAmt.text      = "−${formatCurrency(totalDeduction)}"
+            tvNetDelivered.text   = formatCurrency(netAfterDeduction)
+            tvCreditAmt.text      = formatCurrency(creditAmt)
+            tvTotalCollected.text = formatCurrency(cashCollected)
+
+            // Payment break-up
             tvCash.text   = formatCurrency(pm["Cash"]          ?: 0.0)
+            tvCheque.text = formatCurrency(pm["Cheque"]        ?: pm["Card"] ?: 0.0)
             tvUpi.text    = formatCurrency(pm["UPI"]           ?: 0.0)
-            tvCheque.text = formatCurrency(pm["Card"]          ?: pm["Cheque"] ?: 0.0)
             tvCard.text   = formatCurrency(pm["Bank Transfer"] ?: 0.0)
-            tvCredit.text = formatCurrency(pm["Credit"]        ?: 0.0)
         }
     }
 

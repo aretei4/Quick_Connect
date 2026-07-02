@@ -19,9 +19,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.khaga.mobile.quick.R
 import com.khaga.mobile.quick.api.PicklistItem
 import com.khaga.mobile.quick.databinding.FragmentListBinding
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 class ListFragment : Fragment() {
 
@@ -31,12 +28,14 @@ class ListFragment : Fragment() {
     private lateinit var viewModel: PicklistViewModel
     private lateinit var adapter: PicklistAdapter
     private var fullList: List<PicklistItem> = emptyList()
+    private var activeFilter: String = "all"
+    private var hasExplicitFilter: Boolean = false
 
-    /** True only when the user explicitly tapped "Yes, Start" this session */
-    private var dayStartTriggeredByUser = false
-
-    /** Tracks whether the day has been successfully started */
-    private var isDayStarted = false
+    companion object {
+        fun newInstance(filter: String = "all") = ListFragment().apply {
+            arguments = Bundle().apply { putString("filter", filter) }
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -47,11 +46,25 @@ class ListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        hasExplicitFilter = arguments?.containsKey("filter") == true
+        activeFilter      = arguments?.getString("filter") ?: "all"
+
+        // Hide start-day card — not needed in this flow
+        binding.cardDayStart.visibility = View.GONE
+
         viewModel = ViewModelProvider(this)[PicklistViewModel::class.java]
         setupAdapter()
-        setupDayStartCard()
         setupSearch()
+        setupFilterChip()
         observeViewModel()
+
+        if (hasExplicitFilter) viewModel.loadFilteredPicklists(activeFilter)
+        else viewModel.loadPicklists()
+
+        parentFragmentManager.setFragmentResultListener("delivery_completed", viewLifecycleOwner) { _, _ ->
+            if (hasExplicitFilter) viewModel.loadFilteredPicklists(activeFilter)
+            else viewModel.loadPicklists()
+        }
     }
 
     // ── Adapter ──────────────────────────────────────────────────────────────
@@ -59,45 +72,11 @@ class ListFragment : Fragment() {
         adapter = PicklistAdapter(
             items            = emptyList(),
             onItemClick      = { item -> openDeliveryDetails(item) },
-            onDirectionClick = { item -> openDirectionForCustomer(item) }
+            onDirectionClick = { item -> openDirectionForCustomer(item) },
+            onAcceptClick    = { item -> viewModel.acceptAssignment(item.direId) }
         )
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter        = adapter
-    }
-
-    // ── Day Start Card ────────────────────────────────────────────────────────
-    private fun setupDayStartCard() {
-        val fmt = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-        binding.tvDayStartDate.text = fmt.format(Date())
-
-        binding.btnStartDay.setOnClickListener {
-            showConfirmDialog(
-                icon         = "🌅",
-                iconBgColor  = "#1565C0",
-                title        = "Start Your Day?",
-                message      = "This will log your shift start time.\nMake sure you are ready before proceeding.",
-                confirmText  = "Yes, Start",
-                confirmBgRes = R.drawable.bg_primary_btn,
-                onConfirm    = {
-                    dayStartTriggeredByUser = true
-                    viewModel.startDay()
-                }
-            )
-        }
-    }
-
-    private fun showDayStarted(time: String, showToast: Boolean = false) {
-        binding.cardDayStart.visibility = View.GONE
-        if (showToast) {
-            Toast.makeText(requireContext(), "✅ Day started at $time", Toast.LENGTH_LONG).show()
-        }
-    }
-
-    private fun showDayNotStarted() {
-        binding.cardDayStart.visibility     = View.VISIBLE
-        binding.layoutNotStarted.visibility = View.VISIBLE
-        binding.layoutDayStarted.visibility = View.GONE
-        binding.progressDayStart.visibility = View.GONE
     }
 
     // ── Search ────────────────────────────────────────────────────────────────
@@ -108,9 +87,10 @@ class ListFragment : Fragment() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 val q = s.toString().trim()
                 adapter.updateList(
-                    fullList.filter { item ->
-                        (item.custDesc?.contains(q, ignoreCase = true) == true)
-                            || (item.invoiceNo?.contains(q, ignoreCase = true) == true)
+                    if (q.isEmpty()) fullList
+                    else fullList.filter { item ->
+                        item.custDesc.contains(q, ignoreCase = true)
+                            || item.invoiceNo.contains(q, ignoreCase = true)
                             || (item.direId > 0 && item.direId.toString().contains(q))
                     }
                 )
@@ -118,68 +98,55 @@ class ListFragment : Fragment() {
         })
     }
 
+    // ── Filter chip ───────────────────────────────────────────────────────────
+    private fun setupFilterChip() {
+        if (activeFilter == "all") {
+            binding.layoutFilterChip.visibility = View.GONE
+            return
+        }
+        binding.layoutFilterChip.visibility = View.VISIBLE
+        binding.tvFilterLabel.text = when (activeFilter) {
+            "delivered"  -> "Showing: Delivered items"
+            "pending"    -> "Showing: Pending items"
+            "cancelled"  -> "Showing: Non-delivered items"
+            "new"        -> "Showing: New assignments"
+            else         -> ""
+        }
+        binding.btnClearFilter.setOnClickListener {
+            activeFilter = "all"
+            binding.layoutFilterChip.visibility = View.GONE
+            adapter.updateList(fullList)
+        }
+    }
+
     // ── Observers ─────────────────────────────────────────────────────────────
     private fun observeViewModel() {
-        // Picklist list
         viewModel.picklists.observe(viewLifecycleOwner) { list ->
             fullList = list
             adapter.updateList(list)
-            // Update total net value on Day Start card
-            val total = list.sumOf { it.netValue }
+            val total    = list.sumOf { it.netValue }
             val fmtTotal = if (total == total.toLong().toDouble()) "₹${total.toLong()}" else "₹$total"
             binding.tvTotalNetValue.text        = fmtTotal
             binding.tvTotalNetValueStarted.text = fmtTotal
         }
+
         viewModel.loading.observe(viewLifecycleOwner) { isLoading ->
             binding.progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
         }
 
-        // Day start state
-        viewModel.dayStartState.observe(viewLifecycleOwner) { state ->
-            when (state) {
-                is DayStartUiState.Loading -> {
-                    binding.progressDayStart.visibility = View.VISIBLE
-                    binding.btnStartDay.isClickable     = false
-                }
-                is DayStartUiState.Started -> {
-                    isDayStarted = true
-                    // showToast only when the user explicitly tapped "Yes, Start" this session
-                    val triggered = dayStartTriggeredByUser
-                    dayStartTriggeredByUser = false
-                    showDayStarted(state.time, showToast = triggered)
-                }
-                is DayStartUiState.NotStarted -> {
-                    isDayStarted = false
-                    showDayNotStarted()
-                }
-                is DayStartUiState.Error -> {
-                    isDayStarted = false
-                    dayStartTriggeredByUser = false
-                    showDayNotStarted()
-                    Toast.makeText(requireContext(), state.msg, Toast.LENGTH_LONG).show()
-                }
+        viewModel.acceptSuccess.observe(viewLifecycleOwner) { success ->
+            if (success) {
+                Toast.makeText(requireContext(), "Assignment accepted ✅", Toast.LENGTH_SHORT).show()
+                if (hasExplicitFilter) viewModel.loadFilteredPicklists(activeFilter)
+                else viewModel.loadPicklists()
+            } else {
+                Toast.makeText(requireContext(), "Accept failed", Toast.LENGTH_SHORT).show()
             }
         }
-
     }
 
     // ── Navigation ────────────────────────────────────────────────────────────
     private fun openDeliveryDetails(item: PicklistItem) {
-        if (!isDayStarted) {
-            showConfirmDialog(
-                icon         = "⚠️",
-                iconBgColor  = "#B45309",
-                title        = "Day Not Started",
-                message      = "Please start your day before\nproceeding with deliveries.",
-                confirmText  = "Start Day Now",
-                confirmBgRes = R.drawable.bg_primary_btn,
-                onConfirm    = {
-                    dayStartTriggeredByUser = true
-                    viewModel.startDay()
-                }
-            )
-            return
-        }
         val fragment = DeliveryDetailsFragment().apply {
             arguments = Bundle().apply {
                 putLong  ("direId",      item.direId)
@@ -232,7 +199,6 @@ class ListFragment : Fragment() {
         )
         dialog.setCanceledOnTouchOutside(true)
 
-        // Icon circle background colour
         view.findViewById<View>(R.id.layoutDialogIcon)
             .setBackgroundColor(Color.parseColor(iconBgColor))
         view.findViewById<TextView>(R.id.tvDialogIcon).text  = icon
@@ -252,9 +218,9 @@ class ListFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        // Refresh the picklist every time the screen becomes visible —
-        // covers returning from DeliveryDetailsFragment after a confirmation.
-        if (::viewModel.isInitialized) viewModel.loadPicklists()
+        if (!::viewModel.isInitialized) return
+        if (hasExplicitFilter) viewModel.loadFilteredPicklists(activeFilter)
+        else viewModel.loadPicklists()
     }
 
     override fun onDestroyView() {

@@ -30,10 +30,10 @@ class PicklistActivity : AppCompatActivity() {
         supportActionBar?.title = "Welcome, $loginName"
         DELIVEREY_ID = "$loginId"
 
-        // Default fragment
+        // Default fragment — show new (status-9) assignments first
         setupBottomMenu()
         supportFragmentManager.beginTransaction()
-            .replace(R.id.fragmentContainer, DeliverySummaryFragment())
+            .replace(R.id.fragmentContainer, ListFragment())
             .commit()
     }
 
@@ -69,6 +69,17 @@ class PicklistActivity : AppCompatActivity() {
             .commit()
     }
 
+    fun navigateToDashboard() {
+        binding.bottomNavigation.selectedItemId = R.id.nav_home
+    }
+
+    fun navigateToList(filter: String) {
+        binding.bottomNavigation.selectedItemId = R.id.nav_home
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, ListFragment.newInstance(filter))
+            .commit()
+    }
+
     private fun setupBottomMenu() {
         binding.bottomNavigation.setOnItemSelectedListener {
             when (it.itemId) {
@@ -76,12 +87,6 @@ class PicklistActivity : AppCompatActivity() {
                     loadFragment(DeliverySummaryFragment())
                     true
                 }
-
-                R.id.nav_dashboard -> {
-                    loadFragment(ListFragment())
-                    true
-                }
-
                 R.id.nav_profile -> {
                     loadFragment(DirectionFragment())
                     true
@@ -90,7 +95,6 @@ class PicklistActivity : AppCompatActivity() {
                     loadFragment(DayEndFragment())
                     true
                 }
-
                 else -> false
             }
         }

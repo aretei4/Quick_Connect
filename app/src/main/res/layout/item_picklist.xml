@@ -98,7 +98,7 @@
         android:gravity="end"
         android:layout_marginEnd="10dp"/>
 
-    <!-- Direction button -->
+    <!-- Direction button (shown for pending/delivered/non-delivered rows) -->
     <LinearLayout
         android:id="@+id/btnDirection"
         android:layout_width="38dp"
@@ -115,5 +115,18 @@
             android:tint="#FFFFFF"/>
 
     </LinearLayout>
+
+    <!-- Accept button (shown only for status 9 "New Assignment" rows) -->
+    <Button
+        android:id="@+id/btnAccept"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:text="Accept"
+        android:textSize="12sp"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_primary_btn"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:visibility="gone"/>
 
 </LinearLayout>

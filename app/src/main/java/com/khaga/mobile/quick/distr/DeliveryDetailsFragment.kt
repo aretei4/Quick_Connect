@@ -617,6 +617,7 @@ class DeliveryDetailsFragment : Fragment() {
             if (response == null) return@observe
             if (response.success == true) {
                 toast("Saved ✅")
+                parentFragmentManager.setFragmentResult("delivery_completed", Bundle())
                 parentFragmentManager.popBackStack()
             } else {
                 toast("Failed: ${response.message}")

@@ -128,6 +128,7 @@ class PamtDetailSheet : BottomSheetDialogFragment() {
                 )
                 if (response.isSuccessful) {
                     Toast.makeText(requireContext(), "Return details saved ✅", Toast.LENGTH_SHORT).show()
+                    parentFragmentManager.setFragmentResult("pamt_saved", Bundle())
                     dismiss()
                 } else {
                     Toast.makeText(requireContext(), "Save failed (${response.code()})", Toast.LENGTH_LONG).show()

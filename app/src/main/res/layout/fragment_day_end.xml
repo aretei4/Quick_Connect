@@ -251,212 +251,456 @@
                     android:textStyle="bold"
                     android:layout_marginBottom="16dp"/>
 
-                <!-- Total amount hero card -->
+                <!-- ── SECTION: DELIVERY SUMMARY ──────────────────────────── -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DELIVERY SUMMARY"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"
+                    android:textColor="@color/qc_text_secondary"
+                    android:layout_marginBottom="6dp"/>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:background="@drawable/bg_hero_card"
-                    android:padding="20dp"
-                    android:gravity="center"
-                    android:layout_marginBottom="12dp">
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_stat_box"
+                    android:layout_marginBottom="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <!-- Total -->
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Total Collected"
-                        android:textSize="13sp"
-                        android:textColor="#90CAF9"
-                        android:layout_marginBottom="6dp"/>
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingTop="18dp"
+                        android:paddingBottom="18dp">
+                        <TextView
+                            android:id="@+id/tvTotalOrders"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="28sp"
+                            android:textStyle="bold"
+                            android:textColor="#2563EB"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Total"
+                            android:textSize="11sp"
+                            android:textColor="@color/qc_text_secondary"
+                            android:layout_marginTop="3dp"/>
+                    </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvTotalPay"
-                        android:layout_width="wrap_content"
+                    <!-- Vertical divider -->
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="#E2E8F0"/>
+
+                    <!-- Delivered -->
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="₹0"
-                        android:textSize="32sp"
-                        android:textStyle="bold"
-                        android:textColor="#FFFFFF"/>
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingTop="18dp"
+                        android:paddingBottom="18dp">
+                        <TextView
+                            android:id="@+id/tvDelivered"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="28sp"
+                            android:textStyle="bold"
+                            android:textColor="#16A34A"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Delivered"
+                            android:textSize="11sp"
+                            android:textColor="@color/qc_text_secondary"
+                            android:layout_marginTop="3dp"/>
+                    </LinearLayout>
+
+                    <!-- Vertical divider -->
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="match_parent"
+                        android:background="#E2E8F0"/>
+
+                    <!-- Failed -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center"
+                        android:paddingTop="18dp"
+                        android:paddingBottom="18dp">
+                        <TextView
+                            android:id="@+id/tvFailed"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="28sp"
+                            android:textStyle="bold"
+                            android:textColor="#DC2626"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Failed"
+                            android:textSize="11sp"
+                            android:textColor="@color/qc_text_secondary"
+                            android:layout_marginTop="3dp"/>
+                    </LinearLayout>
                 </LinearLayout>
 
-                <!-- Delivery stats card -->
+                <!-- ── SECTION: SETTLEMENT ────────────────────────────────── -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SETTLEMENT"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"
+                    android:textColor="@color/qc_text_secondary"
+                    android:layout_marginBottom="6dp"/>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:background="@drawable/bg_stat_box"
-                    android:padding="18dp"
-                    android:layout_marginBottom="12dp">
+                    android:layout_marginBottom="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Delivery Summary"
-                        android:textSize="15sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/qc_text_primary"
-                        android:layout_marginBottom="14dp"/>
-
+                    <!-- Row A: Delivery assigned amount -->
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
+                        android:layout_height="50dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="A)  Delivery assigned amount"
+                            android:textSize="13sp"
+                            android:textColor="@color/qc_text_primary"/>
+                        <TextView
+                            android:id="@+id/tvAssignedAmt"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/qc_text_primary"/>
+                    </LinearLayout>
 
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                    <!-- Row B: (−) Return + Non-delivered -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="B)  (−) Return + Non-delivered"
+                            android:textSize="13sp"
+                            android:textColor="@color/qc_text_primary"/>
+                        <TextView
+                            android:id="@+id/tvReturnAmt"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="−₹0.00"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="#DC2626"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                    <!-- Row C: Net delivered (highlighted green) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="#F0FDF4"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:gravity="center"
-                            android:background="#EFF6FF"
-                            android:paddingTop="16dp"
-                            android:paddingBottom="16dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:layout_marginEnd="6dp">
-                            <TextView
-                                android:id="@+id/tvTotalOrders"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="0"
-                                android:textSize="30sp"
-                                android:textStyle="bold"
-                                android:textColor="#1565C0"/>
+                            android:orientation="vertical">
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Total"
-                                android:textSize="12sp"
-                                android:textColor="@color/qc_text_secondary"
-                                android:singleLine="true"
-                                android:layout_marginTop="4dp"/>
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:gravity="center"
-                            android:background="#F0FDF4"
-                            android:paddingTop="16dp"
-                            android:paddingBottom="16dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:layout_marginStart="3dp"
-                            android:layout_marginEnd="3dp">
-                            <TextView
-                                android:id="@+id/tvDelivered"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="0"
-                                android:textSize="30sp"
+                                android:text="C)  Net delivered"
+                                android:textSize="13sp"
                                 android:textStyle="bold"
                                 android:textColor="#15803D"/>
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Delivered"
-                                android:textSize="12sp"
-                                android:textColor="@color/qc_text_secondary"
-                                android:singleLine="true"
-                                android:layout_marginTop="4dp"/>
+                                android:text="A − B  (delivered value)"
+                                android:textSize="10sp"
+                                android:textColor="#16A34A"/>
                         </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvNetDelivered"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#15803D"/>
+                    </LinearLayout>
 
-                        <LinearLayout
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                    <!-- Row D: Credit amount -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+                        <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:gravity="center"
-                            android:background="#FEF2F2"
-                            android:paddingTop="16dp"
-                            android:paddingBottom="16dp"
-                            android:paddingStart="10dp"
-                            android:paddingEnd="10dp"
-                            android:layout_marginStart="6dp">
-                            <TextView
-                                android:id="@+id/tvFailed"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="0"
-                                android:textSize="30sp"
-                                android:textStyle="bold"
-                                android:textColor="#B91C1C"/>
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Failed"
-                                android:textSize="12sp"
-                                android:textColor="@color/qc_text_secondary"
-                                android:singleLine="true"
-                                android:layout_marginTop="4dp"/>
-                        </LinearLayout>
+                            android:text="D)  Credit amount"
+                            android:textSize="13sp"
+                            android:textColor="@color/qc_text_primary"/>
+                        <TextView
+                            android:id="@+id/tvCreditAmt"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/qc_text_primary"/>
+                    </LinearLayout>
 
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0"/>
+
+                    <!-- Row E: Total collected (highlighted blue) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="#EFF6FF"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="E)  Total collected"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#1D4ED8"/>
+                        <TextView
+                            android:id="@+id/tvTotalCollected"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            android:textColor="#1D4ED8"/>
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Payment Breakdown -->
+                <!-- ── SECTION: PAYMENT BREAK-UP ─────────────────────────── -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PAYMENT BREAK-UP"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08"
+                    android:textColor="@color/qc_text_secondary"
+                    android:layout_marginBottom="6dp"/>
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:background="@drawable/bg_stat_box"
-                    android:padding="16dp"
-                    android:layout_marginBottom="24dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Payment Breakdown"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/qc_text_primary"
-                        android:layout_marginBottom="12dp"/>
+                    android:layout_marginBottom="16dp">
 
                     <!-- Cash -->
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="6dp" android:background="#DCFCE7" android:paddingEnd="14dp">
-                        <View android:layout_width="5dp" android:layout_height="match_parent" android:background="#16A34A"/>
-                        <TextView android:layout_width="32dp" android:layout_height="wrap_content" android:text="💵" android:textSize="17sp" android:gravity="center" android:layout_marginStart="10dp"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Cash" android:textSize="13sp" android:textStyle="bold" android:textColor="#166534" android:layout_marginStart="8dp"/>
-                        <TextView android:id="@+id/tvCash" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#15803D"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+                        <LinearLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:gravity="center"
+                            android:background="@drawable/bg_mode_cash"
+                            android:layout_marginEnd="14dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="💵"
+                                android:textSize="16sp"/>
+                        </LinearLayout>
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Cash"
+                            android:textSize="13sp"
+                            android:textColor="@color/qc_text_primary"/>
+                        <TextView
+                            android:id="@+id/tvCash"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#15803D"/>
                     </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0" android:layout_marginStart="16dp"/>
+
+                    <!-- Cheque -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+                        <LinearLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:gravity="center"
+                            android:background="@drawable/bg_mode_card"
+                            android:layout_marginEnd="14dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🧾"
+                                android:textSize="16sp"/>
+                        </LinearLayout>
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Cheque"
+                            android:textSize="13sp"
+                            android:textColor="@color/qc_text_primary"/>
+                        <TextView
+                            android:id="@+id/tvCheque"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#7C3AED"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0" android:layout_marginStart="16dp"/>
 
                     <!-- UPI -->
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="6dp" android:background="#DBEAFE" android:paddingEnd="14dp">
-                        <View android:layout_width="5dp" android:layout_height="match_parent" android:background="#2563EB"/>
-                        <TextView android:layout_width="32dp" android:layout_height="wrap_content" android:text="📱" android:textSize="17sp" android:gravity="center" android:layout_marginStart="10dp"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="UPI" android:textSize="13sp" android:textStyle="bold" android:textColor="#1E3A8A" android:layout_marginStart="8dp"/>
-                        <TextView android:id="@+id/tvUpi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#1D4ED8"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+                        <LinearLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:gravity="center"
+                            android:background="@drawable/bg_mode_upi"
+                            android:layout_marginEnd="14dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="📱"
+                                android:textSize="16sp"/>
+                        </LinearLayout>
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="UPI"
+                            android:textSize="13sp"
+                            android:textColor="@color/qc_text_primary"/>
+                        <TextView
+                            android:id="@+id/tvUpi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#1D4ED8"/>
                     </LinearLayout>
 
-                    <!-- Card -->
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="6dp" android:background="#F3E8FF" android:paddingEnd="14dp">
-                        <View android:layout_width="5dp" android:layout_height="match_parent" android:background="#9333EA"/>
-                        <TextView android:layout_width="32dp" android:layout_height="wrap_content" android:text="💳" android:textSize="17sp" android:gravity="center" android:layout_marginStart="10dp"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Card / Cheque" android:textSize="13sp" android:textStyle="bold" android:textColor="#4C1D95" android:layout_marginStart="8dp"/>
-                        <TextView android:id="@+id/tvCheque" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#7C3AED"/>
-                    </LinearLayout>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E2E8F0" android:layout_marginStart="16dp"/>
 
                     <!-- Bank Transfer -->
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="6dp" android:background="#CCFBF1" android:paddingEnd="14dp">
-                        <View android:layout_width="5dp" android:layout_height="match_parent" android:background="#0D9488"/>
-                        <TextView android:layout_width="32dp" android:layout_height="wrap_content" android:text="🏦" android:textSize="17sp" android:gravity="center" android:layout_marginStart="10dp"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Bank Transfer" android:textSize="13sp" android:textStyle="bold" android:textColor="#134E4A" android:layout_marginStart="8dp"/>
-                        <TextView android:id="@+id/tvCard" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F766E"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="16dp">
+                        <LinearLayout
+                            android:layout_width="38dp"
+                            android:layout_height="38dp"
+                            android:gravity="center"
+                            android:background="@drawable/bg_mode_bank"
+                            android:layout_marginEnd="14dp">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="🏦"
+                                android:textSize="16sp"/>
+                        </LinearLayout>
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Bank transfer"
+                            android:textSize="13sp"
+                            android:textColor="@color/qc_text_primary"/>
+                        <TextView
+                            android:id="@+id/tvCard"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="₹0.00"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="#0F766E"/>
                     </LinearLayout>
-
-                    <!-- Credit -->
-                    <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="#FEF3C7" android:paddingEnd="14dp">
-                        <View android:layout_width="5dp" android:layout_height="match_parent" android:background="#D97706"/>
-                        <TextView android:layout_width="32dp" android:layout_height="wrap_content" android:text="📋" android:textSize="17sp" android:gravity="center" android:layout_marginStart="10dp"/>
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Credit" android:textSize="13sp" android:textStyle="bold" android:textColor="#78350F" android:layout_marginStart="8dp"/>
-                        <TextView android:id="@+id/tvCredit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:textStyle="bold" android:textColor="#B45309"/>
-                    </LinearLayout>
-
                 </LinearLayout>
 
-                <!-- Day not started warning (shown when day start hasn't been done) -->
+                <!-- Day not started warning -->
                 <LinearLayout
                     android:id="@+id/tvDayNotStartedWarning"
                     android:layout_width="match_parent"
@@ -493,12 +737,13 @@
                     android:id="@+id/btnEndShift"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
-                    android:text="Submit Day End"
+                    android:text="Submit day end"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     android:textColor="#FFFFFF"
                     android:background="@drawable/bg_primary_btn"
-                    android:stateListAnimator="@null"/>
+                    android:stateListAnimator="@null"
+                    android:layout_marginBottom="8dp"/>
 
             </LinearLayout>
 

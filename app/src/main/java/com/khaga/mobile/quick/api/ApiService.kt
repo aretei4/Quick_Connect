@@ -47,8 +47,13 @@ interface ApiService {
 
     @GET("delivery/deliveryList")
     suspend fun getDeliveryList(
-        @Query("delivery_id") deliveryId: String
+        @Query("delivery_id") deliveryId: String,
+        @Query("status")      status: String? = null
     ): Response<List<PicklistItem>>
+
+    /** Accept a newly-assigned delivery (status 9 → 0). */
+    @POST("delivery/accept")
+    suspend fun acceptAssignment(@Body body: Map<String, Long>): Response<ApiResponse>
 
     @POST("delivery/send-otp")
     suspend fun sendOtp(@Body request: SendOtpRequest): Response<SendOtpResponse>

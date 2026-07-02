@@ -17,5 +17,6 @@ data class PicklistItem(
     @SerializedName("netValue")     val netValue:     Double = 0.0,
     @SerializedName("updateDate")   val updateDate:   Long   = 0L,
     @SerializedName("buId")         val buId:         Int    = 0,
-    @SerializedName("custMobile")   val custMobile:   String = ""
+    @SerializedName("custMobile")   val custMobile:   String = "",
+    @SerializedName("assignStatus") val assignStatus: Int    = 0   // 0=PENDING, 1=FAILED, 2=DELIVERED
 )
