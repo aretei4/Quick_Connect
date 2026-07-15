@@ -55,6 +55,10 @@ interface ApiService {
     @POST("delivery/accept")
     suspend fun acceptAssignment(@Body body: Map<String, Long>): Response<ApiResponse>
 
+    /** Reject a newly-assigned delivery (status 9 → removed/rejected). */
+    @POST("delivery/reject-assignments")
+    suspend fun rejectAssignment(@Body body: Map<String, Long>): Response<ApiResponse>
+
     @POST("delivery/send-otp")
     suspend fun sendOtp(@Body request: SendOtpRequest): Response<SendOtpResponse>
 

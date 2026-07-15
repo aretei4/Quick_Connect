@@ -19,6 +19,9 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.khaga.mobile.quick.R
 import com.khaga.mobile.quick.api.PicklistItem
 import com.khaga.mobile.quick.databinding.FragmentListBinding
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class ListFragment : Fragment() {
 
@@ -30,6 +33,9 @@ class ListFragment : Fragment() {
     private var fullList: List<PicklistItem> = emptyList()
     private var activeFilter: String = "all"
     private var hasExplicitFilter: Boolean = false
+    private var afterAcceptReload: Boolean = false
+    private var dayStartTriggeredByUser = false
+    private var isDayStarted = false
 
     companion object {
         fun newInstance(filter: String = "all") = ListFragment().apply {
@@ -48,12 +54,10 @@ class ListFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         hasExplicitFilter = arguments?.containsKey("filter") == true
         activeFilter      = arguments?.getString("filter") ?: "all"
-
-        // Hide start-day card — not needed in this flow
-        binding.cardDayStart.visibility = View.GONE
-
         viewModel = ViewModelProvider(this)[PicklistViewModel::class.java]
+
         setupAdapter()
+        setupDayStartCard()
         setupSearch()
         setupFilterChip()
         observeViewModel()
@@ -77,6 +81,50 @@ class ListFragment : Fragment() {
         )
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter        = adapter
+    }
+
+    // ── Day Start Card ────────────────────────────────────────────────────────
+    private fun setupDayStartCard() {
+        binding.cardDayStart.visibility     = View.VISIBLE
+        binding.layoutNotStarted.visibility = View.VISIBLE
+        binding.layoutDayStarted.visibility = View.GONE
+        binding.progressDayStart.visibility = View.GONE
+
+        val fmt = SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+        binding.tvDayStartDate.text = fmt.format(Date())
+
+        binding.btnStartDay.setOnClickListener {
+            showConfirmDialog(
+                icon         = "🌅",
+                iconBgColor  = "#1565C0",
+                title        = "Start Your Day?",
+                message      = "This will log your shift start time.\nMake sure you are ready before proceeding.",
+                confirmText  = "Yes, Start",
+                confirmBgRes = R.drawable.bg_primary_btn,
+                onConfirm    = {
+                    dayStartTriggeredByUser = true
+                    viewModel.startDay()
+                }
+            )
+        }
+    }
+
+    private fun showDayStarted(time: String, showToast: Boolean = false) {
+        binding.cardDayStart.visibility     = View.VISIBLE
+        binding.layoutNotStarted.visibility = View.GONE
+        binding.layoutDayStarted.visibility = View.VISIBLE
+        binding.tvStartedTime.text          = "Started at $time"
+        binding.progressDayStart.visibility = View.GONE
+        if (showToast) {
+            Toast.makeText(requireContext(), "✅ Day started at $time", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun showDayNotStarted() {
+        binding.cardDayStart.visibility     = View.VISIBLE
+        binding.layoutNotStarted.visibility = View.VISIBLE
+        binding.layoutDayStarted.visibility = View.GONE
+        binding.progressDayStart.visibility = View.GONE
     }
 
     // ── Search ────────────────────────────────────────────────────────────────
@@ -128,6 +176,13 @@ class ListFragment : Fragment() {
             val fmtTotal = if (total == total.toLong().toDouble()) "₹${total.toLong()}" else "₹$total"
             binding.tvTotalNetValue.text        = fmtTotal
             binding.tvTotalNetValueStarted.text = fmtTotal
+
+            if (afterAcceptReload && list.isEmpty() && !hasExplicitFilter) {
+                afterAcceptReload = false
+                (activity as? PicklistActivity)?.navigateToList("pending")
+            } else {
+                afterAcceptReload = false
+            }
         }
 
         viewModel.loading.observe(viewLifecycleOwner) { isLoading ->
@@ -137,16 +192,58 @@ class ListFragment : Fragment() {
         viewModel.acceptSuccess.observe(viewLifecycleOwner) { success ->
             if (success) {
                 Toast.makeText(requireContext(), "Assignment accepted ✅", Toast.LENGTH_SHORT).show()
+                afterAcceptReload = !hasExplicitFilter
                 if (hasExplicitFilter) viewModel.loadFilteredPicklists(activeFilter)
                 else viewModel.loadPicklists()
             } else {
                 Toast.makeText(requireContext(), "Accept failed", Toast.LENGTH_SHORT).show()
             }
         }
+
+        viewModel.dayStartState.observe(viewLifecycleOwner) { state ->
+            when (state) {
+                is DayStartUiState.Loading -> {
+                    binding.cardDayStart.visibility     = View.VISIBLE
+                    binding.progressDayStart.visibility = View.VISIBLE
+                    binding.btnStartDay.isClickable     = false
+                }
+                is DayStartUiState.Started -> {
+                    isDayStarted = true
+                    val triggered = dayStartTriggeredByUser
+                    dayStartTriggeredByUser = false
+                    showDayStarted(state.time, showToast = triggered)
+                }
+                is DayStartUiState.NotStarted -> {
+                    isDayStarted = false
+                    showDayNotStarted()
+                }
+                is DayStartUiState.Error -> {
+                    isDayStarted = false
+                    dayStartTriggeredByUser = false
+                    showDayNotStarted()
+                    Toast.makeText(requireContext(), state.msg, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
     }
 
     // ── Navigation ────────────────────────────────────────────────────────────
     private fun openDeliveryDetails(item: PicklistItem) {
+        if (!isDayStarted) {
+            showConfirmDialog(
+                icon         = "⚠️",
+                iconBgColor  = "#B45309",
+                title        = "Day Not Started",
+                message      = "Please start your day before\nproceeding with deliveries.",
+                confirmText  = "Start Day Now",
+                confirmBgRes = R.drawable.bg_primary_btn,
+                onConfirm    = {
+                    dayStartTriggeredByUser = true
+                    viewModel.startDay()
+                }
+            )
+            return
+        }
         val fragment = DeliveryDetailsFragment().apply {
             arguments = Bundle().apply {
                 putLong  ("direId",      item.direId)

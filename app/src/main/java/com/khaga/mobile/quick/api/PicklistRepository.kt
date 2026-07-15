@@ -42,6 +42,12 @@ class PicklistRepository {
         else Result.failure(Exception("Server error: ${response.code()}"))
     } catch (e: Exception) { Result.failure(e) }
 
+    suspend fun rejectAssignment(direId: Long): Result<Unit> = try {
+        val response = api.rejectAssignment(mapOf("direId" to direId))
+        if (response.isSuccessful) Result.success(Unit)
+        else Result.failure(Exception("Server error: ${response.code()}"))
+    } catch (e: Exception) { Result.failure(e) }
+
     suspend fun getFilteredList(statusFilter: String): Result<List<PicklistItem>> = try {
         val status = when (statusFilter) {
             "delivered" -> "delivered"

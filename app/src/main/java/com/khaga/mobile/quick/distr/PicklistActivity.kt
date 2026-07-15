@@ -7,10 +7,13 @@ import android.view.MenuItem
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.khaga.mobile.quick.R
+import com.khaga.mobile.quick.api.RetrofitClient
 import com.khaga.mobile.quick.databinding.PicklistMainBinding
 import com.khaga.mobile.quick.distr.Constants_Distr.DELIVEREY_ID
 import com.khaga.mobile.quick.distr.dayend.DayEndFragment
+import kotlinx.coroutines.launch
 
 class PicklistActivity : AppCompatActivity() {
 
@@ -30,11 +33,8 @@ class PicklistActivity : AppCompatActivity() {
         supportActionBar?.title = "Welcome, $loginName"
         DELIVEREY_ID = "$loginId"
 
-        // Default fragment — show new (status-9) assignments first
         setupBottomMenu()
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.fragmentContainer, ListFragment())
-            .commit()
+        checkAndNavigateOnLaunch()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -62,6 +62,27 @@ class PicklistActivity : AppCompatActivity() {
             else -> super.onOptionsItemSelected(item)
         }
     }
+
+    private fun checkAndNavigateOnLaunch() {
+        lifecycleScope.launch {
+            val hasNew = try {
+                val resp = RetrofitClient.api.getDeliveryList(DELIVEREY_ID, "new")
+                resp.isSuccessful && (resp.body()?.isNotEmpty() == true)
+            } catch (_: Exception) {
+                false
+            }
+            val fragment = if (hasNew) AssignmentsListFragment() else DeliverySummaryFragment()
+            loadFragment(fragment)
+        }
+    }
+
+    fun loadDeliverySummary() {
+        showBottomNav()
+        loadFragment(DeliverySummaryFragment())
+    }
+
+    fun hideBottomNav() { binding.bottomNavigation.visibility = android.view.View.GONE }
+    fun showBottomNav() { binding.bottomNavigation.visibility = android.view.View.VISIBLE }
 
     private fun loadFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()

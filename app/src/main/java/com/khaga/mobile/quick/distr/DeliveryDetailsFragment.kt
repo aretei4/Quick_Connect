@@ -440,11 +440,8 @@ class DeliveryDetailsFragment : Fragment() {
         resolvedPaymentModes = if (binding.layoutSecondPayment.visibility == View.VISIBLE && remaining > 0.01)
             buildPaymentModes(entered, remaining) else null
 
-        if (!isValidMobile(mobile)) {
-            showUpdateMobileDialog { proceedSendOtp() }
-        } else {
-            proceedSendOtp()
-        }
+        // Always confirm/update mobile before sending OTP
+        showUpdateMobileDialog { proceedSendOtp() }
     }
 
     private fun isValidMobile(number: String): Boolean =
@@ -469,14 +466,22 @@ class DeliveryDetailsFragment : Fragment() {
         )
         dialog.setCanceledOnTouchOutside(false)
 
-        val etMobile  = view.findViewById<EditText>(R.id.etUpdateMobile)
-        val btnUpdate = view.findViewById<android.widget.Button>(R.id.btnUpdateMobile)
-        val btnCancel = view.findViewById<android.widget.Button>(R.id.btnCancelMobile)
-        val tvCurrent = view.findViewById<TextView>(R.id.tvCurrentMobile)
+        val etMobile    = view.findViewById<EditText>(R.id.etUpdateMobile)
+        val btnUpdate   = view.findViewById<android.widget.Button>(R.id.btnUpdateMobile)
+        val btnCancel   = view.findViewById<android.widget.Button>(R.id.btnCancelMobile)
+        val tvCurrent   = view.findViewById<TextView>(R.id.tvCurrentMobile)
+        val originalMobile = mobile
 
-        tvCurrent.text = if (mobile.isBlank()) "No mobile number on file"
-                         else "Current: $mobile (invalid)"
+        tvCurrent.text = when {
+            mobile.isBlank()       -> "No mobile number on file"
+            !isValidMobile(mobile) -> "Current: $mobile  (invalid — please correct)"
+            else                   -> "Mobile: $mobile"
+        }
+        // Pre-fill with existing number so user can edit in place
         if (mobile.isNotBlank()) etMobile.setText(mobile)
+
+        // Label: "Confirm & Send OTP" when already valid, "Save & Send OTP" otherwise
+        btnUpdate.text = if (isValidMobile(mobile)) "Confirm & Send OTP" else "Save & Send OTP"
 
         btnCancel.setOnClickListener { dialog.dismiss() }
 
@@ -489,8 +494,8 @@ class DeliveryDetailsFragment : Fragment() {
             mobile = newMobile
             dialog.dismiss()
 
-            // Save updated mobile to backend (best-effort, non-blocking)
-            if (customerNo.isNotBlank()) {
+            // Save to backend only if the number actually changed
+            if (newMobile != originalMobile && customerNo.isNotBlank()) {
                 viewModel.updateCustomerMobile(
                     customerNo = customerNo,
                     custDesc   = custDesc ?: "",
@@ -518,7 +523,8 @@ class DeliveryDetailsFragment : Fragment() {
     private fun onConfirmDelivery() {
         val otpInput = "${binding.etOtp1.text}${binding.etOtp2.text}" +
                        "${binding.etOtp3.text}${binding.etOtp4.text}"
-        if (otpInput.length < 4 || otpInput != generatedOtp) {
+        val expected = generatedOtp?.trim()
+        if (otpInput.length < 4 || expected.isNullOrEmpty() || otpInput != expected) {
             toast("Invalid OTP ❌"); return
         }
         when (ndType) {
@@ -588,7 +594,13 @@ class DeliveryDetailsFragment : Fragment() {
         viewModel.otpResponse.observe(viewLifecycleOwner) { response ->
             if (response == null) return@observe
             if (response.success) {
-                generatedOtp = response.otp
+                val otp = response.otp?.trim()
+                if (otp.isNullOrEmpty()) {
+                    unlockAmountField()
+                    toast("OTP not received from server")
+                    return@observe
+                }
+                generatedOtp = otp
                 showStep(3)
                 binding.etOtp1.requestFocus()
                 toast("OTP Sent ✅")
